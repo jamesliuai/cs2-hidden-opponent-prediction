@@ -1,0 +1,2434 @@
+{
+ "exploratory": true,
+ "added_after_the_freeze": true,
+ "track": "priv_full",
+ "maps": [
+  "de_ancient",
+  "de_anubis",
+  "de_cache",
+  "de_inferno",
+  "de_mirage",
+  "de_nuke",
+  "de_overpass"
+ ],
+ "bootstrap_replicates": 2000,
+ "frozen_grid": {
+  "tau": [
+   3.0,
+   6.0,
+   12.0,
+   24.0,
+   48.0,
+   96.0
+  ],
+  "hit": [
+   0.8,
+   0.9,
+   0.97
+  ],
+  "miss_power": [
+   0.1,
+   0.2,
+   0.35,
+   0.5,
+   0.7,
+   1.0,
+   1.4,
+   2.0
+  ],
+  "det_gain": [
+   0.1,
+   0.25,
+   0.5,
+   1.0,
+   2.3,
+   3.5
+  ]
+ },
+ "wide_grid": {
+  "tau": [
+   1.5,
+   3.0,
+   6.0,
+   12.0,
+   24.0,
+   48.0,
+   96.0,
+   192.0
+  ],
+  "hit": [
+   0.5,
+   0.65,
+   0.8,
+   0.9,
+   0.97,
+   0.995
+  ],
+  "miss_power": [
+   0.03,
+   0.05,
+   0.1,
+   0.2,
+   0.35,
+   0.5,
+   0.7,
+   1.0,
+   1.4,
+   2.0,
+   2.8,
+   4.0
+  ],
+  "det_gain": [
+   0.03,
+   0.05,
+   0.1,
+   0.25,
+   0.5,
+   1.0,
+   2.3,
+   3.5,
+   5.0,
+   8.0
+  ]
+ },
+ "comparisons": [
+  {
+   "setting": "one frame per step",
+   "policy": "round_robin_alive",
+   "budget": 1,
+   "tracker": "persistence",
+   "observer_vs_frozen": {
+    "relative": -0.0440793425148738,
+    "relative_ci95": [
+     -0.0484335918986339,
+     -0.039507879002454165
+    ],
+    "a": 0.039328533478031114,
+    "b": 0.04114204789914068,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 7,
+    "maps_positive": 0,
+    "per_map": {
+     "de_ancient": -0.0372970010547251,
+     "de_anubis": -0.051316261656342385,
+     "de_cache": -0.05321108617343363,
+     "de_inferno": -0.043530784114826346,
+     "de_mirage": -0.04508912981290355,
+     "de_nuke": -0.03740474142240715,
+     "de_overpass": -0.04029875291432441
+    }
+   },
+   "observer_vs_wide": {
+    "relative": -0.04409167650632565,
+    "relative_ci95": [
+     -0.048442952953917366,
+     -0.03952772070648074
+    ],
+    "a": 0.039328533478031114,
+    "b": 0.041142578750954215,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 7,
+    "maps_positive": 0,
+    "per_map": {
+     "de_ancient": -0.0372970010547251,
+     "de_anubis": -0.051316261656342385,
+     "de_cache": -0.05329925092253041,
+     "de_inferno": -0.043530784114826346,
+     "de_mirage": -0.04508912981290355,
+     "de_nuke": -0.03740474142240715,
+     "de_overpass": -0.04029875291432441
+    }
+   },
+   "wide_vs_frozen": {
+    "relative": 1.2902902034345457e-05,
+    "relative_ci95": [
+     -1.067487686461782e-06,
+     3.0653278625101845e-05
+    ],
+    "a": 0.041142578750954215,
+    "b": 0.04114204789914068,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 0,
+    "maps_positive": 1,
+    "per_map": {
+     "de_ancient": 0.0,
+     "de_anubis": 0.0,
+     "de_cache": 9.312842435447161e-05,
+     "de_inferno": 0.0,
+     "de_mirage": 0.0,
+     "de_nuke": 0.0,
+     "de_overpass": 0.0
+    }
+   }
+  },
+  {
+   "setting": "one frame per step",
+   "policy": "round_robin_alive",
+   "budget": 1,
+   "tracker": "filter",
+   "observer_vs_frozen": {
+    "relative": -0.060681583674965976,
+    "relative_ci95": [
+     -0.0651233556000774,
+     -0.05618662083437697
+    ],
+    "a": 0.039328533478031114,
+    "b": 0.04186922431681803,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 7,
+    "maps_positive": 0,
+    "per_map": {
+     "de_ancient": -0.05427905604802968,
+     "de_anubis": -0.05914652701969677,
+     "de_cache": -0.06764200236261977,
+     "de_inferno": -0.06195551443062887,
+     "de_mirage": -0.06085112438794911,
+     "de_nuke": -0.06131665318842153,
+     "de_overpass": -0.05981068162223771
+    }
+   },
+   "observer_vs_wide": {
+    "relative": -0.060681583674965976,
+    "relative_ci95": [
+     -0.0651233556000774,
+     -0.05618662083437697
+    ],
+    "a": 0.039328533478031114,
+    "b": 0.04186922431681803,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 7,
+    "maps_positive": 0,
+    "per_map": {
+     "de_ancient": -0.05427905604802968,
+     "de_anubis": -0.05914652701969677,
+     "de_cache": -0.06764200236261977,
+     "de_inferno": -0.06195551443062887,
+     "de_mirage": -0.06085112438794911,
+     "de_nuke": -0.06131665318842153,
+     "de_overpass": -0.05981068162223771
+    }
+   },
+   "wide_vs_frozen": {
+    "relative": 0.0,
+    "relative_ci95": [
+     0.0,
+     0.0
+    ],
+    "a": 0.04186922431681803,
+    "b": 0.04186922431681803,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 0,
+    "maps_positive": 0,
+    "per_map": {
+     "de_ancient": 0.0,
+     "de_anubis": 0.0,
+     "de_cache": 0.0,
+     "de_inferno": 0.0,
+     "de_mirage": 0.0,
+     "de_nuke": 0.0,
+     "de_overpass": 0.0
+    }
+   }
+  },
+  {
+   "setting": "two frames per step",
+   "policy": "round_robin_alive",
+   "budget": 2,
+   "tracker": "persistence",
+   "observer_vs_frozen": {
+    "relative": -0.041987494707815196,
+    "relative_ci95": [
+     -0.04646642497464835,
+     -0.03745028919800672
+    ],
+    "a": 0.03902157101793746,
+    "b": 0.040731797134564804,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 7,
+    "maps_positive": 0,
+    "per_map": {
+     "de_ancient": -0.03555009006268137,
+     "de_anubis": -0.04800289447032367,
+     "de_cache": -0.05232463686360997,
+     "de_inferno": -0.04110134541454032,
+     "de_mirage": -0.04188961942752879,
+     "de_nuke": -0.03719974965059105,
+     "de_overpass": -0.03757358699635567
+    }
+   },
+   "observer_vs_wide": {
+    "relative": -0.041987494707815196,
+    "relative_ci95": [
+     -0.04646642497464835,
+     -0.03745028919800672
+    ],
+    "a": 0.03902157101793746,
+    "b": 0.040731797134564804,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 7,
+    "maps_positive": 0,
+    "per_map": {
+     "de_ancient": -0.03555009006268137,
+     "de_anubis": -0.04800289447032367,
+     "de_cache": -0.05232463686360997,
+     "de_inferno": -0.04110134541454032,
+     "de_mirage": -0.04188961942752879,
+     "de_nuke": -0.03719974965059105,
+     "de_overpass": -0.03757358699635567
+    }
+   },
+   "wide_vs_frozen": {
+    "relative": 0.0,
+    "relative_ci95": [
+     0.0,
+     0.0
+    ],
+    "a": 0.040731797134564804,
+    "b": 0.040731797134564804,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 0,
+    "maps_positive": 0,
+    "per_map": {
+     "de_ancient": 0.0,
+     "de_anubis": 0.0,
+     "de_cache": 0.0,
+     "de_inferno": 0.0,
+     "de_mirage": 0.0,
+     "de_nuke": 0.0,
+     "de_overpass": 0.0
+    }
+   }
+  },
+  {
+   "setting": "two frames per step",
+   "policy": "round_robin_alive",
+   "budget": 2,
+   "tracker": "filter",
+   "observer_vs_frozen": {
+    "relative": -0.0608115374234553,
+    "relative_ci95": [
+     -0.06599397303637958,
+     -0.05581485806003978
+    ],
+    "a": 0.03902157101793746,
+    "b": 0.041548179702811425,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 7,
+    "maps_positive": 0,
+    "per_map": {
+     "de_ancient": -0.05412836184056027,
+     "de_anubis": -0.05519784880157654,
+     "de_cache": -0.07141852763078885,
+     "de_inferno": -0.06198836004141071,
+     "de_mirage": -0.06017062492689288,
+     "de_nuke": -0.06440137720562462,
+     "de_overpass": -0.05892697014481238
+    }
+   },
+   "observer_vs_wide": {
+    "relative": -0.0608115374234553,
+    "relative_ci95": [
+     -0.06599397303637958,
+     -0.05581485806003978
+    ],
+    "a": 0.03902157101793746,
+    "b": 0.041548179702811425,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 7,
+    "maps_positive": 0,
+    "per_map": {
+     "de_ancient": -0.05412836184056027,
+     "de_anubis": -0.05519784880157654,
+     "de_cache": -0.07141852763078885,
+     "de_inferno": -0.06198836004141071,
+     "de_mirage": -0.06017062492689288,
+     "de_nuke": -0.06440137720562462,
+     "de_overpass": -0.05892697014481238
+    }
+   },
+   "wide_vs_frozen": {
+    "relative": 0.0,
+    "relative_ci95": [
+     0.0,
+     0.0
+    ],
+    "a": 0.041548179702811425,
+    "b": 0.041548179702811425,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 0,
+    "maps_positive": 0,
+    "per_map": {
+     "de_ancient": 0.0,
+     "de_anubis": 0.0,
+     "de_cache": 0.0,
+     "de_inferno": 0.0,
+     "de_mirage": 0.0,
+     "de_nuke": 0.0,
+     "de_overpass": 0.0
+    }
+   }
+  },
+  {
+   "setting": "all five feeds",
+   "policy": "all_five",
+   "budget": 5,
+   "tracker": "persistence",
+   "observer_vs_frozen": {
+    "relative": -0.0425448356174642,
+    "relative_ci95": [
+     -0.047350280744898283,
+     -0.03780498663960254
+    ],
+    "a": 0.038688779152007295,
+    "b": 0.04040792779780737,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 7,
+    "maps_positive": 0,
+    "per_map": {
+     "de_ancient": -0.03505887395264716,
+     "de_anubis": -0.04838768355392699,
+     "de_cache": -0.0496720337438901,
+     "de_inferno": -0.04828917897240502,
+     "de_mirage": -0.04248485865182061,
+     "de_nuke": -0.036217434520423065,
+     "de_overpass": -0.03697850756135174
+    }
+   },
+   "observer_vs_wide": {
+    "relative": -0.0425448356174642,
+    "relative_ci95": [
+     -0.047350280744898283,
+     -0.03780498663960254
+    ],
+    "a": 0.038688779152007295,
+    "b": 0.04040792779780737,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 7,
+    "maps_positive": 0,
+    "per_map": {
+     "de_ancient": -0.03505887395264716,
+     "de_anubis": -0.04838768355392699,
+     "de_cache": -0.0496720337438901,
+     "de_inferno": -0.04828917897240502,
+     "de_mirage": -0.04248485865182061,
+     "de_nuke": -0.036217434520423065,
+     "de_overpass": -0.03697850756135174
+    }
+   },
+   "wide_vs_frozen": {
+    "relative": 0.0,
+    "relative_ci95": [
+     0.0,
+     0.0
+    ],
+    "a": 0.04040792779780737,
+    "b": 0.04040792779780737,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 0,
+    "maps_positive": 0,
+    "per_map": {
+     "de_ancient": 0.0,
+     "de_anubis": 0.0,
+     "de_cache": 0.0,
+     "de_inferno": 0.0,
+     "de_mirage": 0.0,
+     "de_nuke": 0.0,
+     "de_overpass": 0.0
+    }
+   }
+  },
+  {
+   "setting": "all five feeds",
+   "policy": "all_five",
+   "budget": 5,
+   "tracker": "filter",
+   "observer_vs_frozen": {
+    "relative": -0.06567570272286857,
+    "relative_ci95": [
+     -0.07098737185669296,
+     -0.06061352387251362
+    ],
+    "a": 0.038688779152007295,
+    "b": 0.0414082982373001,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 7,
+    "maps_positive": 0,
+    "per_map": {
+     "de_ancient": -0.0576230826570352,
+     "de_anubis": -0.05847161314758885,
+     "de_cache": -0.07366368342054061,
+     "de_inferno": -0.07221193327511158,
+     "de_mirage": -0.06501003420885293,
+     "de_nuke": -0.06994883075639462,
+     "de_overpass": -0.06309266814009847
+    }
+   },
+   "observer_vs_wide": {
+    "relative": -0.0656757026666386,
+    "relative_ci95": [
+     -0.07098737248112272,
+     -0.06061352353736988
+    ],
+    "a": 0.038688779152007295,
+    "b": 0.041408298234808044,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 7,
+    "maps_positive": 0,
+    "per_map": {
+     "de_ancient": -0.05762308156179539,
+     "de_anubis": -0.0584716135237684,
+     "de_cache": -0.07366368321897024,
+     "de_inferno": -0.07221193327511158,
+     "de_mirage": -0.06501003390718318,
+     "de_nuke": -0.06994883095378474,
+     "de_overpass": -0.06309266875154432
+    }
+   },
+   "wide_vs_frozen": {
+    "relative": -6.018250639158458e-11,
+    "relative_ci95": [
+     -1.1494746271341396e-09,
+     1.1172085647529073e-09
+    ],
+    "a": 0.041408298234808044,
+    "b": 0.0414082982373001,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 3,
+    "maps_positive": 3,
+    "per_map": {
+     "de_ancient": -1.1622099342518301e-09,
+     "de_anubis": 3.9954138642640955e-10,
+     "de_cache": -2.175995520362824e-10,
+     "de_inferno": 0.0,
+     "de_mirage": -3.226449080739142e-10,
+     "de_nuke": 2.1223575612163827e-10,
+     "de_overpass": 6.526214785656494e-10
+    }
+   }
+  }
+ ],
+ "picks": {
+  "de_ancient": {
+   "round_robin_alive_k1": {
+    "frozen": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.9,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08269588276743889,
+     "filter_miss_power": 0.35,
+     "filter_det_gain": 0.5,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08400381356477737,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9987663866422261,
+        0.9970497659215626,
+        0.9969462966839099,
+        0.9962534841207504
+       ],
+       [
+        1.0,
+        0.9982703949264918,
+        0.9964556212111153,
+        0.9967043706863242,
+        0.9959070028310454
+       ]
+      ],
+      "mean_detect_in_fov": 0.008811300777315807,
+      "mean_detect_out_fov": 9.602102194888449e-05,
+      "self_transition_mean": 0.9351098330616499
+     }
+    },
+    "wide": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.9,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08269588276743889,
+     "filter_miss_power": 0.35,
+     "filter_det_gain": 0.5,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08400381356477737,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9987663866422261,
+        0.9970497659215626,
+        0.9969462966839099,
+        0.9962534841207504
+       ],
+       [
+        1.0,
+        0.9982703949264918,
+        0.9964556212111153,
+        0.9967043706863242,
+        0.9959070028310454
+       ]
+      ],
+      "mean_detect_in_fov": 0.008811300777315807,
+      "mean_detect_out_fov": 9.602102194888449e-05,
+      "self_transition_mean": 0.9351098330616499
+     }
+    }
+   },
+   "round_robin_alive_k2": {
+    "frozen": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.9,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08205205947160721,
+     "filter_miss_power": 0.35,
+     "filter_det_gain": 0.5,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.083529531955719,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9987663866422261,
+        0.9970497659215626,
+        0.9969462966839099,
+        0.9962534841207504
+       ],
+       [
+        1.0,
+        0.9982703949264918,
+        0.9964556212111153,
+        0.9967043706863242,
+        0.9959070028310454
+       ]
+      ],
+      "mean_detect_in_fov": 0.008811300777315807,
+      "mean_detect_out_fov": 9.602102194888449e-05,
+      "self_transition_mean": 0.9351098330616499
+     }
+    },
+    "wide": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.9,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08205205947160721,
+     "filter_miss_power": 0.35,
+     "filter_det_gain": 0.5,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.083529531955719,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9987663866422261,
+        0.9970497659215626,
+        0.9969462966839099,
+        0.9962534841207504
+       ],
+       [
+        1.0,
+        0.9982703949264918,
+        0.9964556212111153,
+        0.9967043706863242,
+        0.9959070028310454
+       ]
+      ],
+      "mean_detect_in_fov": 0.008811300777315807,
+      "mean_detect_out_fov": 9.602102194888449e-05,
+      "self_transition_mean": 0.9351098330616499
+     }
+    }
+   },
+   "all_five_k5": {
+    "frozen": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.9,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.0815167985856533,
+     "filter_miss_power": 0.2,
+     "filter_det_gain": 0.25,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08318972587585449,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9987663866422261,
+        0.9970497659215626,
+        0.9969462966839099,
+        0.9962534841207504
+       ],
+       [
+        1.0,
+        0.9982703949264918,
+        0.9964556212111153,
+        0.9967043706863242,
+        0.9959070028310454
+       ]
+      ],
+      "mean_detect_in_fov": 0.008811300777315807,
+      "mean_detect_out_fov": 9.602102194888449e-05,
+      "self_transition_mean": 0.9351098330616499
+     }
+    },
+    "wide": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.9,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.0815167985856533,
+     "filter_miss_power": 0.2,
+     "filter_det_gain": 0.25,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08318972587585449,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9987663866422261,
+        0.9970497659215626,
+        0.9969462966839099,
+        0.9962534841207504
+       ],
+       [
+        1.0,
+        0.9982703949264918,
+        0.9964556212111153,
+        0.9967043706863242,
+        0.9959070028310454
+       ]
+      ],
+      "mean_detect_in_fov": 0.008811300777315807,
+      "mean_detect_out_fov": 9.602102194888449e-05,
+      "self_transition_mean": 0.9351098330616499
+     }
+    }
+   }
+  },
+  "de_anubis": {
+   "round_robin_alive_k1": {
+    "frozen": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.9,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08415476232767105,
+     "filter_miss_power": 0.5,
+     "filter_det_gain": 0.5,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08491786941885948,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9989101697309734,
+        0.9977804669942058,
+        0.9975076622545552,
+        0.9962584143917418
+       ],
+       [
+        0.9999900318979267,
+        0.999135339479796,
+        0.9978013742788342,
+        0.997550785189454,
+        0.9959655002620836
+       ]
+      ],
+      "mean_detect_in_fov": 0.007480365914149373,
+      "mean_detect_out_fov": 8.918414109110086e-05,
+      "self_transition_mean": 0.9414399585725622
+     }
+    },
+    "wide": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.9,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08415476232767105,
+     "filter_miss_power": 0.5,
+     "filter_det_gain": 0.5,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08491786941885948,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9989101697309734,
+        0.9977804669942058,
+        0.9975076622545552,
+        0.9962584143917418
+       ],
+       [
+        0.9999900318979267,
+        0.999135339479796,
+        0.9978013742788342,
+        0.997550785189454,
+        0.9959655002620836
+       ]
+      ],
+      "mean_detect_in_fov": 0.007480365914149373,
+      "mean_detect_out_fov": 8.918414109110086e-05,
+      "self_transition_mean": 0.9414399585725622
+     }
+    }
+   },
+   "round_robin_alive_k2": {
+    "frozen": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.8,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08361838385462761,
+     "filter_miss_power": 0.5,
+     "filter_det_gain": 0.5,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08460620418190956,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": true,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9989101697309734,
+        0.9977804669942058,
+        0.9975076622545552,
+        0.9962584143917418
+       ],
+       [
+        0.9999900318979267,
+        0.999135339479796,
+        0.9978013742788342,
+        0.997550785189454,
+        0.9959655002620836
+       ]
+      ],
+      "mean_detect_in_fov": 0.007480365914149373,
+      "mean_detect_out_fov": 8.918414109110086e-05,
+      "self_transition_mean": 0.9414399585725622
+     }
+    },
+    "wide": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.8,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08361838385462761,
+     "filter_miss_power": 0.5,
+     "filter_det_gain": 0.5,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08460620418190956,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9989101697309734,
+        0.9977804669942058,
+        0.9975076622545552,
+        0.9962584143917418
+       ],
+       [
+        0.9999900318979267,
+        0.999135339479796,
+        0.9978013742788342,
+        0.997550785189454,
+        0.9959655002620836
+       ]
+      ],
+      "mean_detect_in_fov": 0.007480365914149373,
+      "mean_detect_out_fov": 8.918414109110086e-05,
+      "self_transition_mean": 0.9414399585725622
+     }
+    }
+   },
+   "all_five_k5": {
+    "frozen": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.8,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.0830811895430088,
+     "filter_miss_power": 0.2,
+     "filter_det_gain": 0.25,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08426536992192268,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": true,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9989101697309734,
+        0.9977804669942058,
+        0.9975076622545552,
+        0.9962584143917418
+       ],
+       [
+        0.9999900318979267,
+        0.999135339479796,
+        0.9978013742788342,
+        0.997550785189454,
+        0.9959655002620836
+       ]
+      ],
+      "mean_detect_in_fov": 0.007480365914149373,
+      "mean_detect_out_fov": 8.918414109110086e-05,
+      "self_transition_mean": 0.9414399585725622
+     }
+    },
+    "wide": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.8,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.0830811895430088,
+     "filter_miss_power": 0.2,
+     "filter_det_gain": 0.25,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08426536992192268,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9989101697309734,
+        0.9977804669942058,
+        0.9975076622545552,
+        0.9962584143917418
+       ],
+       [
+        0.9999900318979267,
+        0.999135339479796,
+        0.9978013742788342,
+        0.997550785189454,
+        0.9959655002620836
+       ]
+      ],
+      "mean_detect_in_fov": 0.007480365914149373,
+      "mean_detect_out_fov": 8.918414109110086e-05,
+      "self_transition_mean": 0.9414399585725622
+     }
+    }
+   }
+  },
+  "de_cache": {
+   "round_robin_alive_k1": {
+    "frozen": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.97,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08058080822229385,
+     "filter_miss_power": 0.7,
+     "filter_det_gain": 1.0,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08169524371623993,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": true,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        0.9999902036657883,
+        0.9989689801826095,
+        0.9980681333743451,
+        0.9975275791340984,
+        0.996482482426415
+       ],
+       [
+        0.9999902034738481,
+        0.9990593128032479,
+        0.9973886908965495,
+        0.997248927119057,
+        0.9959219779241588
+       ]
+      ],
+      "mean_detect_in_fov": 0.009059500320520825,
+      "mean_detect_out_fov": 0.0002660988916926408,
+      "self_transition_mean": 0.9519836473235304
+     }
+    },
+    "wide": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.995,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08058014512062073,
+     "filter_miss_power": 0.7,
+     "filter_det_gain": 1.0,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08169524371623993,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": true,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        0.9999902036657883,
+        0.9989689801826095,
+        0.9980681333743451,
+        0.9975275791340984,
+        0.996482482426415
+       ],
+       [
+        0.9999902034738481,
+        0.9990593128032479,
+        0.9973886908965495,
+        0.997248927119057,
+        0.9959219779241588
+       ]
+      ],
+      "mean_detect_in_fov": 0.009059500320520825,
+      "mean_detect_out_fov": 0.0002660988916926408,
+      "self_transition_mean": 0.9519836473235304
+     }
+    }
+   },
+   "round_robin_alive_k2": {
+    "frozen": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.97,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.07982582598924637,
+     "filter_miss_power": 0.35,
+     "filter_det_gain": 0.5,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08109396323561668,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": true,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        0.9999902036657883,
+        0.9989689801826095,
+        0.9980681333743451,
+        0.9975275791340984,
+        0.996482482426415
+       ],
+       [
+        0.9999902034738481,
+        0.9990593128032479,
+        0.9973886908965495,
+        0.997248927119057,
+        0.9959219779241588
+       ]
+      ],
+      "mean_detect_in_fov": 0.009059500320520825,
+      "mean_detect_out_fov": 0.0002660988916926408,
+      "self_transition_mean": 0.9519836473235304
+     }
+    },
+    "wide": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.97,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.07982582598924637,
+     "filter_miss_power": 0.35,
+     "filter_det_gain": 0.5,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08109396323561668,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        0.9999902036657883,
+        0.9989689801826095,
+        0.9980681333743451,
+        0.9975275791340984,
+        0.996482482426415
+       ],
+       [
+        0.9999902034738481,
+        0.9990593128032479,
+        0.9973886908965495,
+        0.997248927119057,
+        0.9959219779241588
+       ]
+      ],
+      "mean_detect_in_fov": 0.009059500320520825,
+      "mean_detect_out_fov": 0.0002660988916926408,
+      "self_transition_mean": 0.9519836473235304
+     }
+    }
+   },
+   "all_five_k5": {
+    "frozen": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.97,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.07929146662354469,
+     "filter_miss_power": 0.2,
+     "filter_det_gain": 0.25,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08076916635036469,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": true,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        0.9999902036657883,
+        0.9989689801826095,
+        0.9980681333743451,
+        0.9975275791340984,
+        0.996482482426415
+       ],
+       [
+        0.9999902034738481,
+        0.9990593128032479,
+        0.9973886908965495,
+        0.997248927119057,
+        0.9959219779241588
+       ]
+      ],
+      "mean_detect_in_fov": 0.009059500320520825,
+      "mean_detect_out_fov": 0.0002660988916926408,
+      "self_transition_mean": 0.9519836473235304
+     }
+    },
+    "wide": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.97,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.07929146662354469,
+     "filter_miss_power": 0.2,
+     "filter_det_gain": 0.25,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08076916635036469,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        0.9999902036657883,
+        0.9989689801826095,
+        0.9980681333743451,
+        0.9975275791340984,
+        0.996482482426415
+       ],
+       [
+        0.9999902034738481,
+        0.9990593128032479,
+        0.9973886908965495,
+        0.997248927119057,
+        0.9959219779241588
+       ]
+      ],
+      "mean_detect_in_fov": 0.009059500320520825,
+      "mean_detect_out_fov": 0.0002660988916926408,
+      "self_transition_mean": 0.9519836473235304
+     }
+    }
+   }
+  },
+  "de_inferno": {
+   "round_robin_alive_k1": {
+    "frozen": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.9,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08459232375025749,
+     "filter_miss_power": 0.5,
+     "filter_det_gain": 0.5,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08584557846188545,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9990316264419189,
+        0.998400018483541,
+        0.9980041930598145,
+        0.9964537467251436
+       ],
+       [
+        1.0,
+        0.9988783009999146,
+        0.9978097346431863,
+        0.9974972549316573,
+        0.9962599614488334
+       ]
+      ],
+      "mean_detect_in_fov": 0.006633751205400193,
+      "mean_detect_out_fov": 0.00011004566239955877,
+      "self_transition_mean": 0.9434553440978686
+     }
+    },
+    "wide": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.9,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08459232375025749,
+     "filter_miss_power": 0.5,
+     "filter_det_gain": 0.5,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08584557846188545,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9990316264419189,
+        0.998400018483541,
+        0.9980041930598145,
+        0.9964537467251436
+       ],
+       [
+        1.0,
+        0.9988783009999146,
+        0.9978097346431863,
+        0.9974972549316573,
+        0.9962599614488334
+       ]
+      ],
+      "mean_detect_in_fov": 0.006633751205400193,
+      "mean_detect_out_fov": 0.00011004566239955877,
+      "self_transition_mean": 0.9434553440978686
+     }
+    }
+   },
+   "round_robin_alive_k2": {
+    "frozen": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.9,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.0840577520430088,
+     "filter_miss_power": 0.5,
+     "filter_det_gain": 0.5,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08533921092748642,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9990316264419189,
+        0.998400018483541,
+        0.9980041930598145,
+        0.9964537467251436
+       ],
+       [
+        1.0,
+        0.9988783009999146,
+        0.9978097346431863,
+        0.9974972549316573,
+        0.9962599614488334
+       ]
+      ],
+      "mean_detect_in_fov": 0.006633751205400193,
+      "mean_detect_out_fov": 0.00011004566239955877,
+      "self_transition_mean": 0.9434553440978686
+     }
+    },
+    "wide": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.9,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.0840577520430088,
+     "filter_miss_power": 0.5,
+     "filter_det_gain": 0.5,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08533921092748642,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9990316264419189,
+        0.998400018483541,
+        0.9980041930598145,
+        0.9964537467251436
+       ],
+       [
+        1.0,
+        0.9988783009999146,
+        0.9978097346431863,
+        0.9974972549316573,
+        0.9962599614488334
+       ]
+      ],
+      "mean_detect_in_fov": 0.006633751205400193,
+      "mean_detect_out_fov": 0.00011004566239955877,
+      "self_transition_mean": 0.9434553440978686
+     }
+    }
+   },
+   "all_five_k5": {
+    "frozen": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.9,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.083611611276865,
+     "filter_miss_power": 0.2,
+     "filter_det_gain": 0.25,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08517983928322792,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9990316264419189,
+        0.998400018483541,
+        0.9980041930598145,
+        0.9964537467251436
+       ],
+       [
+        1.0,
+        0.9988783009999146,
+        0.9978097346431863,
+        0.9974972549316573,
+        0.9962599614488334
+       ]
+      ],
+      "mean_detect_in_fov": 0.006633751205400193,
+      "mean_detect_out_fov": 0.00011004566239955877,
+      "self_transition_mean": 0.9434553440978686
+     }
+    },
+    "wide": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.9,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.083611611276865,
+     "filter_miss_power": 0.2,
+     "filter_det_gain": 0.25,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08517985045909882,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9990316264419189,
+        0.998400018483541,
+        0.9980041930598145,
+        0.9964537467251436
+       ],
+       [
+        1.0,
+        0.9988783009999146,
+        0.9978097346431863,
+        0.9974972549316573,
+        0.9962599614488334
+       ]
+      ],
+      "mean_detect_in_fov": 0.006633751205400193,
+      "mean_detect_out_fov": 0.00011004566239955877,
+      "self_transition_mean": 0.9434553440978686
+     }
+    }
+   }
+  },
+  "de_mirage": {
+   "round_robin_alive_k1": {
+    "frozen": {
+     "persistence_tau_now": 24.0,
+     "persistence_tau_fut": 24.0,
+     "persistence_hit": 0.8,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08342913165688515,
+     "filter_miss_power": 0.5,
+     "filter_det_gain": 0.5,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08473558723926544,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": true,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        0.9999634479544561,
+        0.9990662241247007,
+        0.9978752750986298,
+        0.997174269315284,
+        0.9967692761296555
+       ],
+       [
+        0.9999543124480305,
+        0.9987176032190018,
+        0.9967681927103039,
+        0.9965152181784909,
+        0.9954830582045809
+       ]
+      ],
+      "mean_detect_in_fov": 0.008856455429400887,
+      "mean_detect_out_fov": 0.00015696841453843389,
+      "self_transition_mean": 0.9472379603178629
+     }
+    },
+    "wide": {
+     "persistence_tau_now": 24.0,
+     "persistence_tau_fut": 24.0,
+     "persistence_hit": 0.8,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08342913165688515,
+     "filter_miss_power": 0.5,
+     "filter_det_gain": 0.5,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08473558723926544,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        0.9999634479544561,
+        0.9990662241247007,
+        0.9978752750986298,
+        0.997174269315284,
+        0.9967692761296555
+       ],
+       [
+        0.9999543124480305,
+        0.9987176032190018,
+        0.9967681927103039,
+        0.9965152181784909,
+        0.9954830582045809
+       ]
+      ],
+      "mean_detect_in_fov": 0.008856455429400887,
+      "mean_detect_out_fov": 0.00015696841453843389,
+      "self_transition_mean": 0.9472379603178629
+     }
+    }
+   },
+   "round_robin_alive_k2": {
+    "frozen": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.97,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08257938921451569,
+     "filter_miss_power": 0.5,
+     "filter_det_gain": 0.5,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08428337424993515,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": true,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        0.9999634479544561,
+        0.9990662241247007,
+        0.9978752750986298,
+        0.997174269315284,
+        0.9967692761296555
+       ],
+       [
+        0.9999543124480305,
+        0.9987176032190018,
+        0.9967681927103039,
+        0.9965152181784909,
+        0.9954830582045809
+       ]
+      ],
+      "mean_detect_in_fov": 0.008856455429400887,
+      "mean_detect_out_fov": 0.00015696841453843389,
+      "self_transition_mean": 0.9472379603178629
+     }
+    },
+    "wide": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.97,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08257938921451569,
+     "filter_miss_power": 0.5,
+     "filter_det_gain": 0.5,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08428337424993515,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        0.9999634479544561,
+        0.9990662241247007,
+        0.9978752750986298,
+        0.997174269315284,
+        0.9967692761296555
+       ],
+       [
+        0.9999543124480305,
+        0.9987176032190018,
+        0.9967681927103039,
+        0.9965152181784909,
+        0.9954830582045809
+       ]
+      ],
+      "mean_detect_in_fov": 0.008856455429400887,
+      "mean_detect_out_fov": 0.00015696841453843389,
+      "self_transition_mean": 0.9472379603178629
+     }
+    }
+   },
+   "all_five_k5": {
+    "frozen": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 24.0,
+     "persistence_hit": 0.8,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.0818852111697197,
+     "filter_miss_power": 0.2,
+     "filter_det_gain": 0.25,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08388996124267578,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": true,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        0.9999634479544561,
+        0.9990662241247007,
+        0.9978752750986298,
+        0.997174269315284,
+        0.9967692761296555
+       ],
+       [
+        0.9999543124480305,
+        0.9987176032190018,
+        0.9967681927103039,
+        0.9965152181784909,
+        0.9954830582045809
+       ]
+      ],
+      "mean_detect_in_fov": 0.008856455429400887,
+      "mean_detect_out_fov": 0.00015696841453843389,
+      "self_transition_mean": 0.9472379603178629
+     }
+    },
+    "wide": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 24.0,
+     "persistence_hit": 0.8,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.0818852111697197,
+     "filter_miss_power": 0.2,
+     "filter_det_gain": 0.25,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08388996124267578,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        0.9999634479544561,
+        0.9990662241247007,
+        0.9978752750986298,
+        0.997174269315284,
+        0.9967692761296555
+       ],
+       [
+        0.9999543124480305,
+        0.9987176032190018,
+        0.9967681927103039,
+        0.9965152181784909,
+        0.9954830582045809
+       ]
+      ],
+      "mean_detect_in_fov": 0.008856455429400887,
+      "mean_detect_out_fov": 0.00015696841453843389,
+      "self_transition_mean": 0.9472379603178629
+     }
+    }
+   }
+  },
+  "de_nuke": {
+   "round_robin_alive_k1": {
+    "frozen": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.9,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08206234499812126,
+     "filter_miss_power": 1.0,
+     "filter_det_gain": 1.0,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08332230895757675,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9990776964709221,
+        0.9980240773940023,
+        0.9976326960389077,
+        0.9965773513219711
+       ],
+       [
+        1.0,
+        0.998666965157929,
+        0.9972618152385435,
+        0.9969448006205379,
+        0.9961120389891301
+       ]
+      ],
+      "mean_detect_in_fov": 0.007634842017616455,
+      "mean_detect_out_fov": 0.00017174459382583585,
+      "self_transition_mean": 0.9600615788378324
+     }
+    },
+    "wide": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.9,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08206234499812126,
+     "filter_miss_power": 1.0,
+     "filter_det_gain": 1.0,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08332230895757675,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9990776964709221,
+        0.9980240773940023,
+        0.9976326960389077,
+        0.9965773513219711
+       ],
+       [
+        1.0,
+        0.998666965157929,
+        0.9972618152385435,
+        0.9969448006205379,
+        0.9961120389891301
+       ]
+      ],
+      "mean_detect_in_fov": 0.007634842017616455,
+      "mean_detect_out_fov": 0.00017174459382583585,
+      "self_transition_mean": 0.9600615788378324
+     }
+    }
+   },
+   "round_robin_alive_k2": {
+    "frozen": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.9,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08151096105575562,
+     "filter_miss_power": 0.5,
+     "filter_det_gain": 0.5,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08292920514941216,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9990776964709221,
+        0.9980240773940023,
+        0.9976326960389077,
+        0.9965773513219711
+       ],
+       [
+        1.0,
+        0.998666965157929,
+        0.9972618152385435,
+        0.9969448006205379,
+        0.9961120389891301
+       ]
+      ],
+      "mean_detect_in_fov": 0.007634842017616455,
+      "mean_detect_out_fov": 0.00017174459382583585,
+      "self_transition_mean": 0.9600615788378324
+     }
+    },
+    "wide": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.9,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08151096105575562,
+     "filter_miss_power": 0.5,
+     "filter_det_gain": 0.5,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08292920514941216,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9990776964709221,
+        0.9980240773940023,
+        0.9976326960389077,
+        0.9965773513219711
+       ],
+       [
+        1.0,
+        0.998666965157929,
+        0.9972618152385435,
+        0.9969448006205379,
+        0.9961120389891301
+       ]
+      ],
+      "mean_detect_in_fov": 0.007634842017616455,
+      "mean_detect_out_fov": 0.00017174459382583585,
+      "self_transition_mean": 0.9600615788378324
+     }
+    }
+   },
+   "all_five_k5": {
+    "frozen": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.9,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08100997656583786,
+     "filter_miss_power": 0.2,
+     "filter_det_gain": 0.25,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08272489160299301,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9990776964709221,
+        0.9980240773940023,
+        0.9976326960389077,
+        0.9965773513219711
+       ],
+       [
+        1.0,
+        0.998666965157929,
+        0.9972618152385435,
+        0.9969448006205379,
+        0.9961120389891301
+       ]
+      ],
+      "mean_detect_in_fov": 0.007634842017616455,
+      "mean_detect_out_fov": 0.00017174459382583585,
+      "self_transition_mean": 0.9600615788378324
+     }
+    },
+    "wide": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.9,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08100997656583786,
+     "filter_miss_power": 0.2,
+     "filter_det_gain": 0.25,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08272489160299301,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9990776964709221,
+        0.9980240773940023,
+        0.9976326960389077,
+        0.9965773513219711
+       ],
+       [
+        1.0,
+        0.998666965157929,
+        0.9972618152385435,
+        0.9969448006205379,
+        0.9961120389891301
+       ]
+      ],
+      "mean_detect_in_fov": 0.007634842017616455,
+      "mean_detect_out_fov": 0.00017174459382583585,
+      "self_transition_mean": 0.9600615788378324
+     }
+    }
+   }
+  },
+  "de_overpass": {
+   "round_robin_alive_k1": {
+    "frozen": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.97,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.0830741673707962,
+     "filter_miss_power": 0.5,
+     "filter_det_gain": 0.5,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08412094786763191,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": true,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9996680167319567,
+        0.9985619196318515,
+        0.9980597936325954,
+        0.9965546599220317
+       ],
+       [
+        1.0,
+        0.9992452411343582,
+        0.9976863800044936,
+        0.9974728448546494,
+        0.9960581046259156
+       ]
+      ],
+      "mean_detect_in_fov": 0.007202403925528296,
+      "mean_detect_out_fov": 0.00010957742809965509,
+      "self_transition_mean": 0.9459304231129202
+     }
+    },
+    "wide": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.97,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.0830741673707962,
+     "filter_miss_power": 0.5,
+     "filter_det_gain": 0.5,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08412094786763191,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9996680167319567,
+        0.9985619196318515,
+        0.9980597936325954,
+        0.9965546599220317
+       ],
+       [
+        1.0,
+        0.9992452411343582,
+        0.9976863800044936,
+        0.9974728448546494,
+        0.9960581046259156
+       ]
+      ],
+      "mean_detect_in_fov": 0.007202403925528296,
+      "mean_detect_out_fov": 0.00010957742809965509,
+      "self_transition_mean": 0.9459304231129202
+     }
+    }
+   },
+   "round_robin_alive_k2": {
+    "frozen": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.9,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08239103481173515,
+     "filter_miss_power": 0.5,
+     "filter_det_gain": 0.5,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08374971896409988,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9996680167319567,
+        0.9985619196318515,
+        0.9980597936325954,
+        0.9965546599220317
+       ],
+       [
+        1.0,
+        0.9992452411343582,
+        0.9976863800044936,
+        0.9974728448546494,
+        0.9960581046259156
+       ]
+      ],
+      "mean_detect_in_fov": 0.007202403925528296,
+      "mean_detect_out_fov": 0.00010957742809965509,
+      "self_transition_mean": 0.9459304231129202
+     }
+    },
+    "wide": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.9,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08239103481173515,
+     "filter_miss_power": 0.5,
+     "filter_det_gain": 0.5,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08374971896409988,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9996680167319567,
+        0.9985619196318515,
+        0.9980597936325954,
+        0.9965546599220317
+       ],
+       [
+        1.0,
+        0.9992452411343582,
+        0.9976863800044936,
+        0.9974728448546494,
+        0.9960581046259156
+       ]
+      ],
+      "mean_detect_in_fov": 0.007202403925528296,
+      "mean_detect_out_fov": 0.00010957742809965509,
+      "self_transition_mean": 0.9459304231129202
+     }
+    }
+   },
+   "all_five_k5": {
+    "frozen": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.9,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08184973150491714,
+     "filter_miss_power": 0.2,
+     "filter_det_gain": 0.25,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08347197622060776,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9996680167319567,
+        0.9985619196318515,
+        0.9980597936325954,
+        0.9965546599220317
+       ],
+       [
+        1.0,
+        0.9992452411343582,
+        0.9976863800044936,
+        0.9974728448546494,
+        0.9960581046259156
+       ]
+      ],
+      "mean_detect_in_fov": 0.007202403925528296,
+      "mean_detect_out_fov": 0.00010957742809965509,
+      "self_transition_mean": 0.9459304231129202
+     }
+    },
+    "wide": {
+     "persistence_tau_now": 12.0,
+     "persistence_tau_fut": 12.0,
+     "persistence_hit": 0.9,
+     "persistence_det_threshold": 0.0,
+     "persistence_val_score": 0.08184973150491714,
+     "filter_miss_power": 0.2,
+     "filter_det_gain": 0.25,
+     "filter_det_threshold": 0.0,
+     "filter_val_score": 0.08347197622060776,
+     "pick_on_grid_edge": {
+      "persistence_tau_now": false,
+      "persistence_tau_fut": false,
+      "persistence_hit": false,
+      "persistence_det_threshold": false,
+      "filter_miss_power": false,
+      "filter_det_gain": false,
+      "filter_det_threshold": false
+     },
+     "filter_fit": {
+      "survive_per_step": [
+       [
+        1.0,
+        0.9996680167319567,
+        0.9985619196318515,
+        0.9980597936325954,
+        0.9965546599220317
+       ],
+       [
+        1.0,
+        0.9992452411343582,
+        0.9976863800044936,
+        0.9974728448546494,
+        0.9960581046259156
+       ]
+      ],
+      "mean_detect_in_fov": 0.007202403925528296,
+      "mean_detect_out_fov": 0.00010957742809965509,
+      "self_transition_mean": 0.9459304231129202
+     }
+    }
+   }
+  }
+ }
+}

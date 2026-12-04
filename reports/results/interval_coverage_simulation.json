@@ -1,0 +1,35 @@
+{
+ "description": "Coverage of the nominal 95 % hierarchical percentile bootstrap interval for a true zero difference (simulation; 17 rounds per match, two episodes per round; 600 trials, 400 replicates).",
+ "rows": [
+  {
+   "matches": 5,
+   "setting": "match effects only",
+   "coverage": 0.8516666666666667
+  },
+  {
+   "matches": 5,
+   "setting": "match and round effects equal",
+   "coverage": 0.8733333333333333
+  },
+  {
+   "matches": 5,
+   "setting": "round effects only",
+   "coverage": 0.9766666666666667
+  },
+  {
+   "matches": 37,
+   "setting": "match effects only",
+   "coverage": 0.9166666666666666
+  },
+  {
+   "matches": 37,
+   "setting": "match and round effects equal",
+   "coverage": 0.9416666666666667
+  },
+  {
+   "matches": 37,
+   "setting": "round effects only",
+   "coverage": 0.9916666666666667
+  }
+ ]
+}

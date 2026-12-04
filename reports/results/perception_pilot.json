@@ -1,0 +1,157 @@
+{
+ "s224_pool16": {
+  "variant": "s224_pool16",
+  "tag": "448x252_q85",
+  "encoder_size": [
+   224,
+   224
+  ],
+  "grid": [
+   16,
+   16
+  ],
+  "tokens_to_adapter": 16,
+  "adapter_parameters": 439943,
+  "train_frames_seen": 53184,
+  "train_seconds": 220.5360758304596,
+  "encoder_ms_per_frame": 0.4278876416376208,
+  "any_auroc": 0.8388674068986568,
+  "any_ap": 0.532630110353027,
+  "any_recall_at_fpr1": 0.17902930402930403,
+  "any_recall_at_fpr5": 0.3804945054945055,
+  "patchmax_auroc": 0.8211257631257631,
+  "patchmax_recall_at_fpr1": 0.1391941391941392,
+  "region_top1_alive_random_frames": 0.8101867572156197,
+  "yaw_abs_err_deg_median": 9.844048917293549,
+  "yaw_abs_err_deg_mean": 17.187379813592262,
+  "alive_auroc": 0.9515966970211452,
+  "det_region_ap_micro_positive_frames": 0.10688142272221299,
+  "det_region_top1_hit_positive_frames": 0.22252747252747251,
+  "val_positive_frames": 2184,
+  "val_other_frames": 12000
+ },
+ "s448_pool16": {
+  "variant": "s448_pool16",
+  "tag": "448x252_q85",
+  "encoder_size": [
+   448,
+   252
+  ],
+  "grid": [
+   18,
+   32
+  ],
+  "tokens_to_adapter": 16,
+  "adapter_parameters": 439943,
+  "train_frames_seen": 53184,
+  "train_seconds": 259.7452414035797,
+  "encoder_ms_per_frame": 0.9559622991529756,
+  "any_auroc": 0.8527970085470085,
+  "any_ap": 0.5657956133397479,
+  "any_recall_at_fpr1": 0.20054945054945056,
+  "any_recall_at_fpr5": 0.4230769230769231,
+  "patchmax_auroc": 0.8354674145299146,
+  "patchmax_recall_at_fpr1": 0.15796703296703296,
+  "region_top1_alive_random_frames": 0.8142614601018676,
+  "yaw_abs_err_deg_median": 9.141403198242188,
+  "yaw_abs_err_deg_mean": 15.90473217808836,
+  "alive_auroc": 0.9680689535422133,
+  "det_region_ap_micro_positive_frames": 0.10671073526848389,
+  "det_region_top1_hit_positive_frames": 0.22206959706959706,
+  "val_positive_frames": 2184,
+  "val_other_frames": 12000
+ },
+ "s448_full": {
+  "variant": "s448_full",
+  "tag": "448x252_q85",
+  "encoder_size": [
+   448,
+   252
+  ],
+  "grid": [
+   18,
+   32
+  ],
+  "tokens_to_adapter": 576,
+  "adapter_parameters": 439943,
+  "train_frames_seen": 53184,
+  "train_seconds": 348.79556941986084,
+  "encoder_ms_per_frame": 2.475358666818495,
+  "any_auroc": 0.8919382249694751,
+  "any_ap": 0.6457517788508639,
+  "any_recall_at_fpr1": 0.2445054945054945,
+  "any_recall_at_fpr5": 0.5274725274725275,
+  "patchmax_auroc": 0.8357351572039071,
+  "patchmax_recall_at_fpr1": 0.18086080586080586,
+  "region_top1_alive_random_frames": 0.8019524617996604,
+  "yaw_abs_err_deg_median": 8.412033081054688,
+  "yaw_abs_err_deg_mean": 14.635540448964086,
+  "alive_auroc": 0.9662104491433864,
+  "det_region_ap_micro_positive_frames": 0.11090823535950728,
+  "det_region_top1_hit_positive_frames": 0.21153846153846154,
+  "val_positive_frames": 2184,
+  "val_other_frames": 12000
+ },
+ "s448up672_full": {
+  "variant": "s448up672_full",
+  "tag": "448x252_q85",
+  "encoder_size": [
+   672,
+   378
+  ],
+  "grid": [
+   27,
+   48
+  ],
+  "tokens_to_adapter": 1296,
+  "adapter_parameters": 439943,
+  "train_frames_seen": 53184,
+  "train_seconds": 323.2229597568512,
+  "encoder_ms_per_frame": 2.303147753510091,
+  "any_auroc": 0.9033317689255188,
+  "any_ap": 0.6906557312839706,
+  "any_recall_at_fpr1": 0.30952380952380953,
+  "any_recall_at_fpr5": 0.5856227106227107,
+  "patchmax_auroc": 0.8505434027777778,
+  "patchmax_recall_at_fpr1": 0.2174908424908425,
+  "region_top1_alive_random_frames": 0.8044142614601019,
+  "yaw_abs_err_deg_median": 7.819862365722656,
+  "yaw_abs_err_deg_mean": 13.893568281277126,
+  "alive_auroc": 0.9622657817564438,
+  "det_region_ap_micro_positive_frames": 0.11585807757515626,
+  "det_region_top1_hit_positive_frames": 0.21108058608058608,
+  "val_positive_frames": 2184,
+  "val_other_frames": 12000
+ },
+ "s896_full": {
+  "variant": "s896_full",
+  "tag": "896x504_q88",
+  "encoder_size": [
+   896,
+   504
+  ],
+  "grid": [
+   36,
+   64
+  ],
+  "tokens_to_adapter": 2304,
+  "adapter_parameters": 439943,
+  "train_frames_seen": 53280,
+  "train_seconds": 413.0267870426178,
+  "encoder_ms_per_frame": 4.655520904350567,
+  "any_auroc": 0.9175043498168498,
+  "any_ap": 0.7286663004105154,
+  "any_recall_at_fpr1": 0.3836996336996337,
+  "any_recall_at_fpr5": 0.6268315018315018,
+  "patchmax_auroc": 0.8771873664529914,
+  "patchmax_recall_at_fpr1": 0.25045787545787546,
+  "region_top1_alive_random_frames": 0.815365025466893,
+  "yaw_abs_err_deg_median": 6.932399749755859,
+  "yaw_abs_err_deg_mean": 12.648899579555858,
+  "alive_auroc": 0.9540943818490508,
+  "det_region_ap_micro_positive_frames": 0.17255240180636125,
+  "det_region_top1_hit_positive_frames": 0.27976190476190477,
+  "val_positive_frames": 2184,
+  "val_other_frames": 12000
+ }
+}

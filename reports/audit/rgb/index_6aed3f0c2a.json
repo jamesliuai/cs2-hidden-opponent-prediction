@@ -1,0 +1,98 @@
+[
+ {
+  "file": "6aed3f0c2a_r10_p8.jpg",
+  "match": "6aed3f0c2a",
+  "round_idx": 10,
+  "pov": 8,
+  "steps": [
+   50,
+   51,
+   54,
+   213,
+   0,
+   234
+  ],
+  "visible_steps_in_clip": 4,
+  "occluded_only_steps_in_clip": 196
+ },
+ {
+  "file": "6aed3f0c2a_r18_p8.jpg",
+  "match": "6aed3f0c2a",
+  "round_idx": 18,
+  "pov": 8,
+  "steps": [
+   301,
+   407,
+   408,
+   409,
+   0,
+   432
+  ],
+  "visible_steps_in_clip": 4,
+  "occluded_only_steps_in_clip": 397
+ },
+ {
+  "file": "6aed3f0c2a_r16_p2.jpg",
+  "match": "6aed3f0c2a",
+  "round_idx": 16,
+  "pov": 2,
+  "steps": [
+   24,
+   54,
+   55,
+   57,
+   0,
+   53
+  ],
+  "visible_steps_in_clip": 5,
+  "occluded_only_steps_in_clip": 41
+ },
+ {
+  "file": "6aed3f0c2a_r04_p8.jpg",
+  "match": "6aed3f0c2a",
+  "round_idx": 4,
+  "pov": 8,
+  "steps": [
+   152,
+   187,
+   194,
+   201,
+   0,
+   199
+  ],
+  "visible_steps_in_clip": 7,
+  "occluded_only_steps_in_clip": 168
+ },
+ {
+  "file": "6aed3f0c2a_r02_p1.jpg",
+  "match": "6aed3f0c2a",
+  "round_idx": 2,
+  "pov": 1,
+  "steps": [
+   50,
+   100,
+   103,
+   104,
+   4,
+   102
+  ],
+  "visible_steps_in_clip": 4,
+  "occluded_only_steps_in_clip": 96
+ },
+ {
+  "file": "6aed3f0c2a_r12_p3.jpg",
+  "match": "6aed3f0c2a",
+  "round_idx": 12,
+  "pov": 3,
+  "steps": [
+   186,
+   189,
+   200,
+   223,
+   18,
+   242
+  ],
+  "visible_steps_in_clip": 10,
+  "occluded_only_steps_in_clip": 204
+ }
+]

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS2 Predicting Hidden Opponents with a Limited Budget of Teammate Frames: technical report</title>
+<meta name="author" content="James Liu">
+<meta name="description" content="Technical report: how much memory can replace camera frames, and how little choosing the camera adds, when tracking hidden opponents in recorded Counter-Strike 2 rounds.">
+<style>
+/* Print layout for the technical report. Design language of the project website: a reading serif for text and
+   headings, the platform sans for labels, captions and tables, near-black ink and one blue accent. US Letter. */
+:root {
+  --ink: #17191c;
+  --ink-2: #464b53;
+  --ink-3: #676c74;
+  --rule: #e3e3de;
+  --rule-strong: #c6c6bf;
+  --accent: #1d5fae;
+  --surface: #f3f3f0;
+  --serif: "Sitka Text", Charter, "Bitstream Charter", "Iowan Old Style", Cambria, Georgia, serif;
+  --serif-display: "Sitka Display", "Sitka Heading", Charter, "Iowan Old Style", Cambria, Georgia, serif;
+  --serif-heading: "Sitka Heading", "Sitka Text", Charter, "Iowan Old Style", Cambria, Georgia, serif;
+  --sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Cascadia Mono", Consolas, ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@page {
+  size: 8.5in 11in;
+  margin: 0.62in 0.75in 0.68in;
+  @top-center {
+    content: "CS2 Predicting Hidden Opponents with a Limited Budget of Teammate Frames";
+    font: 400 7.4pt/1 "Segoe UI", system-ui, sans-serif; color: #8b8f96; vertical-align: bottom; padding-bottom: 0.12in;
+  }
+  @bottom-center {
+    content: counter(page);
+    font: 400 8pt/1 "Segoe UI", system-ui, sans-serif; color: #676c74; vertical-align: top; padding-top: 0.14in;
+  }
+}
+@page :first {
+  @top-center { content: none; }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0; color: var(--ink); background: #fff;
+  font: 400 9.6pt/1.45 var(--serif);
+  font-kerning: normal; text-rendering: optimizeLegibility;
+  font-variant-numeric: lining-nums;
+}
+p, h1, h2, h3 { margin: 0; }
+a { color: inherit; text-decoration: none; }
+code { font-family: var(--mono); font-size: 0.86em; white-space: nowrap; }
+strong { font-weight: 700; }
+em { font-style: italic; }
+
+/* Opening */
+.opening { text-align: center; display: grid; justify-items: center; gap: 0.5rem; padding-top: 0.05in; }
+.kicker { font: 600 7.6pt/1 var(--sans); letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 400 22.5pt/1.16 var(--serif-display); letter-spacing: -0.012em; max-width: 6.2in; text-wrap: balance; margin-top: 0.06in; }
+h1 .project { color: var(--accent); font-weight: 600; }
+.subtitle { font: italic 400 12pt/1.4 var(--serif); color: var(--ink-2); max-width: 5.2in; text-wrap: balance; }
+.author { font: 500 10.5pt/1.3 var(--sans); margin-top: 0.08in; }
+.links { font: 400 8.2pt/1.5 var(--sans); color: var(--ink-3); }
+.links a { color: var(--ink-2); border-bottom: 0.6pt solid var(--rule-strong); }
+
+/* Abstract */
+.abstract { max-width: 6.15in; margin: 0.2in auto 0; display: grid; gap: 0.07in; }
+.abstract h2 { text-align: center; font: 600 7.6pt/1 var(--sans); letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.04in; }
+.abstract p { font-size: 9.35pt; line-height: 1.47; }
+.runin { font-weight: 700; }
+
+/* Key numbers */
+.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 0.22in; max-width: 6.6in; margin: 0.2in auto 0;
+        border-top: 1.2pt solid var(--ink); border-bottom: 0.6pt solid var(--rule-strong); padding: 0.1in 0 0.11in; }
+.key { display: grid; gap: 0.03in; align-content: start; }
+.key b { font: 400 19pt/1.05 var(--serif-display); color: var(--accent); letter-spacing: -0.01em; }
+.key span { font: 400 7.7pt/1.38 var(--sans); color: var(--ink-2); }
+
+/* Sections: text at a reading measure; figures and tables use the whole width */
+.section { margin-top: 0.2in; }
+.section > p, .section > ul, .section > h3, .section > .note { max-width: 6.35in; margin-inline: auto; }
+.section > p + p { margin-top: 0.07in; }
+h2 { text-align: center; font: 400 14.5pt/1.2 var(--serif-heading); letter-spacing: -0.005em; margin-bottom: 0.1in; break-after: avoid; break-inside: avoid; }
+h2 .n { display: block; font: 600 7.6pt/1 var(--sans); color: var(--accent); letter-spacing: 0.08em; margin-bottom: 0.05in; }
+h3 { font: 650 9.6pt/1.35 var(--sans); margin-top: 0.13in; margin-bottom: 0.03in; break-after: avoid; }
+h3 .id { font-weight: 400; color: var(--ink-3); }
+.section ul { margin-top: 0.06in; margin-bottom: 0.06in; padding-left: 0.2in; display: grid; gap: 0.04in; }
+.section li::marker { color: var(--ink-3); }
+.tag { font: 500 0.8em/1 var(--sans); color: var(--ink-3); white-space: nowrap; }
+
+/* Figures */
+figure { margin: 0.12in auto 0.14in; break-inside: avoid; display: grid; gap: 0.07in; justify-items: center; }
+figure img { display: block; width: 100%; height: auto; }
+figure.w95 img { width: 95%; } figure.w90 img { width: 90%; } figure.w86 img { width: 86%; }
+figure.w80 img { width: 80%; } figure.w74 img { width: 74%; } figure.w66 img { width: 66%; }
+figure.teaser img { width: 56%; border-radius: 5px; }
+figcaption { font: 400 7.9pt/1.45 var(--sans); color: var(--ink-2); max-width: 6.35in; text-align: left; }
+figcaption .fig { color: var(--ink); font-weight: 650; }
+figcaption .credit { display: block; margin-top: 0.03in; color: var(--ink-3); }
+
+/* Tables: rules above and below, no vertical lines */
+.table { max-width: 6.6in; margin: 0.12in auto 0.14in; break-inside: avoid; }
+table { width: 100%; border-collapse: collapse; font: 400 7.9pt/1.38 var(--sans); font-variant-numeric: tabular-nums; }
+caption { caption-side: top; text-align: left; padding-bottom: 0.06in; color: var(--ink-2); font-size: 7.9pt; line-height: 1.45; }
+caption .fig { color: var(--ink); font-weight: 650; }
+thead th { border-top: 1.1pt solid var(--ink); border-bottom: 0.6pt solid var(--ink-3); font-weight: 600; text-align: left; vertical-align: bottom; }
+th, td { padding: 0.035in 0.1in 0.035in 0; text-align: left; vertical-align: top; }
+th:last-child, td:last-child { padding-right: 0; }
+tbody tr:last-child > * { border-bottom: 1.1pt solid var(--ink); }
+tbody th { font-weight: 400; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+tr.total > * { font-weight: 650; border-top: 0.6pt solid var(--ink-3); }
+.ok { color: var(--accent); font-weight: 600; }
+.open { color: var(--ink-3); }
+.t-id { font-weight: 650; color: var(--accent); white-space: nowrap; }
+
+/* References and closing notes */
+.refs { max-width: 6.35in; margin-inline: auto; padding: 0; list-style: none; display: grid; gap: 0.035in; font: 400 8.1pt/1.42 var(--serif); }
+.refs li { padding-left: 0.22in; text-indent: -0.22in; }
+.refs .u { font-family: var(--sans); font-size: 7.6pt; color: var(--ink-3); }
+.note { font: 400 8.3pt/1.5 var(--sans); color: var(--ink-2); }
+.closing { border-top: 0.6pt solid var(--rule-strong); margin-top: 0.22in; padding-top: 0.1in; }
+.keep { break-inside: avoid; }
+.page-break { break-before: page; }
+</style>
+</head>
+<body>
+
+<header class="opening">
+  <p class="kicker">Technical report · December 2026</p>
+  <h1><span class="project">CS2</span> Predicting Hidden Opponents with a Limited Budget of Teammate Frames</h1>
+  <p class="subtitle">When memory saves frames, and why choosing the camera adds little</p>
+  <p class="author">James Liu</p>
+  <p class="links"><a href="https://jamesliuai.github.io/cs2-hidden-opponent-prediction/">Project website</a> &nbsp;·&nbsp; <a href="https://github.com/jamesliuai/cs2-hidden-opponent-prediction">Code and results</a> &nbsp;·&nbsp; <a href="https://github.com/jamesliuai/cs2-hidden-opponent-prediction/blob/main/reports/REPORT.md">Full report with every table</a></p>
+</header>
+
+<section class="abstract" aria-label="Abstract">
+  <h2>Abstract</h2>
+  <p><span class="runin">Question.</span> Five teammates in a Counter-Strike 2 round each carry a camera. To know where the five opponents are, a system could run a vision model on all five feeds all the time, or read a few frames and remember what they showed. How few frames are enough, and does it pay to choose which camera to read?</p>
+  <p><span class="runin">Setup.</span> Recorded rounds of professional play are replayed so that every policy faces exactly the same round. Four times a second a policy buys one, two or all five current frames without seeing them first, and an observer gives, for each of 64 map regions, the probability that an opponent stands there now and one second later. The method was developed on one map; 31 hypotheses were frozen in code before seven held-out maps (37 matches) were scored.</p>
+  <p><span class="runin">Findings.</span> All 31 hypotheses came out as stated. With memory, 1.47 frames per second match the same network without memory reading all 20: fourteen times fewer frames. An explicit record of what was seen, where and when, beats a recurrent state alone, and the learned observer beats two tuned classical trackers by 4.25 to 6.57&#8239;%. Choosing the camera adds little: complete information improves on simply taking turns by only 1.6&#8239;%, and a learned selector ties with taking turns. Read from pixels through a frozen encoder, 58&#8239;% of the improvement that the frames' labels give survives on a held-out map.</p>
+  <p><span class="runin">Scope.</span> Most results replace perception by the dataset's labels of what a frame shows; one training run per map is registered, and two more, added afterwards, repeat 32 of 34 verdicts.</p>
+</section>
+
+<div class="keys" role="list" aria-label="Key numbers">
+  <div class="key" role="listitem"><b>14&times;</b><span>fewer frames: with memory, 1.47 frames/s [1.17, 1.84] match the memoryless observer reading all 20 frames/s</span></div>
+  <div class="key" role="listitem"><b>&minus;1.6&#8239;%</b><span>Brier score of all five feeds against taking turns at one frame per step: the headroom for any selector that chooses before it sees</span></div>
+  <div class="key" role="listitem"><b>&minus;0.06&#8239;%</b><span>learned camera selector against taking turns [&minus;0.19, +0.07]: equivalent within the registered &plusmn;1&#8239;%</span></div>
+  <div class="key" role="listitem"><b>58&#8239;%</b><span>of the label-token improvement kept when reading raw frames at one frame per step, held-out map [50.1, 66.6]</span></div>
+</div>
+
+<section class="section" id="introduction">
+  <h2><span class="n">1</span>Introduction</h2>
+  <p>Keeping track of agents that cannot be seen is a basic problem for any system that watches a shared scene through several moving cameras. Processing every camera at every moment is the simple answer and the expensive one; the alternative is to look at fewer frames and keep, between glances, a belief about where things are. How much can memory replace the frames that are skipped, and is it worth choosing which camera to read rather than simply taking turns?</p>
+  <p>Counter-Strike 2 is a good place to measure both. Each player's first-person view is a camera that moves with them, and opponents are mostly hidden behind walls. A recent public dataset (Ramesh, 2026) provides ten synchronized first-person recordings for every round of hundreds of professional matches, with per-tick labels of every player's position and of who is in whose view. A recorded round does not react to what an observer looks at, so camera-choice policies can be compared on exactly the same evolving world, frame for frame, which a live game does not allow.</p>
+  <figure class="teaser">
+    <img src="figures/teaser.jpg" alt="Left, five teammate camera views with one highlighted and one marked player down; right, a top-down map of de_dust2 divided into regions shaded by the model's belief, with white dots at the opponents' true positions.">
+    <figcaption><span class="fig">Figure 1.</span> One decision on a held-out round. Left: the five teammates' cameras; only the highlighted one is read at this step, and a dead player's camera returns nothing. Right: the belief, the probability that each of 64 regions holds an opponent; white dots mark the opponents' true positions, which the model never sees. Raw frames, learned selector at one frame per step, development map <code>de_dust2</code>, a test match not used in training; frame from the project video, whose clip was picked for action, not as a typical round.<span class="credit">Gameplay frames: CounterStrike-Dataset (Ramesh, 2026), CC BY-NC 4.0, resized and cropped. Counter-Strike 2 &copy; Valve.</span></figcaption>
+  </figure>
+  <p>This report studies an observer that may read only a limited budget of its own team's camera frames and must report, four times a second, the probability that each part of the map holds an opponent (Figure&nbsp;1). It keeps the two questions apart, because they came out differently. <strong>Memory is worth a lot:</strong> about one and a half frames per second match the same network without memory reading all twenty. <strong>Selection is worth little:</strong> reading all five cameras instead of one in turn improves the score by only 1.6&#8239;%, and a learned selector ties with taking turns.</p>
+  <p>The study was pre-registered: the method was developed on one map, then its code, its hypotheses and the rule deciding each were frozen before seven other maps were scored. The contribution is the measurement and the instrument, a budgeted replay environment with a strict information contract and the models and analysis built on it, not a new learning algorithm (prior work: Section&nbsp;6). The full report in the repository gives every hypothesis, table and per-map result.</p>
+</section>
+
+<section class="section" id="task">
+  <h2><span class="n">2</span>Task and data</h2>
+  <p><strong>Recordings.</strong> The data are the CounterStrike-1K release of the CounterStrike dataset (Ramesh, 2026), pinned to one revision: 318 matches, 6,508 rounds and ten synchronized first-person recordings per round, 1,209 hours of video on eight maps, with tick-level labels of every player's position and of which opponents are in each player's view. Frames show the player's view with the weapon model and no interface: no radar, no kill feed, no health bar. Whole matches are assigned to training, validation and test (233&nbsp;/&nbsp;43&nbsp;/&nbsp;42).</p>
+  <p><strong>One decision step.</strong> An episode is one round seen by one team, on a grid of four decision steps per second. At each step (Figure&nbsp;2) the policy names the camera slots it wants, one, two or all five (4, 8 or 20 frames per second). The environment returns the current frames of those slots and nothing else, and charges every request, including one for a camera whose player has died. The observer writes the new frames into its memory and outputs, for each of 64 map regions, the probability that at least one living opponent stands in it now and one second ahead; an evaluator that the models cannot reach scores the output against the recorded positions.</p>
+  <figure class="w90">
+    <img src="figures/decision_step.png" alt="Flow diagram: memory feeds the policy, which names cameras; the replay environment returns only paid frames from the recorded round; the observer updates the belief over 64 regions; an evaluator scores it against true positions on the private side.">
+    <figcaption><span class="fig">Figure 2.</span> One decision step. The policy chooses before it sees any current frame. Only the frames it paid for cross from the recorded round to the models; positions, visibility labels and the unselected frames stay on the private side and are read by the evaluator alone.</figcaption>
+  </figure>
+  <p><strong>The information contract.</strong> A policy may use the frames it bought earlier, its own query history, the elapsed time, the map and side; it never receives anything from a camera it did not pay for at this step, any label, or anything from a later step. Camera slots are shuffled for every episode. Tests attack the contract: outputs must not change when unselected frames or the future are replaced by noise, a policy that reaches for labels raises an error, and trained weights must be bit-identical when the test split is replaced by noise before training.</p>
+  <p><strong>What is scored.</strong> Each map is divided into 64 regions, fitted on player positions of the training matches so that they respect the game's named places. A region's label is 1 if at least one living opponent stands in it. The primary score is the Brier score (Brier, 1950) for current occupancy over all regions and live steps; log loss and both scores one second ahead are secondary. Probabilities are recalibrated with two parameters per output on validation rounds. Results are relative differences in Brier score (negative: the first-named system is better), with 95&#8239;% intervals in square brackets from a hierarchical bootstrap over matches and rounds within matches.</p>
+  <p><strong>Direct evidence is rare.</strong> A purchased frame shows an opponent only 1.4 to 2.2&#8239;% of the time, depending on the map, and 69 to 76&#8239;% of the region-steps that hold an opponent belong to opponents that no teammate has had in view so far in the round. An observer has to reason mostly from where its own teammates are and how rounds usually unfold.</p>
+</section>
+
+<section class="section" id="models">
+  <h2><span class="n">3</span>Models and baselines</h2>
+  <p><strong>Two ways to read a frame.</strong> On the main track a purchased frame is replaced by a <em>label token</em>: what a perfect single-frame perception would report, namely the camera player's own region, position and heading, and how many opponents the dataset marks as visible in that frame, by region. This isolates memory and selection from perception error; it is a diagnostic, not a deployable system (the token also carries health and flash state, which a frame does not show). On the <em>visual track</em> a purchased frame (448&nbsp;&times;&nbsp;252 pixels, upsampled to 672&nbsp;&times;&nbsp;378) is encoded by a frozen DINOv2 ViT-S/14 (Oquab et al., 2024), and a small cross-fitted adapter turns its patch tokens into an evidence token of the same layout. This track needs every frame of a map, more than two million, so it exists for the development map and one held-out map.</p>
+  <p><strong>The observer.</strong> The main observer (1.5 million parameters) receives at each step, for each slot, the token of a purchased frame or a code for <em>not asked</em>, <em>no frame</em> or <em>withheld</em>, with the slot's staleness, the elapsed time and the side. Two memories run in parallel: a <strong>recurrent state</strong>, a GRU with 384 units (Cho et al., 2014), and an <strong>evidence memory</strong> that keeps, for every region and five time constants from a fraction of a second to about a minute, the strongest sighting bought so far, fading with time. The evidence memory starts out as the classical <em>last seen</em> rule and is trained from there. It is trained with binary cross-entropy under random camera schedules mixed with rotations. The ablations change the memory and nothing else: recurrent state only (tuned on its own, twelve configurations), evidence memory only, no memory at all, and the evidence memory learned from a random initialisation.</p>
+  <p><strong>References without a learned memory.</strong> A <em>side-and-time prior</em> gives occupancy by map, side and elapsed time and uses no frame. A <em>persistence rule</em> keeps a region marked after a sighting and lets it fade towards the prior. A <em>transition filter</em> propagates expected opponent counts between regions with transition, death and field-of-view models estimated from training rounds. Both are tuned on validation, separately for every setting, and read less of each token than the learned observer, so comparisons with them are comparisons between systems.</p>
+  <p><strong>Choosing the camera.</strong> The reference for every statement about selection is a <em>rotation</em> over living teammates: at each step, the slot that has waited longest. Other rules include a random living teammate and <em>follow the last sighting</em>, which prefers the slot whose last frame showed opponents, with a bonus for slots that have waited long. The proposed <em>gain selector</em> learns from counterfactual rollouts: on training rounds the replay is branched at sampled steps, each candidate camera's frame is bought and the rollout continued for eight steps, and a small network shared across slots learns to predict, from the permitted history, how much that frame lowers the realised loss; the camera with the highest predicted gain is bought. Two published methods were ported as baselines: <em>MVSelect</em> (Hou, Gould and Zheng, 2024), Q-learning view selection for one static instant, and the <em>camera scheduler</em> of Sharma, Anand and Kaul (2022), Q-learning over last-sighting bookkeeping. Two hindsight diagnostics read hidden state and are not deployable: a visibility oracle that buys the frame showing the most opponents, and a clairvoyant query that buys the frame after which the realised loss is lowest.</p>
+  <p>A null result for selection would say little unless the same training can find a gain where one exists. A <strong>control task</strong> keeps the replays but replaces what the frames report: at every step one feed reports all living opponents, and this beacon moves to another feed every few seconds, so which camera is read matters by construction.</p>
+</section>
+
+<section class="section" id="design">
+  <h2><span class="n">4</span>Study design</h2>
+  <p>All design work happened on <code>de_dust2</code>, the development map, whose numbers are never evidence. The claims were tested on the seven other maps (37 test matches, 1,228 episodes), on which no occupancy model, policy or diagnostic had been run before the freeze. Before any run on those maps, 31 hypotheses and 3 manipulation checks, the exact command each map gets and the decision rule were written into code and frozen on 2 December 2026 (code identity <code>da134a736845498b</code>, a digest of the package sources that every stored result row carries). A hypothesis is <strong>confirmed</strong> when its pooled 95&#8239;% interval satisfies the stated rule and at least six of the seven maps agree in direction, <strong>refuted</strong> when the interval lies entirely on the other side, and <strong>inconclusive</strong> otherwise; there is no adjustment for multiplicity. The registered analysis rests on one training run per map. The visual track on the held-out map <code>de_mirage</code> has its own list of 32 hypotheses, frozen before any observer or policy ran on that map's frames.</p>
+  <p>Five independent reviews were run where a mistake would matter most, each by a separate automated reviewer with read-only access to the project: an adversarial attack on the leakage guarantees (12 real defects found and fixed before the freeze; no leakage path), a review of the hypothesis list, two reviews of the text against the result files, and a review of the replication analysis before it ran. The first review's most serious finding, that the development map's test split had been used for development, produced the confirmatory design.</p>
+</section>
+
+<section class="section" id="results">
+  <h2><span class="n">5</span>Results</h2>
+  <p>Numbers are pooled over the seven held-out maps on the label-token track, from the one registered training run per map, unless stated otherwise. All 31 hypotheses were confirmed, none refuted and none inconclusive, as were the 3 manipulation checks; six hypotheses state an equivalence or a limit rather than a gain. Afterwards every held-out map was trained twice more with other seeds, an exploratory replication whose analysis was fixed before those runs started: both new seeds give the registered verdict for 32 of the 34 statements (the other two are inconclusive with one of them; Section&nbsp;5.2), and pooled estimates vary between seeds with a median standard deviation of 0.06 percentage points. The gate came first: five feeds beat a single teammate's feed by 4.42&#8239;% [4.05, 4.80] <span class="tag">C1</span>, so the task is not solved by one view.</p>
+
+  <h3>5.1 Memory saves frames</h3>
+  <p>The observer with memory, fed by a rotation, was run at decreasing frame rates down to one frame every eight seconds (Figure&nbsp;3). It reaches the score of its own memoryless version fed all five feeds at <strong>1.47 frames/s</strong> [1.17, 1.84] <span class="tag">C3-2</span>: fourteen times fewer frames for the same pooled score, on six of seven maps (<code>de_inferno</code> needs 6.1 frames/s, above the registered bound of 4). It matches the persistence rule fed all five feeds at 0.72 frames/s [0.54, 0.97] <span class="tag">C3-1</span>, a comparison between systems, since the rule reads sightings only. Equal pooled scores hide different errors: near the matching rate the observer is worse than its memoryless version on opponents in view, and better on opponents seen in the last eight seconds but out of view now.</p>
+  <figure class="w86">
+    <img src="figures/frontier_confirmatory_priv_full.png" alt="Line chart of Brier score against frames per second on a log scale, falling from 0.0414 at 0.125 frames per second to 0.0387 at 20; dashed reference levels for the prior, the persistence rule, the recurrent-only observer and the memoryless observer; drop lines at 0.72 and 1.47 frames per second.">
+    <figcaption><span class="fig">Figure 3.</span> Accuracy against frames bought (lower is better). Blue: the main observer on a rotation at decreasing frame rates, then two frames per step (8 frames/s) and all five feeds (20 frames/s). Dashed: alternatives fed all five feeds, and the prior, which uses no frame. Drop lines: where the observer matches its memoryless version (1.47 frames/s) and the persistence rule (0.72 frames/s).</figcaption>
+  </figure>
+
+  <h3>5.2 The kind of memory matters</h3>
+  <p>Against the same network without memory, the observer is better by 3.42&#8239;% [3.02, 3.81] at one frame per step and 3.11&#8239;% [2.70, 3.53] with all five feeds <span class="tag">C2a</span> (Figure&nbsp;4). The explicit evidence memory carries most of this: removing it and keeping the recurrent state costs 2.76&#8239;% [2.36, 3.17] and 4.36&#8239;% [3.94, 4.83] <span class="tag">C2b-1, C2b-2</span>. The recurrent state alone is a weak reference as trained: with all five feeds it scores worse than no memory at all (0.04045 against 0.03993, on all seven maps), and on opponents in view its Brier score is 0.68 against 0.07 for the main observer. The record's hand-written start is part of its advantage but not all of it: learned from a random initialisation, the evidence memory still beats the recurrent state by 1.91&#8239;% [1.46, 2.36] and 2.69&#8239;% [2.19, 3.17] <span class="tag">C2b-3, C2b-4</span>.</p>
+  <figure class="w80">
+    <img src="figures/forest_memory_confirmatory_priv_full.png" alt="Forest plot of twelve memory hypotheses with pooled relative differences between minus 6.6 and minus 0.3 percent, all confirmed, with per-map dots and a plus or minus one percent equivalence band.">
+    <figcaption><span class="fig">Figure 4.</span> What the memory is worth. Relative difference in Brier score between the first-named observer and its comparison on the same frames (negative: the first-named is better), pooled over the seven held-out maps; bars are 95&#8239;% intervals, grey dots single maps. Dashed lines: the &plusmn;1&#8239;% margin of the two equivalence hypotheses.</figcaption>
+  </figure>
+  <p>The converse was registered as an equivalence: adding the recurrent state to the evidence memory should change the score by less than 1&#8239;%. It does, &minus;0.32&#8239;% [&minus;0.56, &minus;0.09] and &minus;0.57&#8239;% [&minus;0.76, &minus;0.37] <span class="tag">C2d</span>, but the small direction does not replicate: of the two further training runs per map, one repeats it (inconclusive by the map count) and the other reverses it (+0.31&#8239;% [+0.09, +0.54] at one frame per step, +0.04&#8239;% [&minus;0.19, +0.27] with all five feeds). In every run both intervals lie inside the &plusmn;1&#8239;% margin, so by the protocol's standard an observer that keeps only the record of what was seen does as well. Against the classical trackers the learned observer is better by 4.25 to 4.41&#8239;% (persistence rule) and 6.07 to 6.57&#8239;% (transition filter) <span class="tag">C2c</span>; re-tuning both trackers on wider search ranges moved none of these differences by 0.01 percentage points. With all five feeds, its whole advantage over the persistence rule lies on opponents unseen for more than two seconds or never seen; on opponents in view or seen within two seconds the rule is slightly better.</p>
+
+  <h3>5.3 Choosing the camera adds little</h3>
+  <p>Headroom first. With the observer held fixed, reading all five feeds instead of one per step in rotation improves the score by only 1.63&#8239;% [1.41, 1.85] <span class="tag">C4-1</span>, and by 1.94&#8239;% [1.71, 2.16] when each setting gets its own fine-tuned observer <span class="tag">C4-1b</span>; an oracle that always buys the frame showing the most opponents gains 1.70&#8239;% <span class="tag">C4-2</span>. A selector that chooses before it sees cannot be expected to gain more than complete information, so the original plan's target, a Brier score 5&#8239;% below the rotation and the strongest adapted learned selector, was out of reach for any such selector with this observer. Only the clairvoyant query, which reads the labels to choose, gains that much (7.94&#8239;%; it even beats all five feeds, <span class="tag">C4-3</span>).</p>
+  <figure class="w80">
+    <img src="figures/forest_selection_confirmatory_priv_full.png" alt="Forest plot of every camera policy at one frame per step against the rotation: complete information near minus 1.6 to minus 1.9 percent, the gain selector at minus 0.06 percent, ported methods and simple rules near or above zero, a clairvoyant diagnostic at minus 7.9 percent, and the minus 5 percent target as a dashed line.">
+    <figcaption><span class="fig">Figure 5.</span> Which camera to buy. Every policy at one frame per step against the rotation over living teammates (negative: better than taking turns), same observer. Orange: complete information; green: selectors learned from permitted history; grey: hand-written rules; hollow: hindsight diagnostics that read hidden state. Dashed: the &minus;5&#8239;% target of the original plan.</figcaption>
+  </figure>
+  <p>The learned gain selector matches the rotation to within 1&#8239;% in either direction: &minus;0.06&#8239;% [&minus;0.19, +0.07] <span class="tag">C5-1</span>. It beats the ports of MVSelect (by 1.84&#8239;%) and of the camera scheduler (by 0.44&#8239;%) <span class="tag">C5-2, C5-3</span>, both of which are worse than simply taking turns. A random living teammate is worse than taking turns by 0.40&#8239;% [0.25, 0.55] <span class="tag">C5-4</span>: regular coverage is worth something. The one deployable policy that beat taking turns was hand-written: <em>follow the last sighting</em>, by 0.23&#8239;% [0.12, 0.33], a small, descriptive difference that both further training runs repeat. Is the selector training simply unable to find gains? On the control task, where one feed at a time reports every opponent, the same training recovered 69&#8239;% [67, 71] and 70&#8239;% [68, 72] of the gap between the rotation and all five feeds on the two control maps (registered threshold: more than half). The machinery finds a gain where one exists; on the real task there is little to find.</p>
+
+  <h3>5.4 Where the skill comes from</h3>
+  <p>Each region-step that holds an opponent was assigned to a stratum by how recently any teammate had that opponent in view, a reference that does not depend on which frames a policy bought. Per opponent, frames help most where they show something: on opponents in view the rotation lowers the Brier score from 0.83 (prior) to 0.37, and all five feeds to 0.07. Summed over the map, though, opponents nobody has seen in the round hold 72&#8239;% of the region-steps with an opponent, and the rotation improves on the prior more on them than on opponents in view or seen within two seconds <span class="tag">C6-1</span>. Much of the skill does not depend on sightings: with every purchased frame that showed an opponent withheld, the observer keeps 62&#8239;% of its improvement over the prior at one frame per step and 48&#8239;% with all five feeds, but with no frames at all only 7&#8239;% and 6&#8239;%. One reading, examined on the development map only, is that frames tell the observer where its own teammates are and look. The extra sixteen frames per second of complete information, by contrast, act mostly on recent sightings <span class="tag">C6-2</span>.</p>
+
+  <h3>5.5 The observer uses what it saw</h3>
+  <p>The frames a policy bought are replayed with one intervention, purchase times and costs untouched. Withholding every purchased frame that showed an opponent hurts by 4.76&#8239;% [4.29, 5.30] more than withholding as many time-matched frames without one <span class="tag">C7-2</span> (all five feeds; 2.80&#8239;% at one frame per step, <span class="tag">C7-3</span>), while withholding the matched frames alone changes nothing. More than a quarter of that damage falls on opponents out of view at that moment but seen earlier, which is what the memory had kept <span class="tag">C7-6, C7-7</span>. The order of old evidence matters too: shuffling the frames of the first half of a round worsens the score on the second half by 0.51&#8239;% [0.28, 0.74] <span class="tag">C7-5a</span>, which an observer without memory could not show. Figure&nbsp;6 shows the memory directly: when an opponent is on a purchased frame the observer puts 0.85 on the right region, a quarter of a second later 0.58, after one to two seconds 0.39 and after four to eight seconds 0.22, while a recurrent state alone puts 0.18 there even at the moment of the sighting.</p>
+  <figure class="w86">
+    <img src="figures/conf_retention.png" alt="Line chart of the probability on an opponent's true region against time since the opponent last appeared on a purchased frame: the main observer falls from 0.85 in view to about 0.1 after 32 seconds; the recurrent-only observer and the observer with sightings withheld stay near 0.13 to 0.18.">
+    <figcaption><span class="fig">Figure 6.</span> How long a sighting stays in the belief. Mean probability on the region an opponent is really in, by time since that opponent last appeared on a purchased frame (rotation, one frame per step; 37 test matches; thin lines: single maps). The last column holds opponents never shown. Descriptive.</figcaption>
+  </figure>
+
+  <h3>5.6 From pixels, and what it costs</h3>
+  <p>The visual track repeats the study with raw frames on the one held-out map that has them, <code>de_mirage</code> (5 test matches). Read through the frozen encoder, one frame per step lowers the prior's Brier score by 4.30&#8239;% [3.26, 5.35] <span class="tag">V2</span>, and video keeps 58.2&#8239;% [50.1, 66.6] of the improvement that label tokens of the same frames give <span class="tag">V5</span> (46.9&#8239;% with all five feeds). With this encoder and frame size, perception is what limits the system: the observer fed frames scores 3.33&#8239;% worse than the same design fed label tokens at one frame per step and 5.36&#8239;% worse with all five feeds <span class="tag">V3, V4</span>. Of the 32 visual hypotheses, 26 were confirmed, none refuted and 6 stayed inconclusive (Table&nbsp;1).</p>
+  <p>Three things weaken on video. More feeds add almost nothing the observer can use <span class="tag">V21</span>. Sightings carry little: withholding every frame that shows an opponent changes the score by only 0.16&#8239;% with all five feeds, against 5.28&#8239;% with label tokens on the same map. And memory helps only where frames are scarce <span class="tag">V6, V7</span>. At 1&#8239;% false alarms the adapter flags only about a third of the frames that show an opponent, who is often a few pixels wide at this size, while it reads the camera player's own region far more reliably (85&#8239;% top-1). One reading, which no run isolates, is that on video the frames help mainly through what they say about the teammate holding the camera and what they show to be empty.</p>
+  <p>Run decision by decision from the original video on an RTX 4070 Ti, one frame per step costs 7.9&nbsp;ms of GPU time per decision and all five feeds 13.3&nbsp;ms, because the observer step and fixed overheads do not shrink with the number of frames. Both run far inside real time (3.2 and 5.3&#8239;% of it), so on one desktop GPU the saving is throughput, not feasibility; and since the recordings have a key frame only every 187 frames on average, a system that may ask any camera next must keep all five decoders running or accept a delay.</p>
+  <div class="table">
+    <table>
+      <caption><span class="fig">Table 1.</span> Selected hypotheses of the visual track, held-out map <code>de_mirage</code>. With one map and five test matches a verdict needs the bootstrap interval and, where the statistic has one, a Student-t interval over matches to agree; <em>narrowly</em>: an interval end within a tenth of its width of the bound.</caption>
+      <thead><tr><th>ID</th><th>Statement</th><th class="num">Estimate</th><th class="num">95&#8239;% interval</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td class="t-id">V2</td><td>One frame per step beats the prior, which sees nothing</td><td class="num">&minus;4.30&#8239;%</td><td class="num">[&minus;5.35, &minus;3.26]</td><td class="ok">Confirmed</td></tr>
+        <tr><td class="t-id">V5</td><td>Video keeps more than half of the label-token improvement</td><td class="num">58.2&#8239;%</td><td class="num">[50.1, 66.6]</td><td class="ok">Confirmed narrowly</td></tr>
+        <tr><td class="t-id">V3</td><td>Frames score worse than label tokens of the same frames</td><td class="num">+3.33&#8239;%</td><td class="num">[+2.61, +4.08]</td><td class="ok">Confirmed</td></tr>
+        <tr><td class="t-id">V6</td><td>Memory beats no memory, one frame per step</td><td class="num">&minus;1.30&#8239;%</td><td class="num">[&minus;2.00, &minus;0.69]</td><td class="ok">Confirmed</td></tr>
+        <tr><td class="t-id">V7</td><td>Memory beats no memory, all five feeds</td><td class="num">0.00&#8239;%</td><td class="num">[&minus;0.55, +0.53]</td><td class="open">Inconclusive</td></tr>
+        <tr><td class="t-id">V21</td><td>All five feeds and the rotation agree within &plusmn;1&#8239;%</td><td class="num">0.00&#8239;%</td><td class="num">[&minus;0.35, +0.39]</td><td class="ok">Confirmed</td></tr>
+        <tr><td class="t-id">V25</td><td>The gain selector and the rotation agree within &plusmn;1&#8239;%</td><td class="num">0.00&#8239;%</td><td class="num">[&minus;0.27, +0.26]</td><td class="ok">Confirmed</td></tr>
+        <tr><td class="t-id">V19</td><td>Memory matches all five feeds without memory at &le;&nbsp;4 frames/s</td><td class="num">3.86 frames/s</td><td class="num">[0.96, not reached]</td><td class="open">Inconclusive</td></tr>
+        <tr><td class="t-id">VM1</td><td>Withholding sightings hurts (all five feeds; a manipulation check)</td><td class="num">+0.16&#8239;%</td><td class="num">[+0.02, +0.32]</td><td class="open">Inconclusive</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<section class="section" id="related">
+  <h2><span class="n">6</span>Related work</h2>
+  <p>The recordings come from the CounterStrike dataset (Ramesh, 2026), a multi-view collection of professional play built for imitation learning and world modelling. X-Ego (Wang, Hans and Ustun, 2025) learns team-level representations from several players' first-person videos and predicts which named places teammates and enemies occupy; it aggregates the views it is given and has no policy for choosing among them. The StarCraft defogger (Synnaeve et al., 2018) estimates and forecasts hidden units from partial observations, without a choice of what to observe. Among methods that choose views, MVSelect (Hou, Gould and Zheng, 2024) learns which views of one static instant to process, Sharma, Anand and Kaul (2022) learn which camera of a network to query to keep tracking one target, and DirCast (Gao et al., 2026) directs live Dota 2 broadcasts with a video-language model that previews every feed at low resolution before choosing one. A small literature search found no prior work that combines a per-step budget of frames bought without preview, a memory, and a calibrated belief over hidden opponents from first-person video, which is an absence in a small search, not proof of absence.</p>
+</section>
+
+<section class="section" id="limitations">
+  <h2><span class="n">7</span>Limitations</h2>
+  <ul>
+    <li><strong>Labels stand in for perception</strong> in the main results, and the label token carries health and flash state that a frame does not show. The visual track covers one held-out map with five test matches.</li>
+    <li><strong>One registered training run per map.</strong> The two further runs are exploratory; the control task and the visual track rest on one run each.</li>
+    <li><strong>Choices made with development results in view.</strong> The evidence memory, the early-stopping rule and the rewritten hypothesis list preceded the freeze but followed results on the development map. One held-out map, <code>de_mirage</code>, was analysed alone when it finished, about an hour after the freeze.</li>
+    <li><strong>Selection with a fixed observer.</strong> Joint training of observer and selector was tried on the development map only; a stronger selector might find gains this one does not. The classical trackers read less of each frame than the learned observer, and the ported selection methods are re-implementations.</li>
+    <li><strong>One data release and a coarse target.</strong> All matches come from one release of professional play on eight maps, and the target is occupancy of 64 regions, now and one second ahead.</li>
+  </ul>
+</section>
+
+<section class="section" id="release">
+  <h2><span class="n">8</span>Code, data and licences</h2>
+  <p>The repository holds the replay environment, models, baselines, frozen protocol, the stored results (aggregate scores and intervals), the analysis, the full report, the reviews and a ledger of every run; its 166 tests pass against the frozen code. It does not contain the dataset: the scripts download what they need from the pinned revision and record the hash of every file read. Figure&nbsp;1 and a few credited videos and images in the repository, listed in its data notice, show frames of CounterStrike-Dataset (Ramesh, 2026), used under CC BY-NC 4.0 for non-commercial purposes; Counter-Strike 2 and its assets are the property of Valve Corporation, and this project is not affiliated with or endorsed by Valve. The code is released under the MIT licence; this report, the figures and the results under CC BY-NC 4.0. Thanks to Anirudhh Ramesh for releasing the dataset.</p>
+</section>
+
+<section class="section" id="references">
+  <h2>References</h2>
+  <ol class="refs">
+    <li>Brier, G. W. (1950). Verification of forecasts expressed in terms of probability. <em>Monthly Weather Review</em>, 78(1), 1&ndash;3.</li>
+    <li>Cho, K., van Merri&euml;nboer, B., Gulcehre, C., Bahdanau, D., Bougares, F., Schwenk, H., &amp; Bengio, Y. (2014). Learning phrase representations using RNN encoder&ndash;decoder for statistical machine translation. <em>Proceedings of EMNLP 2014</em>.</li>
+    <li>Gao, Z., Xiu, L., Luo, P., Cao, X., Cai, Z., Li, Z., Wu, E., &amp; Zhang, K. (2026). DirCast: Live esports directing and commentary with a single streaming video-language model. <span class="u">arXiv:2610.31734</span></li>
+    <li>Hou, Y., Gould, S., &amp; Zheng, L. (2024). Learning to select views for efficient multi-view understanding. <em>Proceedings of CVPR 2024</em>, 20135&ndash;20144.</li>
+    <li>Oquab, M., Darcet, T., Moutakanni, T., et al. (2024). DINOv2: Learning robust visual features without supervision. <em>Transactions on Machine Learning Research</em>. <span class="u">arXiv:2304.07193</span></li>
+    <li>Ramesh, A. (2026). CounterStrike-25K: A large, multi-view gameplay dataset for multi-agent imitation learning &amp; shared world modeling. <em>NeurIPS 2026, Evaluations and Datasets Track</em>. <span class="u">arXiv:2612.01376</span></li>
+    <li>Sharma, A., Anand, S., &amp; Kaul, S. K. (2022). Intelligent camera selection decisions for target tracking in a camera network. <em>Proceedings of WACV 2022</em>, 3388&ndash;3397.</li>
+    <li>Synnaeve, G., Lin, Z., Gehring, J., Gant, D., Mella, V., Khalidov, V., Carion, N., &amp; Usunier, N. (2018). Forward modeling for partial observation strategy games: A StarCraft defogger. <em>Advances in Neural Information Processing Systems 31</em>.</li>
+    <li>Wang, Y., Hans, S., &amp; Ustun, V. (2025). X-Ego: Acquiring team-level tactical situational awareness via cross-egocentric contrastive video representation learning. <span class="u">arXiv:2510.19150</span></li>
+  </ol>
+</section>
+
+</body>
+</html>

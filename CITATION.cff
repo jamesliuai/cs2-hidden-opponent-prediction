@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you refer to this project, please cite it as below."
+title: "CS2 Predicting Hidden Opponents with a Limited Budget of Teammate Frames"
+abstract: >-
+  A pre-registered study of how few teammate camera frames an observer needs to predict where hidden opponents
+  are in Counter-Strike 2, and whether choosing which camera to read helps. With memory, 1.47 frames per second
+  match the same network without memory reading all 20; choosing the camera adds little.
+type: software
+authors:
+  - family-names: Liu
+    given-names: James
+version: 1.0.0
+date-released: 2026-12-03
+url: "https://jamesliuai.github.io/cs2-hidden-opponent-prediction/"
+repository-code: "https://github.com/jamesliuai/cs2-hidden-opponent-prediction"
+license: MIT
+keywords:
+  - Counter-Strike 2
+  - partial observability
+  - active sensing
+  - camera selection
+  - memory
+  - occupancy prediction
+references:
+  - type: dataset
+    title: "CounterStrike-Dataset"
+    authors:
+      - family-names: Ramesh
+        given-names: Anirudhh
+    url: "https://huggingface.co/datasets/ArnieRamesh/CounterStrike-Dataset"
+    license: CC-BY-NC-4.0

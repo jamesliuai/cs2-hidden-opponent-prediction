@@ -1,0 +1,31 @@
+{
+ "source": "reports/review/diagnostics/selector_scorer_ctrl_beacon_quick.out",
+ "experiment": "ctrl_beacon_quick/de_dust2",
+ "split": "val",
+ "train_episodes": 1254,
+ "val_episodes": 180,
+ "note": "development diagnostic before the freeze: raw scores of the observer (not recalibrated) as printed to five decimals, validation matches, one training seed, no intervals",
+ "brier_now": {
+  "round_robin_alive": 0.01368,
+  "random_alive": 0.01625,
+  "last_frame_salience": 0.00516,
+  "all_five": 0.00228
+ },
+ "brier_now_by_round": {
+  "mlp": [
+   0.02245,
+   0.00929,
+   0.00643
+  ],
+  "slot": [
+   0.00701,
+   0.00584,
+   0.00573
+  ]
+ },
+ "recovered_share_after_last_round": {
+  "mlp": 0.6359649122807017,
+  "slot": 0.6973684210526314,
+  "last_frame_salience": 0.7473684210526316
+ }
+}

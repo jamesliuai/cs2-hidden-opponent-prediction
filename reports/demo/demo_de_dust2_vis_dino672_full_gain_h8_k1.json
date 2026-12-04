@@ -1,0 +1,44 @@
+{
+ "video": "demo_de_dust2_vis_dino672_full_gain_h8_k1.mp4",
+ "track": "vis_dino672_full",
+ "policy": "gain_h8",
+ "budget": 1,
+ "observer": "evgru",
+ "seed": 0,
+ "segments": [
+  {
+   "segment": "a typical round (median score among held-out rounds)",
+   "episode": 1438,
+   "match": "c5cf66818e",
+   "round_idx": 9,
+   "side": "T",
+   "first_step": 217,
+   "steps": 240,
+   "brier_model": 0.041879963129758835,
+   "brier_prior": 0.044249530881643295,
+   "paid": 240,
+   "valid": 237
+  },
+  {
+   "segment": "a hard round (90th percentile of the loss)",
+   "episode": 1601,
+   "match": "e528b9254a",
+   "round_idx": 13,
+   "side": "CT",
+   "first_step": 161,
+   "steps": 240,
+   "brier_model": 0.06344325095415115,
+   "brier_prior": 0.06422317028045654,
+   "paid": 240,
+   "valid": 237
+  }
+ ],
+ "stills": [
+  "still_vis_dino672_full_gain_h8_s0_t277.png",
+  "still_vis_dino672_full_gain_h8_s0_t337.png",
+  "still_vis_dino672_full_gain_h8_s0_t397.png",
+  "still_vis_dino672_full_gain_h8_s1_t221.png",
+  "still_vis_dino672_full_gain_h8_s1_t281.png",
+  "still_vis_dino672_full_gain_h8_s1_t341.png"
+ ]
+}

@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS2 Predicting Hidden Opponents with a Limited Budget of Teammate Frames</title>
+<meta name="description" content="How few teammate camera frames does a model need to track hidden opponents in Counter-Strike 2? With memory, fourteen times fewer; choosing which camera to read adds little. A pre-registered project by James Liu.">
+<meta name="author" content="James Liu">
+<link rel="canonical" href="https://jamesliuai.github.io/cs2-hidden-opponent-prediction/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CS2 Predicting Hidden Opponents">
+<meta property="og:title" content="CS2 Predicting Hidden Opponents with a Limited Budget of Teammate Frames">
+<meta property="og:description" content="With memory, 1.47 frames per second are worth 20 without it; choosing which teammate camera to read adds little. Pre-registered and tested on seven held-out maps.">
+<meta property="og:url" content="https://jamesliuai.github.io/cs2-hidden-opponent-prediction/">
+<meta property="og:image" content="https://jamesliuai.github.io/cs2-hidden-opponent-prediction/assets/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Title card of the project beside the model's belief map of de_dust2: regions shaded by the chance that an opponent stands there, white dots for the opponents' true positions.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fcfcfb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="bar">
+    <a class="wordmark" href="#top" aria-label="CS2 Predicting Hidden Opponents, back to top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4.2" y="4.2" width="9.6" height="9.6" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="17" y="3" width="12" height="12" rx="2.6" fill="currentColor"/><rect x="4.2" y="18.2" width="9.6" height="9.6" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="18.2" y="18.2" width="9.6" height="9.6" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="wordmark__text">Hidden opponents</span></a>
+    <nav class="section-nav" aria-label="Sections">
+      <ul>
+        <li><a href="#task">Task</a></li>
+        <li><a href="#memory">Memory</a></li>
+        <li><a href="#selection">Selection</a></li>
+        <li><a href="#skill">Skill</a></li>
+        <li><a href="#pixels">Pixels</a></li>
+        <li><a href="#testing">Testing</a></li>
+        <li><a href="#limitations">Limitations</a></li>
+        <li><a href="#code">Code</a></li>
+        <li><a href="#credits">Credits</a></li>
+      </ul>
+    </nav>
+    <nav class="doc-nav" aria-label="Documents and code">
+      <ul>
+        <li><a href="technical_report.pdf">Report</a></li>
+        <li><a href="https://github.com/jamesliuai/cs2-hidden-opponent-prediction/blob/main/reports/REPORT.md">Full results</a></li>
+        <li><a href="https://github.com/jamesliuai/cs2-hidden-opponent-prediction">Code</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page">
+
+    <header class="hero" id="top">
+      <h1><span class="project">CS2</span> Predicting Hidden Opponents with a Limited Budget of Teammate Frames</h1>
+      <p class="subtitle">When memory saves frames, and why choosing the camera adds little</p>
+      <p class="authors">James Liu</p>
+      <p class="release">Release v1.0.0 &middot; December 2026</p>
+      <ul class="actions" aria-label="Documents and code">
+        <li><a href="technical_report.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8.75 5.25h7.5l4 4v12H8.75z"/><path d="M16 5.25V9.5h4.25"/><path d="M4.75 18.25V2.75h8.5"/><path d="M11.5 13.5h6M11.5 16.5h6"/></svg>Technical report <span class="m">PDF</span></a></li>
+        <li><a href="https://github.com/jamesliuai/cs2-hidden-opponent-prediction/blob/main/reports/REPORT.md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 2.75h8.25l4.75 4.75v13.75H6z"/><path d="M14 2.75V7.75h5"/><path d="M9 12.5h7M9 15.5h7M9 18.5h4"/></svg>Full results <span class="m">every table</span></a></li>
+        <li><a href="https://github.com/jamesliuai/cs2-hidden-opponent-prediction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5M13.5 5l-3 14"/></svg>Code <span class="m">GitHub</span></a></li>
+      </ul>
+    </header>
+
+    <figure class="media" id="video">
+      <video autoplay muted loop playsinline controls preload="metadata" poster="assets/hidden-opponents-clip-poster.jpg" width="1080" height="1080" aria-label="The model tracking hidden opponents on a held-out round" aria-describedby="video-caption">
+        <source src="assets/hidden-opponents-clip.mp4" type="video/mp4">
+        Your browser does not play inline video. <a href="assets/hidden-opponents-clip.mp4">Open the clip</a>.
+      </video>
+      <figcaption id="video-caption">A held-out round on the development map, <code>de_dust2</code>, from a test match never used in training. Four times a second the model reads the raw frame of one teammate camera, chosen by the learned selector, and shades each region of the map by its belief that an opponent stands there; the white dots are the opponents' true positions, which it never sees. The clip was picked for action, the window with the most opponent sightings, not as a typical round.<span class="credit">Gameplay frames: CounterStrike-Dataset (Ramesh, 2026), CC BY-NC 4.0, resized and composited with the model's output. Counter-Strike 2 &copy; Valve.</span></figcaption>
+    </figure>
+
+    <section class="abstract" aria-labelledby="summary-title">
+      <h2 id="summary-title">Summary</h2>
+      <p><span class="runin">Question.</span> Five teammates in a Counter-Strike 2 round each carry a camera. To know where the five opponents are, a system could run a vision model on all five feeds all the time, or read a few frames and remember what they showed. How few frames are enough, and does it pay to choose which camera to read?</p>
+      <p><span class="runin">Setup.</span> Recorded rounds of professional play are replayed, so every policy faces exactly the same round. Four times a second a policy buys one, two or all five current frames without seeing them first, and an observer gives, for each of 64 map regions, the probability that an opponent stands there now and one second later. Everything was developed on one map; 31 hypotheses were then frozen in code before seven held-out maps (37 matches) were scored.</p>
+      <p><span class="runin">Findings.</span> All 31 came out as stated. With memory, 1.47 frames per second match the same network without memory reading all 20: fourteen times fewer frames. Choosing the camera adds little: even complete information improves on simply taking turns by only 1.6&#8239;%, and a learned selector ties with taking turns. Read from raw pixels through a frozen encoder, 58&#8239;% of the improvement survives on a held-out map.</p>
+      <p class="scope"><span class="runin">Scope.</span> Most results replace perception by the dataset's labels of what a frame shows. One training run per map is registered; two more, added afterwards, repeat 32 of the 34 verdicts.</p>
+    </section>
+
+    <ul class="keys" aria-label="Key numbers">
+      <li><b>14&times;</b><span>fewer frames: with memory, 1.47 frames/s [1.17, 1.84] match the memoryless network reading all 20</span></li>
+      <li><b>1.6&#8239;%</b><span>all the headroom: reading every camera beats taking turns by only 1.63&#8239;% [1.41, 1.85]</span></li>
+      <li><b>&minus;0.06&#8239;%</b><span>learned camera selector against taking turns [&minus;0.19, +0.07]: a tie within &plusmn;1&#8239;%</span></li>
+      <li><b>58&#8239;%</b><span>of the improvement kept when reading raw frames, one per step, on a held-out map [50.1, 66.6]</span></li>
+    </ul>
+
+    <nav class="toc" aria-label="Contents">
+      <p class="toc__label">Contents</p>
+      <ol>
+        <li><a href="#task"><span>1</span> The task</a></li>
+        <li><a href="#memory"><span>2</span> Memory saves frames</a></li>
+        <li><a href="#selection"><span>3</span> Choosing the camera</a></li>
+        <li><a href="#skill"><span>4</span> Where the skill comes from</a></li>
+        <li><a href="#pixels"><span>5</span> From pixels</a></li>
+        <li><a href="#testing"><span>6</span> How it was tested</a></li>
+        <li><a href="#limitations"><span>7</span> Limitations</a></li>
+        <li><a href="#code"><span>8</span> Code and data</a></li>
+        <li><a href="#credits"><span>9</span> Credits and licences</a></li>
+      </ol>
+    </nav>
+
+    <div class="content">
+
+      <section class="section" id="task" aria-labelledby="task-title">
+        <h2 id="task-title"><span class="n">1</span> The task</h2>
+        <p class="lede">An observer may read only a few of its own team's camera frames, and must say, four times a second, how likely each part of the map is to hold an opponent.</p>
+        <p>Every round in the dataset has ten synchronized first-person recordings, one per player; an episode is one round seen by one team. At each step the policy names the cameras it wants, before it sees any of them. The replay returns only those frames and charges every request, even for a camera whose player has died. A recorded round does not react to what is watched, so every policy faces exactly the same round, frame for frame.</p>
+
+        <figure id="fig-step">
+          <div class="plate scroller" role="region" aria-label="Figure 1, one decision step">
+            <picture>
+              <source srcset="assets/figures/decision_step_dark.png" media="(prefers-color-scheme: dark)">
+              <img src="assets/figures/decision_step_light.png" width="2080" height="591" decoding="async" alt="Diagram of one decision step: memory feeds the policy, which names cameras; the replay environment returns only those frames; the observer writes them into memory and outputs a belief over 64 regions. Below a dashed line, the recorded round with true positions is visible only to the evaluator.">
+            </picture>
+          </div>
+          <p class="scroll-hint">Scroll sideways to see the whole diagram.</p>
+          <figcaption><span class="fig">Figure 1.</span> One decision step. The policy chooses before it sees any current frame. Only the frames it paid for cross from the recorded round to the models; positions, visibility labels and the unselected frames stay on the private side, where only the evaluator reads them.</figcaption>
+        </figure>
+
+        <p>The target is whether at least one living opponent stands in each of 64 regions, now and one second ahead. Direct evidence is rare: a purchased frame shows an opponent only 1.4 to 2.2&#8239;% of the time, and 69 to 76&#8239;% of the region-steps that hold an opponent belong to opponents no teammate has had in view so far in the round.</p>
+
+        <figure id="fig-regions">
+          <div class="plate">
+            <picture>
+              <source srcset="assets/figures/region_map_de_dust2_dark.png" media="(prefers-color-scheme: dark)">
+              <img src="assets/figures/region_map_de_dust2_light.png" width="2080" height="1302" loading="lazy" decoding="async" alt="Two top-down maps of de_dust2 divided into regions, shaded by how often each holds an opponent: Counter-Terrorists cluster around the bombsites and mid, Terrorists around the tunnels, mid and outside long.">
+            </picture>
+          </div>
+          <figcaption><span class="fig">Figure 2.</span> The 64 regions of the development map, <code>de_dust2</code>, shaded by the share of live steps at which an opponent stands in each, for the two sides. Regions are fitted on the training matches' player positions and follow the game's place names. Resolved by elapsed time, this picture is the prior, the reference that uses no frame.</figcaption>
+        </figure>
+
+        <dl class="specs">
+          <div><dt>Data</dt><dd>The CounterStrike-1K release of the CounterStrike dataset (Ramesh, 2026), pinned to one revision: 318 professional matches, 6,508 rounds and 1,209 hours of first-person video on eight maps, with tick-level positions and visibility labels. Whole matches are split into training, validation and test (233 / 43 / 42).</dd></div>
+          <div><dt>Budget</dt><dd>One, two or all five teammate cameras per step, four steps per second: 4, 8 or 20 frames per second.</dd></div>
+          <div><dt>Frames</dt><dd>Main track: a <em>label token</em>, what perfect single-frame perception would report, which keeps memory and selection apart from perception error. Visual track: raw 448&nbsp;&times;&nbsp;252 frames through a frozen DINOv2 ViT-S/14 encoder and a small adapter.</dd></div>
+          <div><dt>Observer</dt><dd>1.5 million parameters: a recurrent state (a GRU with 384 units) beside an explicit evidence memory that keeps, per region and over five time constants, the strongest sighting bought so far, fading with time.</dd></div>
+          <div><dt>Score</dt><dd>Brier score over regions and live steps. Results are relative differences with 95&#8239;% intervals from a hierarchical bootstrap over matches and rounds; negative means the first-named system is better.</dd></div>
+        </dl>
+      </section>
+
+      <section class="section" id="memory" aria-labelledby="memory-title">
+        <h2 id="memory-title"><span class="n">2</span> Memory saves frames</h2>
+        <p class="lede">With memory, about one and a half frames per second are worth twenty without it.</p>
+        <p>As the budget shrinks, the observer with memory degrades slowly (Figure 3). It matches the same network without memory reading all five feeds, 20 frames per second, at 1.47 frames per second [1.17, 1.84]: fourteen times fewer frames <span class="tag">C3-2</span>. It matches a classical persistence tracker fed all five feeds at 0.72 frames per second [0.54, 0.97] <span class="tag">C3-1</span>.</p>
+
+        <figure id="fig-frontier">
+          <div class="plate">
+            <picture>
+              <source srcset="assets/figures/frontier_confirmatory_priv_full_dark.png" media="(prefers-color-scheme: dark)">
+              <img src="assets/figures/frontier_confirmatory_priv_full_light.png" width="2080" height="834" loading="lazy" decoding="async" alt="Brier score against frames bought per second, on a log scale. The main observer's curve falls steadily and crosses the level of the memoryless observer fed all five feeds at 1.47 frames per second and the persistence rule at 0.72 frames per second.">
+            </picture>
+          </div>
+          <figcaption><span class="fig">Figure 3.</span> Accuracy against frames bought (lower is better), pooled over the seven held-out maps. Blue: the main observer on a rotation at decreasing frame rates, then two frames per step and all five feeds. Dashed: alternatives fed all five feeds, and the prior, which uses no frame. Drop lines: where the observer matches its memoryless version and the persistence rule.</figcaption>
+        </figure>
+
+        <p>The kind of memory matters. Against the same network without memory the observer is better by 3.42&#8239;% [3.02, 3.81] at one frame per step; keeping only the recurrent state and removing the evidence memory costs 2.76 to 4.36&#8239;%, and the learned observer beats a tuned persistence rule and a transition filter by 4.25 to 6.57&#8239;%. The recurrent state adds little on top of the evidence memory: within &plusmn;1&#8239;% in every training run, so a plain record of what was seen, where and when does nearly all of the work.</p>
+      </section>
+
+      <section class="section" id="selection" aria-labelledby="selection-title">
+        <h2 id="selection-title"><span class="n">3</span> Choosing the camera adds little</h2>
+        <p class="lede">Reading every camera beats taking turns by only 1.6&#8239;%, so a clever camera choice has little to find.</p>
+        <p>With the observer held fixed, reading all five feeds instead of one per step in rotation improves the score by only 1.63&#8239;% [1.41, 1.85] <span class="tag">C4-1</span>; an oracle that always buys the frame showing the most opponents gains 1.70&#8239;%. A selector that must choose before it sees cannot be expected to beat complete information. The learned <em>gain selector</em>, trained on counterfactual rollouts to predict how much each camera's frame would lower the loss, ties with the rotation: &minus;0.06&#8239;% [&minus;0.19, +0.07], equivalent within the registered &plusmn;1&#8239;% <span class="tag">C5-1</span>.</p>
+
+        <figure id="fig-selection">
+          <div class="plate scroller" role="region" aria-label="Figure 4, camera selection policies against the rotation">
+            <picture>
+              <source srcset="assets/figures/forest_selection_confirmatory_priv_full_dark.png" media="(prefers-color-scheme: dark)">
+              <img src="assets/figures/forest_selection_confirmatory_priv_full_light.png" width="2080" height="1425" loading="lazy" decoding="async" alt="Forest plot of camera-selection policies against the rotation. Complete information sits near minus 1.6 to minus 1.9 percent; the gain selector at minus 0.06; MVSelect and scheduler ports above zero; hand-written rules between minus 0.23 and plus 3.8 percent; only a clairvoyant query that reads hidden state reaches the minus 5 percent target.">
+            </picture>
+          </div>
+          <p class="scroll-hint">Scroll sideways to see the whole chart.</p>
+          <figcaption><span class="fig">Figure 4.</span> Which camera to buy. Every policy at one frame per step against the rotation over living teammates (negative: better than taking turns), same observer, seven held-out maps. Orange: complete information; green: selectors learned from permitted history; grey: hand-written rules; hollow: hindsight diagnostics that read hidden state. Dashed: the &minus;5&#8239;% target of the original plan, reached only by a query that reads the labels to choose.</figcaption>
+        </figure>
+
+        <p>The gain selector beats ports of MVSelect and of a camera scheduler, both of which do worse than taking turns. The one deployable policy that beat taking turns was hand-written, <em>follow the last sighting</em>, by 0.23&#8239;% [0.12, 0.33]. Is the training simply unable to find gains? On a control task where one feed at a time reports every opponent, the same training recovers 69&#8239;% and 70&#8239;% of the gap between the rotation and all five feeds. The machinery finds a gain where one exists; on the real task there is little to find.</p>
+      </section>
+
+      <section class="section" id="skill" aria-labelledby="skill-title">
+        <h2 id="skill-title"><span class="n">4</span> Where the skill comes from</h2>
+        <p class="lede">Most opponents have not been seen by anyone yet, and much of the observer's skill does not depend on sightings.</p>
+        <p>Per opponent, frames help most where they show something: on opponents in view, the rotation lowers the Brier score from 0.83 (the prior) to 0.37, and all five feeds to 0.07 (Figure 5). But opponents nobody has seen in the round hold 72&#8239;% of the region-steps with an opponent. With every purchased frame that showed an opponent withheld, the observer keeps 62&#8239;% of its improvement over the prior at one frame per step; with no frames at all, only 7&#8239;%. One reading, examined on the development map only, is that the frames tell the observer where its own teammates are and look.</p>
+
+        <figure id="fig-strata">
+          <div class="plate scroller" role="region" aria-label="Figure 5, error by how recently an opponent was seen">
+            <picture>
+              <source srcset="assets/figures/strata_confirmatory_priv_full_dark.png" media="(prefers-color-scheme: dark)">
+              <img src="assets/figures/strata_confirmatory_priv_full_light.png" width="2080" height="768" loading="lazy" decoding="async" alt="Brier score on occupied regions by how recently any teammate saw the opponent: in view now, the prior scores 0.83, the rotation 0.37 and all five feeds 0.07; for opponents never seen this round all policies sit between about 0.6 and 0.7.">
+            </picture>
+          </div>
+          <p class="scroll-hint">Scroll sideways to see the whole chart.</p>
+          <figcaption><span class="fig">Figure 5.</span> Where the error sits. Brier score on region-steps that hold a living opponent, split by the time since any teammate last had that opponent in view, a reference that does not depend on which frames a policy bought (lower is better; seven held-out maps).</figcaption>
+        </figure>
+
+        <p>Where sightings exist, they are kept and used. Withholding the purchased frames that showed an opponent hurts by 4.76&#8239;% [4.29, 5.30] more than withholding as many frames without one (all five feeds), and shuffling the order of old frames hurts too. The memory holds a sighting for seconds (Figure 6): the probability on the opponent's true region falls from 0.85 while in view to 0.58 a quarter of a second later, 0.39 after one to two seconds and 0.22 after four to eight, while a recurrent state alone puts 0.18 there even at the moment of the sighting.</p>
+
+        <figure id="fig-retention">
+          <div class="plate scroller" role="region" aria-label="Figure 6, how long a sighting stays in the belief">
+            <picture>
+              <source srcset="assets/figures/conf_retention_dark.png" media="(prefers-color-scheme: dark)">
+              <img src="assets/figures/conf_retention_light.png" width="2080" height="908" loading="lazy" decoding="async" alt="Mean probability on the opponent's true region against time since the last sighting: the main observer starts at 0.85 and decays over about eight seconds toward 0.2; the recurrent state alone and the observer with sightings withheld stay near 0.15 throughout.">
+            </picture>
+          </div>
+          <p class="scroll-hint">Scroll sideways to see the whole chart.</p>
+          <figcaption><span class="fig">Figure 6.</span> How long a sighting stays in the belief. Mean probability on the region an opponent is really in, by time since that opponent last appeared on a purchased frame (rotation, one frame per step; thin lines: single maps). The last column holds opponents never shown. Descriptive.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section" id="pixels" aria-labelledby="pixels-title">
+        <h2 id="pixels-title"><span class="n">5</span> From pixels</h2>
+        <p class="lede">Read from raw video on a held-out map, about half of the improvement survives; with this encoder and frame size, perception is what limits the system.</p>
+        <p>The visual track repeats the study on raw frames for the one held-out map that has them, <code>de_mirage</code> (5 test matches). A frozen DINOv2 encoder and a small cross-fitted adapter turn each purchased frame into an evidence token for an observer of the same design, trained on those tokens. One frame per step lowers the prior's Brier score by 4.30&#8239;% [3.26, 5.35], and video keeps 58.2&#8239;% [50.1, 66.6] of the improvement that label tokens of the same frames give (46.9&#8239;% with all five feeds). Thirty-two hypotheses were frozen for this track: 26 were confirmed, none refuted and 6 stayed inconclusive.</p>
+
+        <div class="table">
+          <table class="stack-table">
+            <caption><span class="fig">Table 1.</span> Selected hypotheses of the visual track, held-out map <code>de_mirage</code>. With one map, a verdict needs the bootstrap interval and, where the statistic has one, a Student-t interval over matches to agree.</caption>
+            <thead><tr><th scope="col">Statement</th><th scope="col" class="num">Estimate</th><th scope="col" class="num">95&#8239;% interval</th><th scope="col">Verdict</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="t-id">V2</span> One frame per step beats the prior, which sees nothing</th><td class="num" data-label="Estimate">&minus;4.30&#8239;%</td><td class="num" data-label="95% interval">[&minus;5.35, &minus;3.26]</td><td class="ok" data-label="Verdict">Confirmed</td></tr>
+              <tr><th scope="row"><span class="t-id">V5</span> Video keeps more than half of the label-token improvement</th><td class="num" data-label="Estimate">58.2&#8239;%</td><td class="num" data-label="95% interval">[50.1, 66.6]</td><td class="ok" data-label="Verdict">Confirmed, narrowly</td></tr>
+              <tr><th scope="row"><span class="t-id">V3</span> Frames score worse than label tokens of the same frames</th><td class="num" data-label="Estimate">+3.33&#8239;%</td><td class="num" data-label="95% interval">[+2.61, +4.08]</td><td class="ok" data-label="Verdict">Confirmed</td></tr>
+              <tr><th scope="row"><span class="t-id">V6</span> Memory beats no memory, one frame per step</th><td class="num" data-label="Estimate">&minus;1.30&#8239;%</td><td class="num" data-label="95% interval">[&minus;2.00, &minus;0.69]</td><td class="ok" data-label="Verdict">Confirmed</td></tr>
+              <tr><th scope="row"><span class="t-id">V7</span> Memory beats no memory, all five feeds</th><td class="num" data-label="Estimate">0.00&#8239;%</td><td class="num" data-label="95% interval">[&minus;0.55, +0.53]</td><td class="open" data-label="Verdict">Inconclusive</td></tr>
+              <tr><th scope="row"><span class="t-id">V21</span> All five feeds and the rotation agree within &plusmn;1&#8239;%</th><td class="num" data-label="Estimate">0.00&#8239;%</td><td class="num" data-label="95% interval">[&minus;0.35, +0.39]</td><td class="ok" data-label="Verdict">Confirmed</td></tr>
+              <tr><th scope="row"><span class="t-id">V25</span> The gain selector and the rotation agree within &plusmn;1&#8239;%</th><td class="num" data-label="Estimate">0.00&#8239;%</td><td class="num" data-label="95% interval">[&minus;0.27, +0.26]</td><td class="ok" data-label="Verdict">Confirmed</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>Three things weaken on video: more feeds add almost nothing the observer can use, sightings carry little, and memory helps only where frames are scarce. At 1&#8239;% false alarms the adapter flags only about a third of the frames that show an opponent, who is often a few pixels wide at this size, while it reads the camera player's own region far more reliably. Run decision by decision from the original video on one RTX 4070 Ti, one frame per step costs 7.9&nbsp;ms of GPU time and all five feeds 13.3&nbsp;ms, both far inside real time; on one desktop GPU the saving is throughput, not feasibility.</p>
+      </section>
+
+      <section class="section" id="testing" aria-labelledby="testing-title">
+        <h2 id="testing-title"><span class="n">6</span> How it was tested</h2>
+        <p class="lede">Everything was designed on one map. The claims, the commands and the rule that decides each claim were frozen in code before seven other maps were scored.</p>
+        <p>A hypothesis is <em>confirmed</em> when its pooled 95&#8239;% interval satisfies the stated rule and at least six of the seven held-out maps agree in direction, <em>refuted</em> when the interval lies entirely on the other side, and <em>inconclusive</em> otherwise. There is no adjustment for multiplicity.</p>
+        <ol class="timeline">
+          <li><span class="step">Development</span><p>All design, tuning and early tests ran on <code>de_dust2</code>, whose numbers are never evidence. An automated adversarial review attacked the leakage guarantees: it found 12 defects, all fixed before the freeze, and no path by which unselected views, future frames or labels reach a model.</p></li>
+          <li class="is-key"><span class="step">Freeze</span><time datetime="2026-12-02T09:53:40">09:53:40</time><p>31 hypotheses, 3 manipulation checks, the exact command for every map and the decision rule written into code. Code identity <code>da134a736845498b</code>, a digest of the package sources that every stored result row carries.</p></li>
+          <li><span class="step">Seven held-out maps</span><time datetime="2026-12-02T09:54">09:54 to 15:06</time><p>One registered training run per map, scored on 37 test matches (1,228 episodes). No occupancy model, policy or diagnostic had been run on these maps before.</p></li>
+          <li><span class="step">Visual addendum</span><time datetime="2026-12-02T11:30:45">11:30:45</time><p>32 hypotheses for raw video on <code>de_mirage</code>, frozen before its visual run started, and analysed once when it finished.</p></li>
+          <li class="is-key"><span class="step">Analysis, once</span><time datetime="2026-12-02T15:46:49">15:46 to 15:48</time><p>The frozen analysis ran once on the complete set: all 31 hypotheses and the 3 checks came out as stated, and the control task passed on both of its maps. One map, <code>de_mirage</code>, had been analysed alone when it finished, about an hour after the freeze.</p></li>
+          <li><span class="step">Two more runs per map</span><time datetime="2026-12-02T16:28">16:28 to 21:10</time><p>An exploratory replication, specified before the runs: every held-out map trained twice more with other seeds and analysed once. Both new runs repeat 32 of the 34 verdicts; the two others, the equivalence of the full memory and the evidence memory alone, are inconclusive with one of them.</p></li>
+        </ol>
+        <p class="note">All times are on 2 December 2026. The repository's ledger records every run, including killed and discarded ones. Five reviews, each by a separate automated reviewer with read-only access, checked the leakage guarantees, the hypothesis list, the text against the result files, and the replication analysis before it ran.</p>
+      </section>
+
+      <section class="section" id="limitations" aria-labelledby="limitations-title">
+        <h2 id="limitations-title"><span class="n">7</span> Limitations</h2>
+        <ul class="limits">
+          <li><strong>Labels stand in for perception</strong> in the main results, and the label token carries health and flash state that a frame does not show. The visual track covers one held-out map with five test matches.</li>
+          <li><strong>One registered training run per map.</strong> The two further runs are exploratory; the control task and the visual track rest on one run each.</li>
+          <li><strong>Choices made with development results in view.</strong> The evidence memory, the early-stopping rule and the rewritten hypothesis list preceded the freeze but followed results on the development map.</li>
+          <li><strong>Selection with a fixed observer.</strong> Joint training of observer and selector was tried on the development map only; a stronger selector might find gains this one does not. The ported selection methods are re-implementations.</li>
+          <li><strong>One data release and a coarse target.</strong> All matches come from one release of professional play on eight maps, and the target is occupancy of 64 regions.</li>
+        </ul>
+      </section>
+
+      <section class="section" id="code" aria-labelledby="code-title">
+        <h2 id="code-title"><span class="n">8</span> Code and data</h2>
+        <p>The repository <a href="https://github.com/jamesliuai/cs2-hidden-opponent-prediction">jamesliuai/cs2-hidden-opponent-prediction</a> holds the replay environment, the models and baselines, the frozen protocol, the stored results (aggregate scores and intervals), the analysis, the reviews and a ledger of every run; its 166 tests pass against the frozen code. It does not contain the dataset: the scripts download what they need from the pinned revision and record the hash of every file they read. The only media that show its frames, or positions from its labels, are a few credited videos and images, listed in the <a href="https://github.com/jamesliuai/cs2-hidden-opponent-prediction/blob/main/DATA_NOTICE.md">data notice</a>.</p>
+        <ul class="files">
+          <li>
+            <div class="files__head"><a class="files__name" href="technical_report.pdf">technical_report.pdf</a> <span class="files__size">10 pages</span></div>
+            <p class="files__desc">The technical report: question, method, results, related work and limitations.</p>
+          </li>
+          <li>
+            <div class="files__head"><a class="files__name" href="https://github.com/jamesliuai/cs2-hidden-opponent-prediction/blob/main/reports/REPORT.md">reports/REPORT.md</a> <span class="files__size">full report</span></div>
+            <p class="files__desc">Every hypothesis with its per-map results, every table and figure, and the disclosures.</p>
+          </li>
+          <li>
+            <div class="files__head"><a class="files__name" href="https://github.com/jamesliuai/cs2-hidden-opponent-prediction/blob/main/reports/PROTOCOL.md">reports/PROTOCOL.md</a> <span class="files__size">frozen protocol</span></div>
+            <p class="files__desc">The hypotheses, commands and decision rule as frozen before the held-out maps were scored.</p>
+          </li>
+          <li>
+            <div class="files__head"><a class="files__name" href="https://github.com/jamesliuai/cs2-hidden-opponent-prediction/blob/main/reports/LEDGER.md">reports/LEDGER.md</a> <span class="files__size">run ledger</span></div>
+            <p class="files__desc">Every run of the study, with its command, code identity and outcome.</p>
+          </li>
+        </ul>
+
+        <h3>Quick start</h3>
+        <pre><code>git clone https://github.com/jamesliuai/cs2-hidden-opponent-prediction
+cd cs2-hidden-opponent-prediction
+python -m venv .venv
+<span class="cmt"># activate: .venv\Scripts\Activate.ps1 (PowerShell) or source .venv/bin/activate</span>
+python -m pip install -e ".[test]"
+python -m pytest
+python scripts/build_report.py</code></pre>
+        <p class="note">Python 3.11 or newer. The tests and the report need neither the dataset nor a GPU: the report is built from the stored result files alone. Running the experiments again needs the pinned download (about 15&nbsp;GB for the label-token track), a CUDA GPU with 12&nbsp;GB and about 32&nbsp;GB of RAM; the README lists every step.</p>
+      </section>
+
+      <section class="section" id="credits" aria-labelledby="credits-title">
+        <h2 id="credits-title"><span class="n">9</span> Credits and licences</h2>
+        <h3>Data and game</h3>
+        <p>Recordings and labels come from <a href="https://huggingface.co/datasets/ArnieRamesh/CounterStrike-Dataset">CounterStrike-Dataset</a> by Anirudhh Ramesh (<a href="https://arxiv.org/abs/2612.01376">Ramesh, 2026</a>), released under CC BY-NC 4.0. The clip on this page shows its frames, resized and composited with the model's output, for non-commercial use with the credit line above. Thanks to Anirudhh Ramesh for releasing the dataset.</p>
+        <p>Counter-Strike 2 and its assets are the property of Valve Corporation. This is an independent project, not affiliated with or endorsed by Valve.</p>
+        <p>The visual track uses DINOv2 (Oquab et al., 2024), downloaded at run time. MVSelect (Hou, Gould and Zheng, 2024) and the camera scheduler of Sharma, Anand and Kaul (2022) are re-implemented as baselines.</p>
+        <h3>Licences</h3>
+        <ul>
+          <li>Code: MIT.</li>
+          <li>Technical report, full report, figures, result files and the text of this site: CC BY-NC 4.0, attributed to James Liu.</li>
+          <li>Media that show dataset frames or positions from its labels (the clip, its poster and the link-preview image; Figure 1 of the technical report; the demo videos, stills and audit sheets in the repository): CC BY-NC 4.0, under the dataset's terms and with its credit line.</li>
+        </ul>
+        <p class="note">These grants cover only rights James Liu holds. They grant nothing in the dataset or in Valve's assets.</p>
+        <h3>Citation</h3>
+        <div class="code-block">
+<pre id="bibtex"><code>@misc{liu2026hiddenopponents,
+  author = {Liu, James},
+  title  = {{CS2} Predicting Hidden Opponents with a Limited Budget
+            of Teammate Frames},
+  year   = {2026},
+  note   = {Technical report, release v1.0.0},
+  url    = {https://jamesliuai.github.io/cs2-hidden-opponent-prediction/}
+}</code></pre>
+          <button class="copy" type="button" data-copy="bibtex" hidden>Copy BibTeX</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="bar">
+    <p>CS2 Predicting Hidden Opponents with a Limited Budget of Teammate Frames &middot; James Liu &middot; 2026</p>
+    <p>Independent project; not affiliated with or endorsed by Valve.</p>
+  </div>
+</footer>
+</body>
+</html>

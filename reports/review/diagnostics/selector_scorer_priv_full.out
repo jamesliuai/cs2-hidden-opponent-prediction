@@ -1,0 +1,11 @@
+priv_full/de_dust2: 1254 train / 180 val episodes, memory dim 1049, traces 5
+  rotation               val brier now 0.03990 fut 0.04088 valid/step 0.985
+  random living          val brier now 0.03995 fut 0.04091 valid/step 0.986
+  follow last sighting   val brier now 0.03983 fut 0.04085 valid/step 0.986
+  all five               val brier now 0.03913 fut 0.04044 valid/step 3.731
+variant slot
+  [slot] round 0: 110114 samples | gain mean 0.0631 sd 1.0687 best-candidate share [0.2, 0.2, 0.21, 0.2, 0.19] | fit argmax agreement 0.22 | val brier now 0.03975 fut 0.04076 valid/step 0.985 [251s]
+  [slot] round 1: 223346 samples | gain mean 0.0623 sd 1.0605 best-candidate share [0.2, 0.2, 0.21, 0.19, 0.19] | fit argmax agreement 0.22 | val brier now 0.03978 fut 0.04078 valid/step 0.985 [566s]
+  [slot] round 2: 331350 samples | gain mean 0.0624 sd 1.0747 best-candidate share [0.2, 0.2, 0.21, 0.2, 0.19] | fit argmax agreement 0.22 | val brier now 0.03977 fut 0.04079 valid/step 0.985 [209s]
+variant mlp
+  [mlp] round 0: 110114 samples | gain mean 0.0631 sd 1.0687 best-candidate share [0.2, 0.2, 0.21, 0.2, 0.19] | fit argmax agreement 0.23 | val brier now 0.04053 fut 0.04137 valid/step 0.986 [264s]

@@ -1,0 +1,72 @@
+{
+  "video": "social_de_dust2_vis_dino672_full_gain_h8_k1.mp4",
+  "format": {
+    "width": 1080,
+    "height": 1080,
+    "fps": 32,
+    "frames": 784,
+    "seconds": 24.5,
+    "audio": null,
+    "codec": "H.264 High, yuv420p, CRF 15, BT.709"
+  },
+  "map": "de_dust2",
+  "track": "vis_dino672_full",
+  "observer": "evgru",
+  "policy": "gain_h8",
+  "budget": 1,
+  "seed": 0,
+  "suffix": "",
+  "episode": 1421,
+  "match": "c5cf66818e",
+  "round_idx": 0,
+  "side": "CT",
+  "first_step": 178,
+  "end_step": 276,
+  "seconds_from_round_start": [
+    44.5,
+    69.0
+  ],
+  "selection": "Showcase pick by a fixed rule: among held-out rounds with at least 104 live steps, the round and 96-step window in which the purchased frame shows a visible opponent most often; the clip starts 3 steps before the first such frame and ends 6 steps after the last opponent death within 96 steps of that start. Not a typical round: compare the clip's gain over the prior with the median round gain below.",
+  "sightings": {
+    "steps": 40,
+    "scan_window": [
+      172,
+      268
+    ]
+  },
+  "brier_clip": {
+    "model": 0.033716633915901184,
+    "prior": 0.043059010058641434,
+    "gain_over_prior": 0.21696680784225464
+  },
+  "brier_round_live_steps": {
+    "model": 0.035105664283037186,
+    "prior": 0.04297000542283058,
+    "gain_over_prior": 0.18301934003829956
+  },
+  "round_gain_rank": [
+    8,
+    174
+  ],
+  "median_round_gain_over_prior": 0.04278218746185303,
+  "purchases_in_clip": {
+    "steps": 98,
+    "frame_returned": 96,
+    "dead_camera": 2
+  },
+  "footage": {
+    "repo": "ArnieRamesh/CounterStrike-Dataset",
+    "revision": "4a431fb0123d1c8deb11059cca56d5cdc326232f",
+    "shards": [
+      "shards/map=de_dust2/match=c5cf66818e/000003.tar"
+    ],
+    "members": [
+      "match_c5cf66818e__r000_p00.rgb.mp4",
+      "match_c5cf66818e__r000_p04.rgb.mp4",
+      "match_c5cf66818e__r000_p05.rgb.mp4",
+      "match_c5cf66818e__r000_p08.rgb.mp4",
+      "match_c5cf66818e__r000_p09.rgb.mp4"
+    ]
+  },
+  "licence": "Contains frames of CounterStrike-Dataset (ArnieRamesh), CC BY-NC 4.0; Counter-Strike 2 assets \u00a9 Valve. Non-commercial use only; keep the credit line."
+}

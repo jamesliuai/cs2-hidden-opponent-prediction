@@ -1,0 +1,1203 @@
+{
+ "written_by": "scripts/dump_configs.py",
+ "code_identity": "da134a736845498b",
+ "decision_grid_hz": 4.0,
+ "observer": {
+  "base": {
+   "note": "obs_dim, k and prior_bins come from the track; hidden, slot_dim and dropout are set in experiments.observer_config",
+   "defaults": {
+    "obs_dim": 0,
+    "k": 64,
+    "obs_tokens": 1,
+    "slot_dim": 128,
+    "hidden": 384,
+    "layers": 1,
+    "memory": "gru",
+    "window": 8,
+    "dropout": 0.1,
+    "payload_dropout": 0.0,
+    "prior_bins": 0,
+    "prior_bin_steps": 8,
+    "trace_taus": [],
+    "evidence_dim": 0,
+    "evidence_gain": 1.0,
+    "readout_gain": 1.0,
+    "trace_dropout": 0.0,
+    "det_start": -1
+   }
+  },
+  "variants": {
+   "evgru": {
+    "description": "GRU + leaky evidence memory, persistence-initialised (main observer)",
+    "overrides": {
+     "memory": "gru",
+     "trace_taus": [
+      0.25,
+      4.0,
+      16.0,
+      64.0,
+      256.0
+     ],
+     "trace_dropout": 0.3
+    }
+   },
+   "evgru_noinit": {
+    "description": "same, evidence memory learned from a random initialisation",
+    "overrides": {
+     "memory": "gru",
+     "trace_taus": [
+      0.25,
+      4.0,
+      16.0,
+      64.0,
+      256.0
+     ],
+     "trace_dropout": 0.3,
+     "det_start": -1
+    }
+   },
+   "gru": {
+    "description": "GRU only",
+    "overrides": {
+     "memory": "gru"
+    }
+   },
+   "evframe": {
+    "description": "evidence memory only (no recurrent state)",
+    "overrides": {
+     "memory": "frame",
+     "trace_taus": [
+      0.25,
+      4.0,
+      16.0,
+      64.0,
+      256.0
+     ],
+     "trace_dropout": 0.3
+    }
+   },
+   "window8": {
+    "description": "2-second window, no long-term memory",
+    "overrides": {
+     "memory": "window",
+     "window": 8
+    }
+   },
+   "frame": {
+    "description": "current step only, no memory",
+    "overrides": {
+     "memory": "frame"
+    }
+   },
+   "evgru_all5": {
+    "description": "main observer, trained and selected with all five feeds at every step (specialist)",
+    "overrides": {
+     "memory": "gru",
+     "trace_taus": [
+      0.25,
+      4.0,
+      16.0,
+      64.0,
+      256.0
+     ],
+     "trace_dropout": 0.3
+    }
+   },
+   "evgru_rr1": {
+    "description": "main observer, trained and selected with one feed per step in rotation (specialist)",
+    "overrides": {
+     "memory": "gru",
+     "trace_taus": [
+      0.25,
+      4.0,
+      16.0,
+      64.0,
+      256.0
+     ],
+     "trace_dropout": 0.3
+    }
+   },
+   "evgru_all5_ft": {
+    "description": "main observer, fine-tuned and selected with all five feeds at every step (specialist)",
+    "overrides": {
+     "memory": "gru",
+     "trace_taus": [
+      0.25,
+      4.0,
+      16.0,
+      64.0,
+      256.0
+     ],
+     "trace_dropout": 0.3
+    }
+   },
+   "evgru_rr1_ft": {
+    "description": "main observer, fine-tuned and selected with one feed per step in rotation (specialist)",
+    "overrides": {
+     "memory": "gru",
+     "trace_taus": [
+      0.25,
+      4.0,
+      16.0,
+      64.0,
+      256.0
+     ],
+     "trace_dropout": 0.3
+    }
+   }
+  },
+  "evidence_time_constants_steps": [
+   0.25,
+   4.0,
+   16.0,
+   64.0,
+   256.0
+  ],
+  "training": {
+   "defaults": {
+    "steps": 3000,
+    "batch": 64,
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "warmup": 100,
+    "grad_clip": 1.0,
+    "delete_prob": 0.2,
+    "delete_frac_max": 0.6,
+    "schedule": "mixture",
+    "permute_slots": true,
+    "eval_every": 250,
+    "seed": 0,
+    "amp": true,
+    "patience": 0
+   },
+   "run_track": {
+    "steps": 6000,
+    "eval_every": 500,
+    "batch": 64,
+    "patience_confirmatory": 1500,
+    "window_observer": "one third of the steps and batch 32 (stated in the report)"
+   }
+  },
+  "trained_on_one_schedule": {
+   "evgru_all5": "all",
+   "evgru_rr1": "rr1",
+   "evgru_all5_ft": "all",
+   "evgru_rr1_ft": "rr1"
+  },
+  "fine_tuned_from": {
+   "evgru_all5_ft": "evgru",
+   "evgru_rr1_ft": "evgru"
+  },
+  "fine_tune_training": {
+   "overrides": {
+    "steps": 1500,
+    "lr": 0.0003,
+    "warmup": 50,
+    "eval_every": 100,
+    "patience": 500
+   },
+   "note": "the starting weights are a candidate checkpoint; selection on the validation rounds of the one schedule"
+  }
+ },
+ "classical_baselines": {
+  "search_grid": {
+   "tau": [
+    3.0,
+    6.0,
+    12.0,
+    24.0,
+    48.0,
+    96.0
+   ],
+   "hit": [
+    0.8,
+    0.9,
+    0.97
+   ],
+   "hit_visual": [
+    0.05,
+    0.1,
+    0.2,
+    0.35,
+    0.5,
+    0.65,
+    0.8,
+    0.9,
+    0.97
+   ],
+   "miss_power": [
+    0.1,
+    0.2,
+    0.35,
+    0.5,
+    0.7,
+    1.0,
+    1.4,
+    2.0
+   ],
+   "miss_power_visual": [
+    0.03,
+    0.05,
+    0.1,
+    0.2,
+    0.35,
+    0.5,
+    0.7,
+    1.0,
+    1.4,
+    2.0
+   ],
+   "det_gain": [
+    0.1,
+    0.25,
+    0.5,
+    1.0,
+    2.3,
+    3.5
+   ],
+   "det_threshold_privileged": [
+    0.0
+   ],
+   "det_threshold_visual": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    0.7,
+    0.9
+   ]
+  },
+  "criterion": "validation Brier after validation recalibration, current occupancy plus the one-second forecast, separately for every acquisition setting (one camera in turn, two cameras in turn, all five)"
+ },
+ "selectors": {
+  "kinds": {
+   "gain_h8": {
+    "trainer": "train_gain_selector",
+    "config": "SelectorConfig",
+    "overrides": {
+     "horizon": 8,
+     "use_memory": true,
+     "scorer": "slot"
+    }
+   },
+   "gain_h1": {
+    "trainer": "train_gain_selector",
+    "config": "SelectorConfig",
+    "overrides": {
+     "horizon": 1,
+     "use_memory": true,
+     "scorer": "slot"
+    }
+   },
+   "gain_h8_nomem": {
+    "trainer": "train_gain_selector",
+    "config": "SelectorConfig",
+    "overrides": {
+     "horizon": 8,
+     "use_memory": false,
+     "scorer": "slot"
+    }
+   },
+   "gain_h8_mlp": {
+    "trainer": "train_gain_selector",
+    "config": "SelectorConfig",
+    "overrides": {
+     "horizon": 8,
+     "use_memory": true,
+     "scorer": "mlp"
+    }
+   },
+   "mvselect_stale": {
+    "trainer": "train_q_selector",
+    "config": "QTrainConfig",
+    "overrides": {
+     "kind": "mvselect_stale",
+     "rounds": "rounds + 2 (5 by default)"
+    }
+   },
+   "mvselect_seq": {
+    "trainer": "train_q_selector",
+    "config": "QTrainConfig",
+    "overrides": {
+     "kind": "mvselect_seq",
+     "rounds": "rounds + 2 (5 by default)"
+    }
+   },
+   "sharma_reacquire": {
+    "trainer": "train_q_selector",
+    "config": "QTrainConfig",
+    "overrides": {
+     "kind": "sharma_reacquire",
+     "rounds": "rounds + 2 (5 by default)"
+    }
+   },
+   "sharma_belief": {
+    "trainer": "train_q_selector",
+    "config": "QTrainConfig",
+    "overrides": {
+     "kind": "sharma_belief",
+     "rounds": "rounds + 2 (5 by default)"
+    }
+   },
+   "sight_new": {
+    "trainer": "train_sight_selector",
+    "config": "SightConfig",
+    "overrides": {
+     "novel_below": 0.5
+    }
+   },
+   "sight_any": {
+    "trainer": "train_sight_selector",
+    "config": "SightConfig",
+    "overrides": {
+     "novel_below": null
+    }
+   }
+  },
+  "SelectorConfig": {
+   "budget": 1,
+   "every": 1,
+   "horizon": 8,
+   "rounds": 3,
+   "eps": 0.2,
+   "sample_prob": 0.25,
+   "hidden": 256,
+   "epochs": 6,
+   "use_memory": true,
+   "seed": 0,
+   "scorer": "slot",
+   "slot_hidden": 128
+  },
+  "SightConfig": {
+   "budget": 1,
+   "every": 1,
+   "rounds": 3,
+   "eps": 0.2,
+   "sample_prob": 1.0,
+   "hidden": 256,
+   "epochs": 6,
+   "novel_below": 0.5,
+   "seed": 0
+  },
+  "QTrainConfig": {
+   "kind": "mvselect_stale",
+   "budget": 1,
+   "rounds": 5,
+   "gamma": 0.99,
+   "eps_start": 0.95,
+   "eps_end": 0.05,
+   "lr": 0.0003,
+   "batch": 4096,
+   "steps_per_round": 600,
+   "seed": 0
+  },
+  "run_track": {
+   "rounds": 3,
+   "budgets_development": [
+    1,
+    2
+   ],
+   "budgets_confirmatory": [
+    1
+   ]
+  }
+ },
+ "perception_adapter": {
+  "EvidenceConfig": {
+   "dim": 384,
+   "width": 192,
+   "out": 128,
+   "k": 64,
+   "dropout": 0.1
+  }
+ },
+ "evidence_removal": {
+  "age_edges_steps": [
+   0,
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64,
+   128,
+   4000
+  ],
+  "reset_every_steps": [
+   8,
+   32
+  ],
+  "scored_on_the_second_half_of_a_round": [
+   "intact_late",
+   "shuffle_early"
+  ],
+  "note": "conditions are built in cs2ab/evaluation/removal.py: intact, matched deletions, frames of the first half of a round in a shuffled order (scored on the second half), all frames in a shuffled order, periodic resets"
+ },
+ "protocol": {
+  "development_map": "de_dust2",
+  "confirmatory_maps": [
+   "de_ancient",
+   "de_anubis",
+   "de_cache",
+   "de_inferno",
+   "de_mirage",
+   "de_nuke",
+   "de_overpass"
+  ],
+  "visual_confirmatory_map": "de_mirage",
+  "main_observer": "evgru",
+  "continuation_target": 0.05,
+  "min_maps_agreeing": 6,
+  "primary_metric": "brier_now",
+  "secondary_metrics": [
+   "logloss_now",
+   "brier_fut",
+   "logloss_fut"
+  ],
+  "confirmatory_commands": [
+   "scripts/run_track.py --map {map} --track priv_full --seeds 0 --patience 1500 --stages classical observers policies memory selectors validation removal --ablations gru frame evframe evgru_noinit evgru_all5_ft evgru_rr1_ft --budgets 1 --selectors gain_h8 gain_h8_mlp mvselect_stale sharma_reacquire"
+  ],
+  "hypotheses": [
+   {
+    "id": "C1",
+    "label": "All five feeds vs a single feed",
+    "group": "Evidence gate",
+    "kind": "less",
+    "a": [
+     "evgru",
+     "all_five",
+     5,
+     1
+    ],
+    "b": [
+     "evgru",
+     "fixed_switch_on_death",
+     1,
+     1
+    ],
+    "text": "Five feeds beat a single feed (one teammate's camera, replaced by the next teammate's when that player dies): the task is not solved by a single view."
+   },
+   {
+    "id": "C2a-1",
+    "label": "Memory vs no memory, one frame per step",
+    "group": "Memory",
+    "kind": "less",
+    "a": [
+     "evgru",
+     "round_robin_alive",
+     1,
+     1
+    ],
+    "b": [
+     "frame",
+     "round_robin_alive",
+     1,
+     1
+    ],
+    "text": "With one frame per step in rotation, the observer with memory beats the same network without any memory."
+   },
+   {
+    "id": "C2a-2",
+    "label": "Memory vs no memory, all five feeds",
+    "group": "Memory",
+    "kind": "less",
+    "a": [
+     "evgru",
+     "all_five",
+     5,
+     1
+    ],
+    "b": [
+     "frame",
+     "all_five",
+     5,
+     1
+    ],
+    "text": "With all five feeds, the observer with memory beats the same network without any memory."
+   },
+   {
+    "id": "C2b-1",
+    "label": "Full memory vs recurrent state only, one frame per step",
+    "group": "Memory",
+    "kind": "less",
+    "a": [
+     "evgru",
+     "round_robin_alive",
+     1,
+     1
+    ],
+    "b": [
+     "gru",
+     "round_robin_alive",
+     1,
+     1
+    ],
+    "text": "One frame per step: the evidence memory, started as a persistence rule, adds to a plain recurrent state."
+   },
+   {
+    "id": "C2b-2",
+    "label": "Full memory vs recurrent state only, all five feeds",
+    "group": "Memory",
+    "kind": "less",
+    "a": [
+     "evgru",
+     "all_five",
+     5,
+     1
+    ],
+    "b": [
+     "gru",
+     "all_five",
+     5,
+     1
+    ],
+    "text": "All five feeds: the evidence memory, started as a persistence rule, adds to a plain recurrent state."
+   },
+   {
+    "id": "C2b-3",
+    "label": "Evidence memory without its hand-written start vs recurrent state only, one frame per step",
+    "group": "Memory",
+    "kind": "less",
+    "a": [
+     "evgru_noinit",
+     "round_robin_alive",
+     1,
+     1
+    ],
+    "b": [
+     "gru",
+     "round_robin_alive",
+     1,
+     1
+    ],
+    "text": "One frame per step: the evidence memory still adds to a plain recurrent state when it is learned from a random initialisation instead of being started as a persistence rule."
+   },
+   {
+    "id": "C2b-4",
+    "label": "Evidence memory without its hand-written start vs recurrent state only, all five feeds",
+    "group": "Memory",
+    "kind": "less",
+    "a": [
+     "evgru_noinit",
+     "all_five",
+     5,
+     1
+    ],
+    "b": [
+     "gru",
+     "all_five",
+     5,
+     1
+    ],
+    "text": "All five feeds: the evidence memory still adds to a plain recurrent state when it is learned from a random initialisation."
+   },
+   {
+    "id": "C2d-1",
+    "label": "Full memory vs evidence memory only, one frame per step",
+    "group": "Memory",
+    "kind": "within",
+    "bound": 0.01,
+    "a": [
+     "evgru",
+     "round_robin_alive",
+     1,
+     1
+    ],
+    "b": [
+     "evframe",
+     "round_robin_alive",
+     1,
+     1
+    ],
+    "text": "One frame per step: adding a recurrent state to the evidence memory changes the score by less than 1 % in either direction."
+   },
+   {
+    "id": "C2d-2",
+    "label": "Full memory vs evidence memory only, all five feeds",
+    "group": "Memory",
+    "kind": "within",
+    "bound": 0.01,
+    "a": [
+     "evgru",
+     "all_five",
+     5,
+     1
+    ],
+    "b": [
+     "evframe",
+     "all_five",
+     5,
+     1
+    ],
+    "text": "All five feeds: adding a recurrent state to the evidence memory changes the score by less than 1 % in either direction."
+   },
+   {
+    "id": "C2c-1",
+    "label": "Learned observer vs persistence rule, one frame per step",
+    "group": "Memory",
+    "kind": "less",
+    "a": [
+     "evgru",
+     "round_robin_alive",
+     1,
+     1
+    ],
+    "b": [
+     "persistence",
+     "round_robin_alive",
+     1,
+     1
+    ],
+    "text": "One frame per step: the learned observer beats the tuned persistence rule. (The rule reads the sightings in a frame's token; the observer reads the whole token.)"
+   },
+   {
+    "id": "C2c-2",
+    "label": "Learned observer vs persistence rule, all five feeds",
+    "group": "Memory",
+    "kind": "less",
+    "a": [
+     "evgru",
+     "all_five",
+     5,
+     1
+    ],
+    "b": [
+     "persistence",
+     "all_five",
+     5,
+     1
+    ],
+    "text": "All five feeds: the learned observer beats the tuned persistence rule."
+   },
+   {
+    "id": "C2c-3",
+    "label": "Learned observer vs transition filter, one frame per step",
+    "group": "Memory",
+    "kind": "less",
+    "a": [
+     "evgru",
+     "round_robin_alive",
+     1,
+     1
+    ],
+    "b": [
+     "filter",
+     "round_robin_alive",
+     1,
+     1
+    ],
+    "text": "One frame per step: the learned observer beats the tuned transition filter."
+   },
+   {
+    "id": "C2c-4",
+    "label": "Learned observer vs transition filter, all five feeds",
+    "group": "Memory",
+    "kind": "less",
+    "a": [
+     "evgru",
+     "all_five",
+     5,
+     1
+    ],
+    "b": [
+     "filter",
+     "all_five",
+     5,
+     1
+    ],
+    "text": "All five feeds: the learned observer beats the tuned transition filter."
+   },
+   {
+    "id": "C3-1",
+    "label": "Frames per second to match the persistence rule fed all five feeds",
+    "group": "Frame efficiency",
+    "kind": "matched",
+    "target": [
+     "persistence",
+     "all_five",
+     5,
+     1
+    ],
+    "bound": 4.0,
+    "text": "The learned observer matches the persistence rule fed all five feeds (20 frames/s) with at most 4 frames/s: five times fewer. The comparison is between two systems, not two memories: the rule uses sightings only."
+   },
+   {
+    "id": "C3-2",
+    "label": "Frames per second to match the memoryless observer fed all five feeds",
+    "group": "Frame efficiency",
+    "kind": "matched",
+    "target": [
+     "frame",
+     "all_five",
+     5,
+     1
+    ],
+    "bound": 4.0,
+    "text": "The observer with memory matches the memoryless observer fed all five feeds (20 frames/s) with at most 4 frames/s."
+   },
+   {
+    "id": "C4-1",
+    "label": "All five feeds vs rotation, one frame per step",
+    "group": "Selection headroom",
+    "kind": "above",
+    "a": [
+     "evgru",
+     "all_five",
+     5,
+     1
+    ],
+    "b": [
+     "evgru",
+     "round_robin_alive",
+     1,
+     1
+    ],
+    "bound": -0.05,
+    "text": "With the same observer, complete information (all five feeds) improves on a one-frame rotation by less than the 5 % target."
+   },
+   {
+    "id": "C4-1b",
+    "label": "All five feeds vs rotation, each with an observer fine-tuned for it",
+    "group": "Selection headroom",
+    "kind": "above",
+    "a": [
+     "evgru_all5_ft",
+     "all_five",
+     5,
+     1
+    ],
+    "b": [
+     "evgru_rr1_ft",
+     "round_robin_alive",
+     1,
+     1
+    ],
+    "bound": -0.05,
+    "text": "With one copy of the observer fine-tuned for all five feeds and another fine-tuned for the one-frame rotation, complete information still improves on the rotation by less than the 5 % target: the small headroom is not produced by asking one general observer to serve both settings."
+   },
+   {
+    "id": "C4-2",
+    "label": "Visibility oracle vs rotation",
+    "group": "Selection headroom",
+    "kind": "above",
+    "a": [
+     "evgru",
+     "visibility_oracle",
+     1,
+     1
+    ],
+    "b": [
+     "evgru",
+     "round_robin_alive",
+     1,
+     1
+    ],
+    "bound": -0.05,
+    "text": "A hindsight oracle that always buys a frame showing an opponent improves on the rotation by less than the 5 % target."
+   },
+   {
+    "id": "C4-3",
+    "label": "Clairvoyant one-frame query vs all five feeds",
+    "group": "Selection headroom",
+    "kind": "less",
+    "a": [
+     "evgru",
+     "clairvoyant_1step",
+     1,
+     1
+    ],
+    "b": [
+     "evgru",
+     "all_five",
+     5,
+     1
+    ],
+    "text": "The one-step clairvoyant query, which buys one frame per step, scores better than all five feeds: it picks frames by the realised outcome, so it is not a bound on what a deployable selector can deliver."
+   },
+   {
+    "id": "C5-1",
+    "label": "Gain selector vs rotation",
+    "group": "Learned selection",
+    "kind": "within",
+    "bound": 0.01,
+    "a": [
+     "evgru",
+     "gain_h8",
+     1,
+     1
+    ],
+    "b": [
+     "evgru",
+     "round_robin_alive",
+     1,
+     1
+    ],
+    "text": "With the observer held fixed, the gain selector, which chooses one camera per step from the observer's memory, scores within 1 % of the fixed rotation in either direction."
+   },
+   {
+    "id": "C5-2",
+    "label": "Gain selector vs adapted MVSelect",
+    "group": "Learned selection",
+    "kind": "less",
+    "a": [
+     "evgru",
+     "gain_h8",
+     1,
+     1
+    ],
+    "b": [
+     "evgru",
+     "mvselect_stale",
+     1,
+     1
+    ],
+    "text": "The gain selector beats the adapted MVSelect selector (Q-learning view selection, conditioned on the previous step's frames)."
+   },
+   {
+    "id": "C5-3",
+    "label": "Gain selector vs adapted camera scheduler",
+    "group": "Learned selection",
+    "kind": "less",
+    "a": [
+     "evgru",
+     "gain_h8",
+     1,
+     1
+    ],
+    "b": [
+     "evgru",
+     "sharma_reacquire",
+     1,
+     1
+    ],
+    "text": "The gain selector beats the adapted camera scheduler of Sharma et al. (Q-learning on last-sighting bookkeeping with a re-acquisition reward)."
+   },
+   {
+    "id": "C5-4",
+    "label": "Random coverage vs rotation",
+    "group": "Learned selection",
+    "kind": "greater",
+    "a": [
+     "evgru",
+     "random_alive",
+     1,
+     1
+    ],
+    "b": [
+     "evgru",
+     "round_robin_alive",
+     1,
+     1
+    ],
+    "text": "Asking a random living camera at every step is worse than asking the living cameras in turn."
+   },
+   {
+    "id": "C6-1",
+    "label": "Rotation vs prior: opponents never seen against opponents seen within 2 s",
+    "group": "Source of the skill",
+    "kind": "strata_less",
+    "a": [
+     "evgru",
+     "round_robin_alive",
+     1,
+     1
+    ],
+    "b": [
+     "prior",
+     "no_observation",
+     0,
+     1
+    ],
+    "weights": {
+     "never_seen": 1.0,
+     "visible_now": -1.0,
+     "hidden_0_2s": -1.0
+    },
+    "text": "The rotation improves on the prior more on opponents no teammate has seen in the round than on opponents in view now or within the last two seconds."
+   },
+   {
+    "id": "C6-2",
+    "label": "All five vs rotation: opponents seen within 2 s against all other opponents",
+    "group": "Source of the skill",
+    "kind": "strata_less",
+    "a": [
+     "evgru",
+     "all_five",
+     5,
+     1
+    ],
+    "b": [
+     "evgru",
+     "round_robin_alive",
+     1,
+     1
+    ],
+    "weights": {
+     "visible_now": 1.0,
+     "hidden_0_2s": 1.0,
+     "hidden_2_8s": -1.0,
+     "hidden_8s_plus": -1.0,
+     "never_seen": -1.0
+    },
+    "text": "What the four extra feeds add over the rotation is larger on opponents in view now or within the last two seconds than on all other opponents together."
+   },
+   {
+    "id": "C7-2",
+    "label": "Sightings withheld vs matched frames withheld, all five feeds",
+    "group": "Retained evidence",
+    "kind": "greater",
+    "a": [
+     "evgru",
+     "all_five+remove_sightings",
+     5,
+     1
+    ],
+    "b": [
+     "evgru",
+     "all_five+remove_matched",
+     5,
+     1
+    ],
+    "text": "All five feeds: withholding the purchased frames that show an opponent hurts more than withholding equally many time-matched frames that show no opponent."
+   },
+   {
+    "id": "C7-3",
+    "label": "Sightings withheld vs matched frames withheld, one frame per step",
+    "group": "Retained evidence",
+    "kind": "greater",
+    "a": [
+     "evgru",
+     "round_robin_alive+remove_sightings",
+     1,
+     1
+    ],
+    "b": [
+     "evgru",
+     "round_robin_alive+remove_matched",
+     1,
+     1
+    ],
+    "text": "One frame per step: withholding sightings hurts more than withholding matched frames without a sighting."
+   },
+   {
+    "id": "C7-5a",
+    "label": "Old frames in a shuffled order, all five feeds",
+    "group": "Retained evidence",
+    "kind": "greater",
+    "a": [
+     "evgru",
+     "all_five+shuffle_early",
+     5,
+     1
+    ],
+    "b": [
+     "evgru",
+     "all_five+intact_late",
+     5,
+     1
+    ],
+    "text": "All five feeds: when the frames of the first half of a round reach the observer in a shuffled order and the second half is delivered as recorded, the score on the second half gets worse. The observer uses when things were seen, not only what was seen. (An observer without memory is unaffected by construction.)"
+   },
+   {
+    "id": "C7-5b",
+    "label": "Old frames in a shuffled order, one frame per step",
+    "group": "Retained evidence",
+    "kind": "greater",
+    "a": [
+     "evgru",
+     "round_robin_alive+shuffle_early",
+     1,
+     1
+    ],
+    "b": [
+     "evgru",
+     "round_robin_alive+intact_late",
+     1,
+     1
+    ],
+    "text": "One frame per step: the same manipulation makes the score on the second half of a round worse."
+   },
+   {
+    "id": "C7-6",
+    "label": "Damage on opponents out of view, sightings withheld, all five feeds",
+    "group": "Retained evidence",
+    "kind": "strata_greater",
+    "a": [
+     "evgru",
+     "all_five+remove_sightings",
+     5,
+     1
+    ],
+    "b": [
+     "evgru",
+     "all_five+intact",
+     5,
+     1
+    ],
+    "weights": {
+     "hidden_0_2s": 0.75,
+     "hidden_2_8s": 0.75,
+     "hidden_8s_plus": 0.75,
+     "visible_now": -0.25,
+     "never_seen": -0.25
+    },
+    "text": "All five feeds: of the damage that withholding sightings does on cells holding an opponent, more than a quarter falls on opponents that are out of every teammate's view at that moment but were seen earlier, i.e. on what the memory had retained."
+   },
+   {
+    "id": "C7-7",
+    "label": "Damage on opponents out of view, sightings withheld, one frame per step",
+    "group": "Retained evidence",
+    "kind": "strata_greater",
+    "a": [
+     "evgru",
+     "round_robin_alive+remove_sightings",
+     1,
+     1
+    ],
+    "b": [
+     "evgru",
+     "round_robin_alive+intact",
+     1,
+     1
+    ],
+    "weights": {
+     "hidden_0_2s": 0.75,
+     "hidden_2_8s": 0.75,
+     "hidden_8s_plus": 0.75,
+     "visible_now": -0.25,
+     "never_seen": -0.25
+    },
+    "text": "One frame per step: of the damage that withholding sightings does on cells holding an opponent, more than a quarter falls on opponents that are out of every teammate's view at that moment but were seen earlier."
+   },
+   {
+    "id": "M1",
+    "label": "Sightings withheld vs intact, all five feeds",
+    "group": "Manipulation checks",
+    "kind": "greater",
+    "a": [
+     "evgru",
+     "all_five+remove_sightings",
+     5,
+     1
+    ],
+    "b": [
+     "evgru",
+     "all_five+intact",
+     5,
+     1
+    ],
+    "text": "All five feeds: withholding the purchased frames that show an opponent hurts."
+   },
+   {
+    "id": "M2",
+    "label": "Memory cleared every 2 s vs intact, all five feeds",
+    "group": "Manipulation checks",
+    "kind": "greater",
+    "a": [
+     "evgru",
+     "all_five+reset_8",
+     5,
+     1
+    ],
+    "b": [
+     "evgru",
+     "all_five+intact",
+     5,
+     1
+    ],
+    "text": "All five feeds: clearing the memory every two seconds hurts."
+   },
+   {
+    "id": "M3",
+    "label": "All frames in a shuffled order vs intact, all five feeds",
+    "group": "Manipulation checks",
+    "kind": "greater",
+    "a": [
+     "evgru",
+     "all_five+shuffle_order",
+     5,
+     1
+    ],
+    "b": [
+     "evgru",
+     "all_five+intact",
+     5,
+     1
+    ],
+    "text": "All five feeds: delivering every frame of a round at another frame's time hurts. The frame of the current step is replaced too, so this says nothing about memory."
+   }
+  ],
+  "finding_groups": [
+   "Evidence gate",
+   "Memory",
+   "Frame efficiency",
+   "Selection headroom",
+   "Learned selection",
+   "Source of the skill",
+   "Retained evidence"
+  ],
+  "continuation": {
+   "id": "T",
+   "group": "Continuation target of the plan",
+   "ours": [
+    "evgru",
+    "gain_h8",
+    1,
+    1
+   ],
+   "candidates": [
+    [
+     "evgru",
+     "mvselect_stale",
+     1,
+     1
+    ],
+    [
+     "evgru",
+     "sharma_reacquire",
+     1,
+     1
+    ]
+   ],
+   "also_against": [
+    "evgru",
+    "round_robin_alive",
+    1,
+    1
+   ],
+   "text": "Gain selector at least 5 % better (Brier) than the strongest adapted learned selector and than the rotation, log loss not worse."
+  },
+  "positive_control": {
+   "id": "P1",
+   "track": "ctrl_beacon",
+   "maps": [
+    "de_dust2",
+    "de_mirage"
+   ],
+   "kind": "recovered",
+   "x": [
+    "evgru",
+    "gain_h8",
+    1,
+    1
+   ],
+   "lo": [
+    "evgru",
+    "round_robin_alive",
+    1,
+    1
+   ],
+   "hi": [
+    "evgru",
+    "all_five",
+    5,
+    1
+   ],
+   "bound": 0.5,
+   "command": "scripts/run_track.py --map {map} --track ctrl_beacon --seeds 0 --patience 1500 --stages classical observers policies selectors validation --ablations --budgets 1 --selectors gain_h8 gain_h8_mlp mvselect_stale sharma_reacquire",
+   "text": "On the control task the gain selector recovers more than half of the gap between the rotation and all five feeds (the interval of the recovered share lies above 0.5 on each control map)."
+  }
+ }
+}

@@ -1,0 +1,690 @@
+{
+ "de_ancient": {
+  "regions": 64,
+  "matches": 45,
+  "episodes": 1876,
+  "splits": {
+   "train": {
+    "matches": 33,
+    "rounds": 728,
+    "episodes": 1456,
+    "steps": 483950,
+    "live_steps": 449022,
+    "available_frames_live": 1713349,
+    "mean_alive_cameras": 3.7577869235805816,
+    "mean_alive_opponents": 3.7577869235805816,
+    "occupied_cell_rate": 0.05013343583387896,
+    "occupied_regions_per_step": 3.2085398933682536,
+    "frame_shows_opponent": 0.01763082362716459,
+    "step_any_camera_shows_opponent": 0.058761040661704775,
+    "cameras_showing_given_any": 1.1274966837218117,
+    "opponent_steps_visible_to_team": 0.017736315798519434,
+    "occupied_cells": 1440705.0,
+    "strata_share_of_occupied": {
+     "visible_now": 0.019864580188171763,
+     "hidden_0_2s": 0.03521053928458637,
+     "hidden_2_8s": 0.06138730690877036,
+     "hidden_8s_plus": 0.15856056583408817,
+     "never_seen": 0.7249770077843833
+    }
+   },
+   "val": {
+    "matches": 6,
+    "rounds": 111,
+    "episodes": 222,
+    "steps": 61128,
+    "live_steps": 56592,
+    "available_frames_live": 217457,
+    "mean_alive_cameras": 3.7717168504382244,
+    "mean_alive_opponents": 3.7717168504382244,
+    "occupied_cell_rate": 0.04934829569550467,
+    "occupied_regions_per_step": 3.1582909245122988,
+    "frame_shows_opponent": 0.022651780987495842,
+    "step_any_camera_shows_opponent": 0.07359697483743285,
+    "cameras_showing_given_any": 1.1608643457382952,
+    "opponent_steps_visible_to_team": 0.022928193620021645,
+    "occupied_cells": 178734.0,
+    "strata_share_of_occupied": {
+     "visible_now": 0.02545122920093547,
+     "hidden_0_2s": 0.03938254613000324,
+     "hidden_2_8s": 0.06597513623597077,
+     "hidden_8s_plus": 0.14384504347242272,
+     "never_seen": 0.7253460449606678
+    }
+   },
+   "test": {
+    "matches": 6,
+    "rounds": 99,
+    "episodes": 198,
+    "steps": 58670,
+    "live_steps": 53974,
+    "available_frames_live": 208345,
+    "mean_alive_cameras": 3.7971615963241563,
+    "mean_alive_opponents": 3.7971615963241563,
+    "occupied_cell_rate": 0.050235414273539114,
+    "occupied_regions_per_step": 3.2150665135065033,
+    "frame_shows_opponent": 0.020805277436227725,
+    "step_any_camera_shows_opponent": 0.0697372809130322,
+    "cameras_showing_given_any": 1.1328374070138152,
+    "opponent_steps_visible_to_team": 0.02105412104533833,
+    "occupied_cells": 173530.0,
+    "strata_share_of_occupied": {
+     "visible_now": 0.023580937013772833,
+     "hidden_0_2s": 0.038471733994122057,
+     "hidden_2_8s": 0.06515299948135769,
+     "hidden_8s_plus": 0.1437906990145796,
+     "never_seen": 0.7290036304961678
+    }
+   }
+  },
+  "post_death_frames": {
+   "frames": 37939,
+   "share_of_available": 0.01713455223398629,
+   "steps_per_case_median": 6.0,
+   "steps_per_case_max": 6,
+   "alive_camera_without_frame": 0
+  }
+ },
+ "de_anubis": {
+  "regions": 64,
+  "matches": 37,
+  "episodes": 1596,
+  "splits": {
+   "train": {
+    "matches": 27,
+    "rounds": 627,
+    "episodes": 1254,
+    "steps": 461396,
+    "live_steps": 431274,
+    "available_frames_live": 1697839,
+    "mean_alive_cameras": 3.8857524450813172,
+    "mean_alive_opponents": 3.8857524450813172,
+    "occupied_cell_rate": 0.052593667250981975,
+    "occupied_regions_per_step": 3.3659947040628464,
+    "frame_shows_opponent": 0.014749162203190789,
+    "step_any_camera_shows_opponent": 0.050693990363434846,
+    "cameras_showing_given_any": 1.1305401820427206,
+    "opponent_steps_visible_to_team": 0.014799883519987778,
+    "occupied_cells": 1451666.0,
+    "strata_share_of_occupied": {
+     "visible_now": 0.01623996153385145,
+     "hidden_0_2s": 0.027439507434905825,
+     "hidden_2_8s": 0.04882045870055508,
+     "hidden_8s_plus": 0.14310729878635994,
+     "never_seen": 0.7643927735443277
+    }
+   },
+   "val": {
+    "matches": 5,
+    "rounds": 87,
+    "episodes": 174,
+    "steps": 57294,
+    "live_steps": 53172,
+    "available_frames_live": 202802,
+    "mean_alive_cameras": 3.7553035432182353,
+    "mean_alive_opponents": 3.7553035432182353,
+    "occupied_cell_rate": 0.05133105769954111,
+    "occupied_regions_per_step": 3.285187692770631,
+    "frame_shows_opponent": 0.018710217000455737,
+    "step_any_camera_shows_opponent": 0.06315353945685699,
+    "cameras_showing_given_any": 1.1125670041691482,
+    "opponent_steps_visible_to_team": 0.018735257440766838,
+    "occupied_cells": 174680.0,
+    "strata_share_of_occupied": {
+     "visible_now": 0.020586214792763912,
+     "hidden_0_2s": 0.03746851385390428,
+     "hidden_2_8s": 0.06649874055415617,
+     "hidden_8s_plus": 0.1637680329745821,
+     "never_seen": 0.7116784978245936
+    }
+   },
+   "test": {
+    "matches": 5,
+    "rounds": 84,
+    "episodes": 168,
+    "steps": 60610,
+    "live_steps": 56706,
+    "available_frames_live": 215074,
+    "mean_alive_cameras": 3.741614643953021,
+    "mean_alive_opponents": 3.741614643953021,
+    "occupied_cell_rate": 0.050777805699573235,
+    "occupied_regions_per_step": 3.249779564772687,
+    "frame_shows_opponent": 0.014360990140075034,
+    "step_any_camera_shows_opponent": 0.048442845554262336,
+    "cameras_showing_given_any": 1.1092100473243538,
+    "opponent_steps_visible_to_team": 0.014483532228569273,
+    "occupied_cells": 184282.0,
+    "strata_share_of_occupied": {
+     "visible_now": 0.015997221649428593,
+     "hidden_0_2s": 0.026790462443429093,
+     "hidden_2_8s": 0.05015139840027784,
+     "hidden_8s_plus": 0.14493005285377844,
+     "never_seen": 0.762130864653086
+    }
+   }
+  },
+  "post_death_frames": {
+   "frames": 31608,
+   "share_of_available": 0.014480543487672434,
+   "steps_per_case_median": 6.0,
+   "steps_per_case_max": 6,
+   "alive_camera_without_frame": 0
+  }
+ },
+ "de_cache": {
+  "regions": 64,
+  "matches": 39,
+  "episodes": 1610,
+  "splits": {
+   "train": {
+    "matches": 29,
+    "rounds": 638,
+    "episodes": 1276,
+    "steps": 459658,
+    "live_steps": 429750,
+    "available_frames_live": 1694466,
+    "mean_alive_cameras": 3.8912065154159396,
+    "mean_alive_opponents": 3.8912065154159396,
+    "occupied_cell_rate": 0.05103046829552065,
+    "occupied_regions_per_step": 3.2659499709133217,
+    "frame_shows_opponent": 0.021071062511137717,
+    "step_any_camera_shows_opponent": 0.07169051774287376,
+    "cameras_showing_given_any": 1.1436917783764484,
+    "opponent_steps_visible_to_team": 0.02109378644051174,
+    "occupied_cells": 1403542.0,
+    "strata_share_of_occupied": {
+     "visible_now": 0.024096179522949793,
+     "hidden_0_2s": 0.03960622482262732,
+     "hidden_2_8s": 0.0623002375418762,
+     "hidden_8s_plus": 0.1475324571690765,
+     "never_seen": 0.7264649009434702
+    }
+   },
+   "val": {
+    "matches": 5,
+    "rounds": 85,
+    "episodes": 170,
+    "steps": 58480,
+    "live_steps": 54408,
+    "available_frames_live": 206322,
+    "mean_alive_cameras": 3.738292162917218,
+    "mean_alive_opponents": 3.738292162917218,
+    "occupied_cell_rate": 0.04859378446184385,
+    "occupied_regions_per_step": 3.1100022055580063,
+    "frame_shows_opponent": 0.022104988863923536,
+    "step_any_camera_shows_opponent": 0.0716254962505514,
+    "cameras_showing_given_any": 1.1537079804978188,
+    "opponent_steps_visible_to_team": 0.021819826641034844,
+    "occupied_cells": 169209.0,
+    "strata_share_of_occupied": {
+     "visible_now": 0.02528234313777636,
+     "hidden_0_2s": 0.040435201437275796,
+     "hidden_2_8s": 0.0615274601232795,
+     "hidden_8s_plus": 0.15974918591800671,
+     "never_seen": 0.7130058093836616
+    }
+   },
+   "test": {
+    "matches": 5,
+    "rounds": 82,
+    "episodes": 164,
+    "steps": 58260,
+    "live_steps": 54052,
+    "available_frames_live": 207342,
+    "mean_alive_cameras": 3.7817842077998964,
+    "mean_alive_opponents": 3.7817842077998964,
+    "occupied_cell_rate": 0.04973711657292977,
+    "occupied_regions_per_step": 3.1831754606675053,
+    "frame_shows_opponent": 0.02210720453200139,
+    "step_any_camera_shows_opponent": 0.0734292903130319,
+    "cameras_showing_given_any": 1.1385739480977577,
+    "opponent_steps_visible_to_team": 0.022102312475233962,
+    "occupied_cells": 172057.0,
+    "strata_share_of_occupied": {
+     "visible_now": 0.025363687615150794,
+     "hidden_0_2s": 0.04162574030699129,
+     "hidden_2_8s": 0.06804721691067495,
+     "hidden_8s_plus": 0.15071168275629587,
+     "never_seen": 0.714251672410887
+    }
+   }
+  },
+  "post_death_frames": {
+   "frames": 31681,
+   "share_of_available": 0.01455889502945234,
+   "steps_per_case_median": 6.0,
+   "steps_per_case_max": 6,
+   "alive_camera_without_frame": 0
+  }
+ },
+ "de_dust2": {
+  "regions": 64,
+  "matches": 40,
+  "episodes": 1608,
+  "splits": {
+   "train": {
+    "matches": 30,
+    "rounds": 627,
+    "episodes": 1254,
+    "steps": 462596,
+    "live_steps": 432874,
+    "available_frames_live": 1719004,
+    "mean_alive_cameras": 3.920540388196103,
+    "mean_alive_opponents": 3.920540388196103,
+    "occupied_cell_rate": 0.0532994661841552,
+    "occupied_regions_per_step": 3.411165835785933,
+    "frame_shows_opponent": 0.01729597548759649,
+    "step_any_camera_shows_opponent": 0.05923663698905455,
+    "cameras_showing_given_any": 1.1447235005069807,
+    "opponent_steps_visible_to_team": 0.01741676978374875,
+    "occupied_cells": 1476605.0,
+    "strata_share_of_occupied": {
+     "visible_now": 0.019066710460820598,
+     "hidden_0_2s": 0.0342603472154029,
+     "hidden_2_8s": 0.05901239668022254,
+     "hidden_8s_plus": 0.17807741406808186,
+     "never_seen": 0.7095831315754721
+    }
+   },
+   "val": {
+    "matches": 5,
+    "rounds": 90,
+    "episodes": 180,
+    "steps": 61822,
+    "live_steps": 57542,
+    "available_frames_live": 214670,
+    "mean_alive_cameras": 3.6732647457509295,
+    "mean_alive_opponents": 3.6732647457509295,
+    "occupied_cell_rate": 0.0501095938618748,
+    "occupied_regions_per_step": 3.2070140071599873,
+    "frame_shows_opponent": 0.022174700875728,
+    "step_any_camera_shows_opponent": 0.07001842132703069,
+    "cameras_showing_given_any": 1.1633159592951106,
+    "opponent_steps_visible_to_team": 0.0223355585308965,
+    "occupied_cells": 184538.0,
+    "strata_share_of_occupied": {
+     "visible_now": 0.02432019421474168,
+     "hidden_0_2s": 0.04110264552558281,
+     "hidden_2_8s": 0.06917274490890765,
+     "hidden_8s_plus": 0.19514679903326143,
+     "never_seen": 0.6702576163175065
+    }
+   },
+   "test": {
+    "matches": 5,
+    "rounds": 87,
+    "episodes": 174,
+    "steps": 56910,
+    "live_steps": 53070,
+    "available_frames_live": 207278,
+    "mean_alive_cameras": 3.847767100056529,
+    "mean_alive_opponents": 3.847767100056529,
+    "occupied_cell_rate": 0.052197274825701905,
+    "occupied_regions_per_step": 3.340625588844922,
+    "frame_shows_opponent": 0.020293730197207652,
+    "step_any_camera_shows_opponent": 0.06702468437912192,
+    "cameras_showing_given_any": 1.1650267078999157,
+    "opponent_steps_visible_to_team": 0.020259450247550208,
+    "occupied_cells": 177287.0,
+    "strata_share_of_occupied": {
+     "visible_now": 0.0221787271486347,
+     "hidden_0_2s": 0.038790210224099904,
+     "hidden_2_8s": 0.06303338654272451,
+     "hidden_8s_plus": 0.1747900297258118,
+     "never_seen": 0.7012076463587291
+    }
+   }
+  },
+  "post_death_frames": {
+   "frames": 32177,
+   "share_of_available": 0.014581382850006208,
+   "steps_per_case_median": 6.0,
+   "steps_per_case_max": 6,
+   "alive_camera_without_frame": 0
+  }
+ },
+ "de_inferno": {
+  "regions": 64,
+  "matches": 39,
+  "episodes": 1518,
+  "splits": {
+   "train": {
+    "matches": 29,
+    "rounds": 593,
+    "episodes": 1186,
+    "steps": 457912,
+    "live_steps": 430508,
+    "available_frames_live": 1691877,
+    "mean_alive_cameras": 3.881753649177251,
+    "mean_alive_opponents": 3.881753649177251,
+    "occupied_cell_rate": 0.052512199250652716,
+    "occupied_regions_per_step": 3.360780752041774,
+    "frame_shows_opponent": 0.014103065837046399,
+    "step_any_camera_shows_opponent": 0.048340565099835545,
+    "cameras_showing_given_any": 1.1324780164336168,
+    "opponent_steps_visible_to_team": 0.014186243287460073,
+    "occupied_cells": 1446843.0,
+    "strata_share_of_occupied": {
+     "visible_now": 0.015656156196629488,
+     "hidden_0_2s": 0.027367862304341246,
+     "hidden_2_8s": 0.0490143021737673,
+     "hidden_8s_plus": 0.1562885537684462,
+     "never_seen": 0.7516731255568158
+    }
+   },
+   "val": {
+    "matches": 5,
+    "rounds": 82,
+    "episodes": 164,
+    "steps": 57316,
+    "live_steps": 53552,
+    "available_frames_live": 210576,
+    "mean_alive_cameras": 3.8775022408126683,
+    "mean_alive_opponents": 3.8775022408126683,
+    "occupied_cell_rate": 0.051652190861219,
+    "occupied_regions_per_step": 3.305740215118016,
+    "frame_shows_opponent": 0.01808830328247804,
+    "step_any_camera_shows_opponent": 0.06106214520466089,
+    "cameras_showing_given_any": 1.1486238532110091,
+    "opponent_steps_visible_to_team": 0.018059408229311142,
+    "occupied_cells": 177029.0,
+    "strata_share_of_occupied": {
+     "visible_now": 0.02026786571691644,
+     "hidden_0_2s": 0.03273474967378226,
+     "hidden_2_8s": 0.0553920544091646,
+     "hidden_8s_plus": 0.17107931468855386,
+     "never_seen": 0.7205260155115828
+    }
+   },
+   "test": {
+    "matches": 5,
+    "rounds": 84,
+    "episodes": 168,
+    "steps": 59602,
+    "live_steps": 55606,
+    "available_frames_live": 217889,
+    "mean_alive_cameras": 3.8658418156314065,
+    "mean_alive_opponents": 3.8658418156314065,
+    "occupied_cell_rate": 0.052048396306154016,
+    "occupied_regions_per_step": 3.331097363593857,
+    "frame_shows_opponent": 0.01665395135929737,
+    "step_any_camera_shows_opponent": 0.05623493867568248,
+    "cameras_showing_given_any": 1.14486728493764,
+    "opponent_steps_visible_to_team": 0.016695818834781637,
+    "occupied_cells": 185229.0,
+    "strata_share_of_occupied": {
+     "visible_now": 0.01833946088355495,
+     "hidden_0_2s": 0.02954181040765755,
+     "hidden_2_8s": 0.05019732331330407,
+     "hidden_8s_plus": 0.14972817431395732,
+     "never_seen": 0.7521932310815261
+    }
+   }
+  },
+  "post_death_frames": {
+   "frames": 30042,
+   "share_of_available": 0.013764664646089771,
+   "steps_per_case_median": 6.0,
+   "steps_per_case_max": 6,
+   "alive_camera_without_frame": 0
+  }
+ },
+ "de_mirage": {
+  "regions": 64,
+  "matches": 40,
+  "episodes": 1758,
+  "splits": {
+   "train": {
+    "matches": 29,
+    "rounds": 684,
+    "episodes": 1368,
+    "steps": 467792,
+    "live_steps": 435396,
+    "available_frames_live": 1690605,
+    "mean_alive_cameras": 3.8273479774733805,
+    "mean_alive_opponents": 3.8273479774733805,
+    "occupied_cell_rate": 0.05233253176418708,
+    "occupied_regions_per_step": 3.3492820329079733,
+    "frame_shows_opponent": 0.018813474698933998,
+    "step_any_camera_shows_opponent": 0.06432075627704435,
+    "cameras_showing_given_any": 1.119478664524192,
+    "opponent_steps_visible_to_team": 0.018838078458388443,
+    "occupied_cells": 1458264.0,
+    "strata_share_of_occupied": {
+     "visible_now": 0.020843962410098584,
+     "hidden_0_2s": 0.037175024549738596,
+     "hidden_2_8s": 0.059998738225725934,
+     "hidden_8s_plus": 0.1541805873284947,
+     "never_seen": 0.7278016874859422
+    }
+   },
+   "val": {
+    "matches": 6,
+    "rounds": 106,
+    "episodes": 212,
+    "steps": 65448,
+    "live_steps": 60252,
+    "available_frames_live": 231924,
+    "mean_alive_cameras": 3.7861149837349797,
+    "mean_alive_opponents": 3.7861149837349797,
+    "occupied_cell_rate": 0.05099026795791011,
+    "occupied_regions_per_step": 3.263377149306247,
+    "frame_shows_opponent": 0.023044787634632496,
+    "step_any_camera_shows_opponent": 0.07647878908583948,
+    "cameras_showing_given_any": 1.1408420138888888,
+    "opponent_steps_visible_to_team": 0.022996567611048523,
+    "occupied_cells": 196625.0,
+    "strata_share_of_occupied": {
+     "visible_now": 0.02571900826446281,
+     "hidden_0_2s": 0.04298537825810553,
+     "hidden_2_8s": 0.06425429116338208,
+     "hidden_8s_plus": 0.1440864589955499,
+     "never_seen": 0.7229548633184997
+    }
+   },
+   "test": {
+    "matches": 5,
+    "rounds": 89,
+    "episodes": 178,
+    "steps": 56828,
+    "live_steps": 52352,
+    "available_frames_live": 204714,
+    "mean_alive_cameras": 3.851447891198044,
+    "mean_alive_opponents": 3.851447891198044,
+    "occupied_cell_rate": 0.052096266618276287,
+    "occupied_regions_per_step": 3.3341610635696823,
+    "frame_shows_opponent": 0.02131120710605016,
+    "step_any_camera_shows_opponent": 0.07382716992665037,
+    "cameras_showing_given_any": 1.1117723156532988,
+    "opponent_steps_visible_to_team": 0.021489751079943064,
+    "occupied_cells": 174550.0,
+    "strata_share_of_occupied": {
+     "visible_now": 0.02394729303924377,
+     "hidden_0_2s": 0.04333428816957892,
+     "hidden_2_8s": 0.07070753365797766,
+     "hidden_8s_plus": 0.1662503580635921,
+     "never_seen": 0.6957605270696076
+    }
+   }
+  },
+  "post_death_frames": {
+   "frames": 35348,
+   "share_of_available": 0.016068799263202732,
+   "steps_per_case_median": 6.0,
+   "steps_per_case_max": 6,
+   "alive_camera_without_frame": 0
+  }
+ },
+ "de_nuke": {
+  "regions": 64,
+  "matches": 37,
+  "episodes": 1604,
+  "splits": {
+   "train": {
+    "matches": 27,
+    "rounds": 622,
+    "episodes": 1244,
+    "steps": 463984,
+    "live_steps": 434392,
+    "available_frames_live": 1667771,
+    "mean_alive_cameras": 3.7880324683695834,
+    "mean_alive_opponents": 3.7880324683695834,
+    "occupied_cell_rate": 0.04977524620619164,
+    "occupied_regions_per_step": 3.185615757196265,
+    "frame_shows_opponent": 0.017306688398781883,
+    "step_any_camera_shows_opponent": 0.058847768835521834,
+    "cameras_showing_given_any": 1.1140319993740955,
+    "opponent_steps_visible_to_team": 0.017281771823729208,
+    "occupied_cells": 1383806.0,
+    "strata_share_of_occupied": {
+     "visible_now": 0.019760717904099275,
+     "hidden_0_2s": 0.0336456121739608,
+     "hidden_2_8s": 0.057514564902883786,
+     "hidden_8s_plus": 0.1634499344561304,
+     "never_seen": 0.7256291705629258
+    }
+   },
+   "val": {
+    "matches": 5,
+    "rounds": 87,
+    "episodes": 174,
+    "steps": 59058,
+    "live_steps": 54728,
+    "available_frames_live": 213824,
+    "mean_alive_cameras": 3.8522145885104515,
+    "mean_alive_opponents": 3.8522145885104515,
+    "occupied_cell_rate": 0.0502462176582371,
+    "occupied_regions_per_step": 3.2157579301271744,
+    "frame_shows_opponent": 0.01858422191021895,
+    "step_any_camera_shows_opponent": 0.06309384592895775,
+    "cameras_showing_given_any": 1.1346655082536925,
+    "opponent_steps_visible_to_team": 0.0184371798277236,
+    "occupied_cells": 175992.0,
+    "strata_share_of_occupied": {
+     "visible_now": 0.02122255557070776,
+     "hidden_0_2s": 0.032842401927360335,
+     "hidden_2_8s": 0.057326469384972045,
+     "hidden_8s_plus": 0.15920610027728532,
+     "never_seen": 0.7294024728396745
+    }
+   },
+   "test": {
+    "matches": 5,
+    "rounds": 93,
+    "episodes": 186,
+    "steps": 61634,
+    "live_steps": 57346,
+    "available_frames_live": 211851,
+    "mean_alive_cameras": 3.6360687755030865,
+    "mean_alive_opponents": 3.6360687755030865,
+    "occupied_cell_rate": 0.04749704643741499,
+    "occupied_regions_per_step": 3.039810971994559,
+    "frame_shows_opponent": 0.021710772418158972,
+    "step_any_camera_shows_opponent": 0.06900219718899313,
+    "cameras_showing_given_any": 1.1440485216072782,
+    "opponent_steps_visible_to_team": 0.021576488868852932,
+    "occupied_cells": 174321.0,
+    "strata_share_of_occupied": {
+     "visible_now": 0.024649927432724685,
+     "hidden_0_2s": 0.04083271665490675,
+     "hidden_2_8s": 0.06738143998715014,
+     "hidden_8s_plus": 0.17684042656937488,
+     "never_seen": 0.6902954893558435
+    }
+   }
+  },
+  "post_death_frames": {
+   "frames": 32336,
+   "share_of_available": 0.014975695061947953,
+   "steps_per_case_median": 6.0,
+   "steps_per_case_max": 6,
+   "alive_camera_without_frame": 0
+  }
+ },
+ "de_overpass": {
+  "regions": 64,
+  "matches": 41,
+  "episodes": 1446,
+  "splits": {
+   "train": {
+    "matches": 29,
+    "rounds": 566,
+    "episodes": 1132,
+    "steps": 440900,
+    "live_steps": 416776,
+    "available_frames_live": 1648560,
+    "mean_alive_cameras": 3.9083464498915483,
+    "mean_alive_opponents": 3.9083464498915483,
+    "occupied_cell_rate": 0.05228741728170528,
+    "occupied_regions_per_step": 3.346394706029138,
+    "frame_shows_opponent": 0.01525503328923418,
+    "step_any_camera_shows_opponent": 0.05343877766474077,
+    "cameras_showing_given_any": 1.1157058189655173,
+    "opponent_steps_visible_to_team": 0.015283887028402516,
+    "occupied_cells": 1394697.0,
+    "strata_share_of_occupied": {
+     "visible_now": 0.017172188654596663,
+     "hidden_0_2s": 0.031544486006638,
+     "hidden_2_8s": 0.05535395860176081,
+     "hidden_8s_plus": 0.16028212579506518,
+     "never_seen": 0.7356472409419393
+    }
+   },
+   "val": {
+    "matches": 6,
+    "rounds": 74,
+    "episodes": 148,
+    "steps": 55898,
+    "live_steps": 52512,
+    "available_frames_live": 204068,
+    "mean_alive_cameras": 3.834247410115783,
+    "mean_alive_opponents": 3.834247410115783,
+    "occupied_cell_rate": 0.050666395300121875,
+    "occupied_regions_per_step": 3.2426492992078,
+    "frame_shows_opponent": 0.01836657660521297,
+    "step_any_camera_shows_opponent": 0.061071755027422306,
+    "cameras_showing_given_any": 1.1531025880885564,
+    "opponent_steps_visible_to_team": 0.018396376350921805,
+    "occupied_cells": 170278.0,
+    "strata_share_of_occupied": {
+     "visible_now": 0.020625095432175618,
+     "hidden_0_2s": 0.03654611870000822,
+     "hidden_2_8s": 0.0611529381364592,
+     "hidden_8s_plus": 0.17063273000622511,
+     "never_seen": 0.7110431177251318
+    }
+   },
+   "test": {
+    "matches": 6,
+    "rounds": 83,
+    "episodes": 166,
+    "steps": 56616,
+    "live_steps": 52650,
+    "available_frames_live": 206591,
+    "mean_alive_cameras": 3.87014245014245,
+    "mean_alive_opponents": 3.87014245014245,
+    "occupied_cell_rate": 0.050924442070275404,
+    "occupied_regions_per_step": 3.259164292497626,
+    "frame_shows_opponent": 0.01905645283981881,
+    "step_any_camera_shows_opponent": 0.06486229819563152,
+    "cameras_showing_given_any": 1.1370424597364568,
+    "opponent_steps_visible_to_team": 0.019134975437150023,
+    "occupied_cells": 171595.0,
+    "strata_share_of_occupied": {
+     "visible_now": 0.02171974707887759,
+     "hidden_0_2s": 0.03476791281797255,
+     "hidden_2_8s": 0.05843410355779597,
+     "hidden_8s_plus": 0.17700399195780764,
+     "never_seen": 0.7080742445875463
+    }
+   }
+  },
+  "post_death_frames": {
+   "frames": 28767,
+   "share_of_available": 0.013601463456380233,
+   "steps_per_case_median": 6.0,
+   "steps_per_case_max": 6,
+   "alive_camera_without_frame": 0
+  }
+ }
+}

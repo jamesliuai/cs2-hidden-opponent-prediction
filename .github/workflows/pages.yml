@@ -1,0 +1,49 @@
+# Publishes the project website (site/) together with the technical report to GitHub Pages.
+# Manual trigger only: run it from the Actions tab once Pages is set to "GitHub Actions".
+name: Publish website
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'jamesliuai/cs2-hidden-opponent-prediction'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6
+      - name: Assemble the site with the technical report
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          cp -R site/. "$RUNNER_TEMP/site/"
+          cp paper/technical_report.pdf "$RUNNER_TEMP/site/technical_report.pdf"
+          touch "$RUNNER_TEMP/site/.nojekyll"
+          test -f "$RUNNER_TEMP/site/index.html"
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Archive the site
+        run: tar --directory "$RUNNER_TEMP/site" --create --file "$RUNNER_TEMP/artifact.tar" .
+      - name: Upload the site
+        uses: actions/upload-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Not part of the public release
+cs2_active_belief_research_plan.pdf
+reports/report_page.html
+_release/
+
+# Copied into the site when it is published (see .github/workflows/pages.yml)
+site/technical_report.pdf

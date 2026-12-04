@@ -1,0 +1,186 @@
+{
+  "dataset_repo": "ArnieRamesh/CounterStrike-Dataset",
+  "dataset_revision": "4a431fb0123d1c8deb11059cca56d5cdc326232f",
+  "code_revision": "0d9daef9280989f889a8ed7982d7e3f48d1bff4e",
+  "plan_reference_values": {
+    "matches": 318,
+    "rounds": 6508,
+    "pov_clips": 65080,
+    "pov_hours": 1208.91,
+    "split": [
+      233,
+      43,
+      42
+    ],
+    "base_shards": 1419,
+    "base_shard_bytes_tb": 1.905,
+    "median_shard_gb": 1.389,
+    "mask_companion_gb": 205,
+    "audit_match_candidates_1s": 71,
+    "audit_match_candidates_4s": 30,
+    "audit_label_megabytes": 31
+  },
+  "release": {
+    "matches": 318,
+    "rounds": 6508,
+    "pov_clips": 65080,
+    "pov_hours": 1208.9141753472222,
+    "maps": [
+      "de_ancient",
+      "de_anubis",
+      "de_cache",
+      "de_dust2",
+      "de_inferno",
+      "de_mirage",
+      "de_nuke",
+      "de_overpass"
+    ],
+    "split_matches": {
+      "train": 233,
+      "val": 43,
+      "test": 42
+    },
+    "split_overlap": 0,
+    "split_matches_by_map": {
+      "de_ancient": {
+        "test": 6,
+        "train": 33,
+        "val": 6
+      },
+      "de_anubis": {
+        "test": 5,
+        "train": 27,
+        "val": 5
+      },
+      "de_cache": {
+        "test": 5,
+        "train": 29,
+        "val": 5
+      },
+      "de_dust2": {
+        "test": 5,
+        "train": 30,
+        "val": 5
+      },
+      "de_inferno": {
+        "test": 5,
+        "train": 29,
+        "val": 5
+      },
+      "de_mirage": {
+        "test": 5,
+        "train": 29,
+        "val": 6
+      },
+      "de_nuke": {
+        "test": 5,
+        "train": 27,
+        "val": 5
+      },
+      "de_overpass": {
+        "test": 6,
+        "train": 29,
+        "val": 6
+      }
+    },
+    "base_shards": 1419,
+    "base_shard_bytes_tb": 1.9046461952,
+    "median_shard_gb": 1.38868736,
+    "mask_companion_gb": 205.30335744,
+    "fps_values": [
+      32
+    ],
+    "frame_tick_stride_values": [
+      2
+    ],
+    "rounds_with_ten_povs": 1.0,
+    "rounds_with_shared_frame0_tick": 1.0,
+    "rounds_with_five_per_side": 1.0,
+    "player_id_equals_pov_idx": 1.0,
+    "odd_frame0_tick_fraction": 0.4929317762753534,
+    "hltv_url_non_null": 0,
+    "clip_columns": [
+      "match_id",
+      "map",
+      "demo_sha256",
+      "round_id",
+      "pov_id",
+      "sample_key",
+      "round_idx",
+      "pov_idx",
+      "player_id",
+      "team_side",
+      "clip_path",
+      "frame0_tick",
+      "fps",
+      "frame_tick_stride",
+      "num_frames",
+      "num_audio_samples",
+      "audio_sample_rate",
+      "audio_channels",
+      "duration_seconds"
+    ]
+  },
+  "audit_match": {
+    "map": "de_dust2",
+    "match_id": "6aed3f0c2a",
+    "label_bytes": {
+      "states": 22505361,
+      "events": 139896,
+      "visibility": 8538552
+    },
+    "label_megabytes_total": 31.183809,
+    "rounds": 21,
+    "state_rows_per_tick": {
+      "10": 144954
+    },
+    "death_tail_seconds_min_max": [
+      1.453125,
+      1.46875
+    ],
+    "clips_ending_after_death": 138,
+    "side_assignment_agrees": 1.0,
+    "visibility_method": "approximate_body_bounds_awpy_static_geometry_smoke_spheres",
+    "visibility_map_version": "2000930",
+    "identity_like_columns": [],
+    "event_counts": {
+      "weapon_fire": 3248,
+      "player_hurt": 527,
+      "grenade_thrown": 402,
+      "flashbang_detonate": 143,
+      "player_death": 138,
+      "smokegrenade_detonate": 103,
+      "smokegrenade_expired": 94,
+      "inferno_startburn": 90,
+      "inferno_expire": 90,
+      "hegrenade_detonate": 56,
+      "bomb_pickup": 52,
+      "bomb_dropped": 44,
+      "round_start": 21,
+      "round_freeze_end": 21,
+      "round_end": 21,
+      "round_officially_ended": 20,
+      "bomb_planted": 9,
+      "player_disconnect": 5,
+      "bomb_exploded": 4,
+      "decoy_started": 3,
+      "decoy_detonate": 3,
+      "bomb_defused": 1,
+      "cs_win_panel_match": 1
+    }
+  },
+  "candidate_mining": {
+    "glimpse_seconds": 0.25,
+    "definitions": "Count glimpse-then-hidden candidates under two explicit definitions.",
+    "team_level": {
+      "gap_1s": 159,
+      "gap_2s": 106,
+      "gap_4s": 79
+    },
+    "single_pov": {
+      "gap_1s": 196,
+      "gap_2s": 68,
+      "gap_4s": 46
+    }
+  }
+}

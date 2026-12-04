@@ -1,0 +1,57 @@
+{
+ "time": "2026-12-02T15:35:54",
+ "exit_code": 0,
+ "passed": 166,
+ "failed": 0,
+ "skipped": 6,
+ "seconds": 64.1,
+ "code_identity": "da134a736845498b",
+ "modules": [
+  "test_adversarial.py",
+  "test_contract.py",
+  "test_control.py",
+  "test_data_integrity.py",
+  "test_removal.py",
+  "test_statistics.py"
+ ],
+ "per_module": {
+  "test_adversarial.py": {
+   "passed": 44,
+   "failed": 0,
+   "skipped": 0
+  },
+  "test_contract.py": {
+   "passed": 40,
+   "failed": 0,
+   "skipped": 0
+  },
+  "test_control.py": {
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0
+  },
+  "test_data_integrity.py": {
+   "passed": 50,
+   "failed": 0,
+   "skipped": 6
+  },
+  "test_removal.py": {
+   "passed": 15,
+   "failed": 0,
+   "skipped": 0
+  },
+  "test_statistics.py": {
+   "passed": 13,
+   "failed": 0,
+   "skipped": 0
+  }
+ },
+ "skipped_tests": {
+  "tests/test_data_integrity.py::test_every_extracted_frame_is_accounted_for[de_ancient]": "no extracted frames for this map",
+  "tests/test_data_integrity.py::test_every_extracted_frame_is_accounted_for[de_anubis]": "no extracted frames for this map",
+  "tests/test_data_integrity.py::test_every_extracted_frame_is_accounted_for[de_cache]": "no extracted frames for this map",
+  "tests/test_data_integrity.py::test_every_extracted_frame_is_accounted_for[de_inferno]": "no extracted frames for this map",
+  "tests/test_data_integrity.py::test_every_extracted_frame_is_accounted_for[de_nuke]": "no extracted frames for this map",
+  "tests/test_data_integrity.py::test_every_extracted_frame_is_accounted_for[de_overpass]": "no extracted frames for this map"
+ }
+}

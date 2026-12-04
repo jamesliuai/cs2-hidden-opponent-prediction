@@ -1,0 +1,190 @@
+{
+ "map": "de_dust2",
+ "note": "val_score: mean over four acquisition settings of the log loss of both heads on validation matches (lower is better).",
+ "sweeps": {
+  "observer_design_de_dust2_priv_full": [
+   {
+    "variant": "prior",
+    "steps": 2500,
+    "seed": 0,
+    "split": "val",
+    "track": "priv_full"
+   },
+   {
+    "variant": "persistence_tau6",
+    "steps": 2500,
+    "seed": 0,
+    "split": "val",
+    "track": "priv_full"
+   },
+   {
+    "variant": "gru_evmem",
+    "parameters": 1509392,
+    "best_step": 2000,
+    "val_score": 0.29631571360126496,
+    "steps": 2500,
+    "seed": 0,
+    "split": "val",
+    "track": "priv_full"
+   },
+   {
+    "variant": "gru",
+    "parameters": 1393168,
+    "best_step": 2000,
+    "val_score": 0.30162731320814457,
+    "steps": 2500,
+    "seed": 0,
+    "split": "val",
+    "track": "priv_full"
+   },
+   {
+    "variant": "gru_evmem",
+    "parameters": 1509392,
+    "best_step": 500,
+    "val_score": 0.3021487066355296,
+    "steps": 2500,
+    "seed": 0,
+    "split": "val",
+    "track": "priv_full"
+   },
+   {
+    "variant": "gru_evmem_g16",
+    "parameters": 1509392,
+    "best_step": 500,
+    "val_score": 0.30731291494933766,
+    "steps": 2500,
+    "seed": 0,
+    "split": "val",
+    "track": "priv_full"
+   },
+   {
+    "variant": "frame_evmem",
+    "parameters": 770192,
+    "best_step": 500,
+    "val_score": 0.30231367126183234,
+    "steps": 2500,
+    "seed": 0,
+    "split": "val",
+    "track": "priv_full"
+   },
+   {
+    "variant": "evmem_pinit",
+    "parameters": 1509392,
+    "best_step": 2000,
+    "val_score": 0.29602708659020427,
+    "steps": 2500,
+    "seed": 0,
+    "split": "val",
+    "track": "priv_full"
+   },
+   {
+    "variant": "evmem_pinit_td30",
+    "parameters": 1509392,
+    "best_step": 2000,
+    "val_score": 0.29508320061097515,
+    "steps": 2500,
+    "seed": 0,
+    "split": "val",
+    "track": "priv_full"
+   }
+  ],
+  "priv_sweep_de_dust2_full": [
+   {
+    "name": "h384_d10",
+    "variant": "full",
+    "parameters": 1393168,
+    "best_step": 2000,
+    "val_score": 0.3016955512104649,
+    "final_val_score": 0.3016955512104649
+   },
+   {
+    "name": "h256_d30",
+    "variant": "full",
+    "parameters": 600784,
+    "best_step": 2000,
+    "val_score": 0.3030460717975636,
+    "final_val_score": 0.3030460717975636
+   },
+   {
+    "name": "h128_d30",
+    "variant": "full",
+    "parameters": 194512,
+    "best_step": 2000,
+    "val_score": 0.30399672360123037,
+    "final_val_score": 0.30399672360123037
+   },
+   {
+    "name": "h256_d50",
+    "variant": "full",
+    "parameters": 600784,
+    "best_step": 2000,
+    "val_score": 0.3040292248441002,
+    "final_val_score": 0.3040292248441002
+   },
+   {
+    "name": "h128_d50",
+    "variant": "full",
+    "parameters": 163248,
+    "best_step": 2000,
+    "val_score": 0.3043312123593462,
+    "final_val_score": 0.3043312123593462
+   },
+   {
+    "name": "h64_d20",
+    "variant": "full",
+    "parameters": 56368,
+    "best_step": 1500,
+    "val_score": 0.3040252139211574,
+    "final_val_score": 0.3040724007998721
+   },
+   {
+    "name": "h256_d30_wd",
+    "variant": "full",
+    "parameters": 600784,
+    "best_step": 2000,
+    "val_score": 0.3036418666843792,
+    "final_val_score": 0.3036418666843792
+   },
+   {
+    "name": "h256_d30_lr1e3",
+    "variant": "full",
+    "parameters": 600784,
+    "best_step": 1500,
+    "val_score": 0.3051985424277838,
+    "final_val_score": 0.30529791996978045
+   },
+   {
+    "name": "h256_d30_pd20",
+    "variant": "full",
+    "parameters": 600784,
+    "best_step": 1750,
+    "val_score": 0.30480637299508173,
+    "final_val_score": 0.30482285381130425
+   },
+   {
+    "name": "h256_d30_noperm",
+    "variant": "full",
+    "parameters": 600784,
+    "best_step": 1000,
+    "val_score": 0.3117581009522742,
+    "final_val_score": 0.3153993499554628
+   },
+   {
+    "name": "h256_d30_all",
+    "variant": "full",
+    "parameters": 600784,
+    "best_step": 500,
+    "val_score": 0.3425365228046745,
+    "final_val_score": 0.3705835128251507
+   },
+   {
+    "name": "h256_d30_noprior",
+    "variant": "full",
+    "parameters": 600784,
+    "best_step": 2000,
+    "val_score": 0.3077984597375767,
+    "final_val_score": 0.3077984597375767
+   }
+  ]
+ }
+}

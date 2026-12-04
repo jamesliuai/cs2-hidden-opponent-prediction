@@ -1,0 +1,340 @@
+{
+ "note": "Development map, seed 0, test split: the learned selectors as first built, WITHOUT the known-dead mask (they could re-buy frames from cameras that had already answered 'unavailable'). Kept for the comparison with the masked selectors; superseded as results.",
+ "map": "de_dust2",
+ "track": "priv_full",
+ "rows": [
+  {
+   "policy": "all_five",
+   "budget": 5,
+   "brier_now": 0.04092396351269955,
+   "logloss_now": 0.14823980559641434,
+   "brier_fut": 0.042235415866886915,
+   "paid_per_step": 5.0,
+   "valid_per_step": 3.905747126436782
+  },
+  {
+   "policy": "gain_h1",
+   "budget": 1,
+   "brier_now": 0.04205246919378939,
+   "logloss_now": 0.1537528865099717,
+   "brier_fut": 0.04296045778688753,
+   "paid_per_step": 1.0,
+   "valid_per_step": 0.8933755051836233
+  },
+  {
+   "policy": "gain_h8",
+   "budget": 1,
+   "brier_now": 0.041997312001191854,
+   "logloss_now": 0.1530852502902304,
+   "brier_fut": 0.042891469920683496,
+   "paid_per_step": 1.0,
+   "valid_per_step": 0.857845721314356
+  },
+  {
+   "policy": "gain_h8",
+   "budget": 2,
+   "brier_now": 0.04161169636781907,
+   "logloss_now": 0.15124088031818397,
+   "brier_fut": 0.042655493825527246,
+   "paid_per_step": 2.0,
+   "valid_per_step": 1.651467228958004
+  },
+  {
+   "policy": "gain_h8_nomem",
+   "budget": 1,
+   "brier_now": 0.041622985242696635,
+   "logloss_now": 0.15088887476125903,
+   "brier_fut": 0.04258308615449432,
+   "paid_per_step": 1.0,
+   "valid_per_step": 0.8958003865752944
+  },
+  {
+   "policy": "last_frame_salience",
+   "budget": 1,
+   "brier_now": 0.04146903920402764,
+   "logloss_now": 0.15032252825112896,
+   "brier_fut": 0.042524962814994,
+   "paid_per_step": 1.0,
+   "valid_per_step": 0.9820237422272471
+  },
+  {
+   "policy": "last_frame_salience",
+   "budget": 2,
+   "brier_now": 0.041218250299187416,
+   "logloss_now": 0.14933601266721874,
+   "brier_fut": 0.0424064226420369,
+   "paid_per_step": 2.0,
+   "valid_per_step": 1.9085547390239306
+  },
+  {
+   "policy": "mvselect_stale",
+   "budget": 1,
+   "brier_now": 0.042216066582314776,
+   "logloss_now": 0.15427057556632506,
+   "brier_fut": 0.043062318218993936,
+   "paid_per_step": 1.0,
+   "valid_per_step": 0.8003338604814619
+  },
+  {
+   "policy": "random",
+   "budget": 1,
+   "brier_now": 0.041886634770054276,
+   "logloss_now": 0.15238126643705396,
+   "brier_fut": 0.04275697220704234,
+   "paid_per_step": 1.0,
+   "valid_per_step": 0.7826267194271717
+  },
+  {
+   "policy": "random",
+   "budget": 2,
+   "brier_now": 0.04145690856600787,
+   "logloss_now": 0.1505733446682243,
+   "brier_fut": 0.042500722088272797,
+   "paid_per_step": 2.0,
+   "valid_per_step": 1.561032598454871
+  },
+  {
+   "policy": "random_alive",
+   "budget": 1,
+   "brier_now": 0.04173600717702333,
+   "logloss_now": 0.15150763483085222,
+   "brier_fut": 0.04269473543235216,
+   "paid_per_step": 1.0,
+   "valid_per_step": 0.9820237422272471
+  },
+  {
+   "policy": "random_alive",
+   "budget": 2,
+   "brier_now": 0.04134334824685887,
+   "logloss_now": 0.14992486643930467,
+   "brier_fut": 0.042483651711321936,
+   "paid_per_step": 2.0,
+   "valid_per_step": 1.9085547390239306
+  },
+  {
+   "policy": "round_robin",
+   "budget": 1,
+   "brier_now": 0.04171376721163085,
+   "logloss_now": 0.15148295084815117,
+   "brier_fut": 0.042616113682913424,
+   "paid_per_step": 1.0,
+   "valid_per_step": 0.7811569625023553
+  },
+  {
+   "policy": "round_robin",
+   "budget": 2,
+   "brier_now": 0.04135021538480159,
+   "logloss_now": 0.14993937839014237,
+   "brier_fut": 0.04240996215234859,
+   "paid_per_step": 2.0,
+   "valid_per_step": 1.5628038439796494
+  },
+  {
+   "policy": "round_robin_alive",
+   "budget": 1,
+   "brier_now": 0.04151989375891289,
+   "logloss_now": 0.15045882077322228,
+   "brier_fut": 0.04253282930795719,
+   "paid_per_step": 1.0,
+   "valid_per_step": 0.9819295270397588
+  },
+  {
+   "policy": "round_robin_alive",
+   "budget": 2,
+   "brier_now": 0.041254624957438125,
+   "logloss_now": 0.1494521424800455,
+   "brier_fut": 0.042407983178903395,
+   "paid_per_step": 2.0,
+   "valid_per_step": 1.908535895986433
+  },
+  {
+   "policy": "sharma_belief",
+   "budget": 1,
+   "brier_now": 0.04186143992826362,
+   "logloss_now": 0.15218195359046927,
+   "brier_fut": 0.04272666155288195,
+   "paid_per_step": 1.0,
+   "valid_per_step": 0.7530838165524513
+  },
+  {
+   "policy": "sharma_reacquire",
+   "budget": 1,
+   "brier_now": 0.04176496722636664,
+   "logloss_now": 0.1517229697294147,
+   "brier_fut": 0.04268190427330318,
+   "paid_per_step": 1.0,
+   "valid_per_step": 0.7649446494464944
+  },
+  {
+   "policy": "visibility_oracle",
+   "budget": 1,
+   "brier_now": 0.040808893074440335,
+   "logloss_now": 0.14790409880437397,
+   "brier_fut": 0.04214012544079645,
+   "paid_per_step": 1.0,
+   "valid_per_step": 0.9821179574147353
+  },
+  {
+   "policy": "visibility_oracle",
+   "budget": 2,
+   "brier_now": 0.04090467941880069,
+   "logloss_now": 0.14822594821621565,
+   "brier_fut": 0.04222404510698928,
+   "paid_per_step": 2.0,
+   "valid_per_step": 1.908535895986433
+  }
+ ],
+ "vs_round_robin": {
+  "k1": {
+   "gain_h8": {
+    "relative": 0.011498542001362319,
+    "relative_ci95": [
+     0.00770181165668196,
+     0.015365127317285341
+    ]
+   },
+   "mvselect_stale": {
+    "relative": 0.016767211097510067,
+    "relative_ci95": [
+     0.012369968745886056,
+     0.021378502631595114
+    ]
+   },
+   "sharma_reacquire": {
+    "relative": 0.005902555263671379,
+    "relative_ci95": [
+     0.0024112636576602976,
+     0.009593568401812856
+    ]
+   },
+   "sharma_belief": {
+    "relative": 0.008226084857873892,
+    "relative_ci95": [
+     0.004123244019953833,
+     0.012549697700765704
+    ]
+   },
+   "gain_h1": {
+    "relative": 0.012826994162579491,
+    "relative_ci95": [
+     0.007854669048621362,
+     0.018317964461377883
+    ]
+   },
+   "gain_h8_nomem": {
+    "relative": 0.0024829418972588686,
+    "relative_ci95": [
+     -0.0011102172288659949,
+     0.0076445117347589625
+    ]
+   },
+   "round_robin": {
+    "relative": 0.0046694110982964535,
+    "relative_ci95": [
+     0.0005100468251142587,
+     0.008734558357188097
+    ]
+   },
+   "random_alive": {
+    "relative": 0.005205057107450978,
+    "relative_ci95": [
+     0.0014589398445112886,
+     0.008816135121911811
+    ]
+   },
+   "random": {
+    "relative": 0.008832898592440559,
+    "relative_ci95": [
+     0.003915767619312574,
+     0.014400939146440767
+    ]
+   },
+   "last_frame_salience": {
+    "relative": -0.001224823820131647,
+    "relative_ci95": [
+     -0.003108542397552104,
+     0.0006435594145861457
+    ]
+   },
+   "fixed_switch_on_death": {
+    "relative": 0.030690541088560046,
+    "relative_ci95": [
+     0.019745715489709235,
+     0.04387523328702778
+    ]
+   },
+   "fixed_camera": {
+    "relative": 0.0401096096345267,
+    "relative_ci95": [
+     0.030876397489362686,
+     0.05182549308592878
+    ]
+   },
+   "clairvoyant_1step": {
+    "relative": -0.07644612429105731,
+    "relative_ci95": [
+     -0.08345733622017733,
+     -0.0697471760404751
+    ]
+   },
+   "visibility_oracle": {
+    "relative": -0.01712433775965361,
+    "relative_ci95": [
+     -0.021859975499519103,
+     -0.013400928906622228
+    ]
+   }
+  },
+  "k2": {
+   "gain_h8": {
+    "relative": 0.008655306180805934,
+    "relative_ci95": [
+     0.005021072678337702,
+     0.012741165877674468
+    ]
+   },
+   "round_robin": {
+    "relative": 0.0023170839017948425,
+    "relative_ci95": [
+     -0.0003998651789440247,
+     0.005675887121489556
+    ]
+   },
+   "random_alive": {
+    "relative": 0.0021506264936907776,
+    "relative_ci95": [
+     -1.2953074818377238e-05,
+     0.004730262120497643
+    ]
+   },
+   "random": {
+    "relative": 0.004903295297883355,
+    "relative_ci95": [
+     0.0008321878207086554,
+     0.010201572909556152
+    ]
+   },
+   "last_frame_salience": {
+    "relative": -0.0008817110393861755,
+    "relative_ci95": [
+     -0.002963183169396997,
+     0.0012257835898314402
+    ]
+   },
+   "clairvoyant_1step": {
+    "relative": -0.06975876292702465,
+    "relative_ci95": [
+     -0.07560126322101217,
+     -0.06389196493283632
+    ]
+   },
+   "visibility_oracle": {
+    "relative": -0.008482577141313778,
+    "relative_ci95": [
+     -0.011188709599299388,
+     -0.00606770425721134
+    ]
+   }
+  }
+ }
+}

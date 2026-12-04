@@ -1,0 +1,698 @@
+{
+ "title": "Addendum to the confirmatory protocol: the visual track on de_mirage",
+ "track": "vis_dino672_full",
+ "maps": [
+  "de_mirage"
+ ],
+ "min_maps": 1,
+ "rule": "bootstrap_and_t",
+ "reference_tracks": [
+  "priv_full"
+ ],
+ "commands": [
+  "scripts/run_track.py --map de_mirage --track vis_dino672_full --seeds 0 --patience 1500 --stages classical observers policies memory selectors validation removal --ablations gru frame evframe evgru_noinit evgru_all5_ft evgru_rr1_ft --budgets 1 --selectors gain_h8 gain_h8_mlp mvselect_stale sharma_reacquire"
+ ],
+ "known_before_the_freeze": [
+  "Everything that the record of the main protocol lists as known (`reports/PROTOCOL.md`, frozen 2026-12-02T09:53:40), including the label statistics of every map.",
+  "All results of the visual track on the development map `de_dust2`, test split included. The command of this addendum was run there after the main freeze (finished at 11:28 on the day of the freeze). The list below was written with those results in view. It is the list of the main protocol with the same directions and margins, without the four hypotheses on strata contributions (their statistic has no per-match interval), plus five statements that exist only for video (V2 to V5 and V21). On the development map each of the 35 point estimates has the sign registered here; by the rule of this addendum 30 are confirmed there and five are inconclusive (V9, V15, V17, V27, V28). The margins of V5 (one half) and V21 (1 %) were chosen after seeing 0.72 and +0.08 % on the development map.",
+  "The perception adapter of `de_mirage` was trained before the main freeze on the training matches of that map, and its detection scores on validation frames of `de_mirage` were seen. It was then applied to every frame of the map, which uses no label, and its read-outs were stored.",
+  "The run of the main protocol on `de_mirage` with label tokens had finished (10:59) and its test-split scores had been read: prior 0.04358, one frame per step in rotation 0.04037, all five feeds 0.03959, every other row of that run, and the provisional statistics of the main hypotheses on that map. These rows are the label-token side of V3 to V5; the video side did not exist.",
+  "Of the other confirmatory maps, only training and validation lines of the run on `de_ancient` had been seen.",
+  "An exploratory re-tuning of the two classical trackers with wider search ranges had been run with label tokens on `de_dust2` and, in part, on `de_mirage` (same picks as with the frozen ranges). It does not touch the visual track.",
+  "No observer, selector, classical tracker, sighting threshold or diagnostic of the visual track had been run on `de_mirage`. The registry of this track on this map was empty, which the freezing script checks. The trackers' parameters on this map's read-outs, including the sighting threshold, are tuned by the command itself on this map's validation split.",
+  "The pipeline of this addendum (command, freezing script, analysis) had been rehearsed before the main freeze on the development map with short training budgets.",
+  "The run on the development map was stopped once by hand for lack of memory and resumed from its stored rows. No code changed.",
+  "This is one map with five test matches. Intervals are wide, and a verdict here is weaker evidence than a verdict of the main protocol on seven maps. No correction for the number of statements is applied; among 35 a few verdicts by chance are to be expected."
+ ],
+ "hypotheses": [
+  {
+   "id": "V1",
+   "label": "All five feeds vs a single feed",
+   "group": "Evidence gate",
+   "kind": "less",
+   "text": "On video, five feeds beat a single feed (one teammate's camera, replaced by the next teammate's when that player dies).",
+   "a": [
+    "evgru",
+    "all_five",
+    5,
+    1
+   ],
+   "b": [
+    "evgru",
+    "fixed_switch_on_death",
+    1,
+    1
+   ]
+  },
+  {
+   "id": "V2",
+   "label": "One frame per step vs no frame",
+   "group": "Evidence gate",
+   "kind": "less",
+   "text": "On video, one frame per step in rotation beats the time-dependent prior, which sees nothing: the read-outs of the perception adapter carry usable evidence on a map the observer's design was not developed on.",
+   "a": [
+    "evgru",
+    "round_robin_alive",
+    1,
+    1
+   ],
+   "b": [
+    "prior",
+    "no_observation",
+    0,
+    1
+   ]
+  },
+  {
+   "id": "V3",
+   "label": "Video vs label tokens of the same frames, one frame per step",
+   "group": "Video against label tokens",
+   "kind": "greater",
+   "text": "One frame per step: the observer fed the adapter's read-outs of a frame scores worse than the same observer design fed the label tokens of the same frame. Perception costs accuracy.",
+   "a": [
+    "evgru",
+    "round_robin_alive",
+    1,
+    1
+   ],
+   "b": [
+    "priv_full:evgru",
+    "round_robin_alive",
+    1,
+    1
+   ]
+  },
+  {
+   "id": "V4",
+   "label": "Video vs label tokens of the same frames, all five feeds",
+   "group": "Video against label tokens",
+   "kind": "greater",
+   "text": "All five feeds: the observer fed the adapter's read-outs scores worse than the same observer design fed label tokens.",
+   "a": [
+    "evgru",
+    "all_five",
+    5,
+    1
+   ],
+   "b": [
+    "priv_full:evgru",
+    "all_five",
+    5,
+    1
+   ]
+  },
+  {
+   "id": "V5",
+   "label": "Share of the label-token improvement that video keeps, one frame per step",
+   "group": "Video against label tokens",
+   "kind": "recovered",
+   "text": "One frame per step: video keeps more than half of the improvement over the prior that label tokens of the same frames deliver.",
+   "x": [
+    "evgru",
+    "round_robin_alive",
+    1,
+    1
+   ],
+   "lo": [
+    "prior",
+    "no_observation",
+    0,
+    1
+   ],
+   "hi": [
+    "priv_full:evgru",
+    "round_robin_alive",
+    1,
+    1
+   ],
+   "bound": 0.5
+  },
+  {
+   "id": "V6",
+   "label": "Memory vs no memory, one frame per step",
+   "group": "Memory",
+   "kind": "less",
+   "text": "On video, with one frame per step in rotation, the observer with memory beats the same network without any memory.",
+   "a": [
+    "evgru",
+    "round_robin_alive",
+    1,
+    1
+   ],
+   "b": [
+    "frame",
+    "round_robin_alive",
+    1,
+    1
+   ]
+  },
+  {
+   "id": "V7",
+   "label": "Memory vs no memory, all five feeds",
+   "group": "Memory",
+   "kind": "less",
+   "text": "On video, with all five feeds, the observer with memory beats the same network without any memory.",
+   "a": [
+    "evgru",
+    "all_five",
+    5,
+    1
+   ],
+   "b": [
+    "frame",
+    "all_five",
+    5,
+    1
+   ]
+  },
+  {
+   "id": "V8",
+   "label": "Full memory vs recurrent state only, one frame per step",
+   "group": "Memory",
+   "kind": "less",
+   "text": "On video, one frame per step: the evidence memory, started as a persistence rule, adds to a plain recurrent state.",
+   "a": [
+    "evgru",
+    "round_robin_alive",
+    1,
+    1
+   ],
+   "b": [
+    "gru",
+    "round_robin_alive",
+    1,
+    1
+   ]
+  },
+  {
+   "id": "V9",
+   "label": "Full memory vs recurrent state only, all five feeds",
+   "group": "Memory",
+   "kind": "less",
+   "text": "On video, all five feeds: the evidence memory, started as a persistence rule, adds to a plain recurrent state.",
+   "a": [
+    "evgru",
+    "all_five",
+    5,
+    1
+   ],
+   "b": [
+    "gru",
+    "all_five",
+    5,
+    1
+   ]
+  },
+  {
+   "id": "V10",
+   "label": "Learned observer vs persistence rule, one frame per step",
+   "group": "Memory",
+   "kind": "less",
+   "text": "On video, one frame per step: the learned observer beats the persistence rule tuned on the same read-outs.",
+   "a": [
+    "evgru",
+    "round_robin_alive",
+    1,
+    1
+   ],
+   "b": [
+    "persistence",
+    "round_robin_alive",
+    1,
+    1
+   ]
+  },
+  {
+   "id": "V11",
+   "label": "Learned observer vs persistence rule, all five feeds",
+   "group": "Memory",
+   "kind": "less",
+   "text": "On video, all five feeds: the learned observer beats the tuned persistence rule.",
+   "a": [
+    "evgru",
+    "all_five",
+    5,
+    1
+   ],
+   "b": [
+    "persistence",
+    "all_five",
+    5,
+    1
+   ]
+  },
+  {
+   "id": "V12",
+   "label": "Learned observer vs transition filter, one frame per step",
+   "group": "Memory",
+   "kind": "less",
+   "text": "On video, one frame per step: the learned observer beats the transition filter tuned on the same read-outs.",
+   "a": [
+    "evgru",
+    "round_robin_alive",
+    1,
+    1
+   ],
+   "b": [
+    "filter",
+    "round_robin_alive",
+    1,
+    1
+   ]
+  },
+  {
+   "id": "V13",
+   "label": "Learned observer vs transition filter, all five feeds",
+   "group": "Memory",
+   "kind": "less",
+   "text": "On video, all five feeds: the learned observer beats the tuned transition filter.",
+   "a": [
+    "evgru",
+    "all_five",
+    5,
+    1
+   ],
+   "b": [
+    "filter",
+    "all_five",
+    5,
+    1
+   ]
+  },
+  {
+   "id": "V14",
+   "label": "Evidence memory without its hand-written start vs recurrent state only, one frame per step",
+   "group": "Memory",
+   "kind": "less",
+   "text": "On video, one frame per step: the evidence memory still adds to a plain recurrent state when it is learned from a random initialisation instead of being started as a persistence rule.",
+   "a": [
+    "evgru_noinit",
+    "round_robin_alive",
+    1,
+    1
+   ],
+   "b": [
+    "gru",
+    "round_robin_alive",
+    1,
+    1
+   ]
+  },
+  {
+   "id": "V15",
+   "label": "Evidence memory without its hand-written start vs recurrent state only, all five feeds",
+   "group": "Memory",
+   "kind": "less",
+   "text": "On video, all five feeds: the evidence memory still adds to a plain recurrent state when it is learned from a random initialisation.",
+   "a": [
+    "evgru_noinit",
+    "all_five",
+    5,
+    1
+   ],
+   "b": [
+    "gru",
+    "all_five",
+    5,
+    1
+   ]
+  },
+  {
+   "id": "V16",
+   "label": "Full memory vs evidence memory only, one frame per step",
+   "group": "Memory",
+   "kind": "within",
+   "text": "On video, one frame per step: adding a recurrent state to the evidence memory changes the score by less than 1 % in either direction.",
+   "bound": 0.01,
+   "a": [
+    "evgru",
+    "round_robin_alive",
+    1,
+    1
+   ],
+   "b": [
+    "evframe",
+    "round_robin_alive",
+    1,
+    1
+   ]
+  },
+  {
+   "id": "V17",
+   "label": "Full memory vs evidence memory only, all five feeds",
+   "group": "Memory",
+   "kind": "within",
+   "text": "On video, all five feeds: adding a recurrent state to the evidence memory changes the score by less than 1 % in either direction.",
+   "bound": 0.01,
+   "a": [
+    "evgru",
+    "all_five",
+    5,
+    1
+   ],
+   "b": [
+    "evframe",
+    "all_five",
+    5,
+    1
+   ]
+  },
+  {
+   "id": "V18",
+   "label": "Frames per second to match the persistence rule fed all five feeds",
+   "group": "Frame efficiency",
+   "kind": "matched",
+   "text": "On video, the learned observer matches the persistence rule fed all five feeds (20 frames/s) with at most 4 frames/s.",
+   "target": [
+    "persistence",
+    "all_five",
+    5,
+    1
+   ],
+   "bound": 4.0
+  },
+  {
+   "id": "V19",
+   "label": "Frames per second to match the memoryless observer fed all five feeds",
+   "group": "Frame efficiency",
+   "kind": "matched",
+   "text": "On video, the observer with memory matches the memoryless observer fed all five feeds (20 frames/s) with at most 4 frames/s: memory replaces at least four of every five frames.",
+   "target": [
+    "frame",
+    "all_five",
+    5,
+    1
+   ],
+   "bound": 4.0
+  },
+  {
+   "id": "V20",
+   "label": "All five feeds vs rotation, one frame per step",
+   "group": "Selection headroom",
+   "kind": "above",
+   "text": "On video, with the same observer, all five feeds improve on a one-frame rotation by less than the 5 % target.",
+   "a": [
+    "evgru",
+    "all_five",
+    5,
+    1
+   ],
+   "b": [
+    "evgru",
+    "round_robin_alive",
+    1,
+    1
+   ],
+   "bound": -0.05
+  },
+  {
+   "id": "V21",
+   "label": "All five feeds vs rotation: no difference",
+   "group": "Selection headroom",
+   "kind": "within",
+   "text": "On video, with the same observer, all five feeds and a one-frame rotation score within 1 % of each other: the four extra feeds add nothing the observer can use.",
+   "bound": 0.01,
+   "a": [
+    "evgru",
+    "all_five",
+    5,
+    1
+   ],
+   "b": [
+    "evgru",
+    "round_robin_alive",
+    1,
+    1
+   ]
+  },
+  {
+   "id": "V22",
+   "label": "All five feeds vs rotation, each with an observer fine-tuned for it",
+   "group": "Selection headroom",
+   "kind": "above",
+   "text": "On video, with one copy of the observer fine-tuned for all five feeds and another fine-tuned for the one-frame rotation, all five feeds still improve on the rotation by less than the 5 % target.",
+   "a": [
+    "evgru_all5_ft",
+    "all_five",
+    5,
+    1
+   ],
+   "b": [
+    "evgru_rr1_ft",
+    "round_robin_alive",
+    1,
+    1
+   ],
+   "bound": -0.05
+  },
+  {
+   "id": "V23",
+   "label": "Visibility oracle vs rotation",
+   "group": "Selection headroom",
+   "kind": "above",
+   "text": "On video, a hindsight oracle that always buys a frame showing an opponent improves on the rotation by less than the 5 % target.",
+   "a": [
+    "evgru",
+    "visibility_oracle",
+    1,
+    1
+   ],
+   "b": [
+    "evgru",
+    "round_robin_alive",
+    1,
+    1
+   ],
+   "bound": -0.05
+  },
+  {
+   "id": "V24",
+   "label": "Clairvoyant one-frame query vs all five feeds",
+   "group": "Selection headroom",
+   "kind": "less",
+   "text": "On video, the one-step clairvoyant query, which buys one frame per step, scores better than all five feeds.",
+   "a": [
+    "evgru",
+    "clairvoyant_1step",
+    1,
+    1
+   ],
+   "b": [
+    "evgru",
+    "all_five",
+    5,
+    1
+   ]
+  },
+  {
+   "id": "V25",
+   "label": "Gain selector vs rotation",
+   "group": "Learned selection",
+   "kind": "within",
+   "text": "On video, with the observer held fixed, the gain selector scores within 1 % of the fixed rotation in either direction.",
+   "bound": 0.01,
+   "a": [
+    "evgru",
+    "gain_h8",
+    1,
+    1
+   ],
+   "b": [
+    "evgru",
+    "round_robin_alive",
+    1,
+    1
+   ]
+  },
+  {
+   "id": "V26",
+   "label": "Gain selector vs adapted MVSelect",
+   "group": "Learned selection",
+   "kind": "less",
+   "text": "On video, the gain selector beats the adapted MVSelect selector.",
+   "a": [
+    "evgru",
+    "gain_h8",
+    1,
+    1
+   ],
+   "b": [
+    "evgru",
+    "mvselect_stale",
+    1,
+    1
+   ]
+  },
+  {
+   "id": "V27",
+   "label": "Gain selector vs adapted camera scheduler",
+   "group": "Learned selection",
+   "kind": "less",
+   "text": "On video, the gain selector beats the adapted camera scheduler of Sharma et al.",
+   "a": [
+    "evgru",
+    "gain_h8",
+    1,
+    1
+   ],
+   "b": [
+    "evgru",
+    "sharma_reacquire",
+    1,
+    1
+   ]
+  },
+  {
+   "id": "V28",
+   "label": "Random coverage vs rotation",
+   "group": "Learned selection",
+   "kind": "greater",
+   "text": "On video, asking a random living camera at every step is worse than asking the living cameras in turn.",
+   "a": [
+    "evgru",
+    "random_alive",
+    1,
+    1
+   ],
+   "b": [
+    "evgru",
+    "round_robin_alive",
+    1,
+    1
+   ]
+  },
+  {
+   "id": "V29",
+   "label": "Sightings withheld vs matched frames withheld, all five feeds",
+   "group": "Retained evidence",
+   "kind": "greater",
+   "text": "On video, all five feeds: withholding the purchased frames that show an opponent hurts more than withholding equally many time-matched frames that show no opponent.",
+   "a": [
+    "evgru",
+    "all_five+remove_sightings",
+    5,
+    1
+   ],
+   "b": [
+    "evgru",
+    "all_five+remove_matched",
+    5,
+    1
+   ]
+  },
+  {
+   "id": "V30",
+   "label": "Sightings withheld vs matched frames withheld, one frame per step",
+   "group": "Retained evidence",
+   "kind": "greater",
+   "text": "On video, one frame per step: withholding sightings hurts more than withholding matched frames without a sighting.",
+   "a": [
+    "evgru",
+    "round_robin_alive+remove_sightings",
+    1,
+    1
+   ],
+   "b": [
+    "evgru",
+    "round_robin_alive+remove_matched",
+    1,
+    1
+   ]
+  },
+  {
+   "id": "V31",
+   "label": "Old frames in a shuffled order, all five feeds",
+   "group": "Retained evidence",
+   "kind": "greater",
+   "text": "On video, all five feeds: when the frames of the first half of a round reach the observer in a shuffled order and the second half is delivered as recorded, the score on the second half gets worse.",
+   "a": [
+    "evgru",
+    "all_five+shuffle_early",
+    5,
+    1
+   ],
+   "b": [
+    "evgru",
+    "all_five+intact_late",
+    5,
+    1
+   ]
+  },
+  {
+   "id": "V32",
+   "label": "Old frames in a shuffled order, one frame per step",
+   "group": "Retained evidence",
+   "kind": "greater",
+   "text": "On video, one frame per step: the same manipulation makes the score on the second half of a round worse.",
+   "a": [
+    "evgru",
+    "round_robin_alive+shuffle_early",
+    1,
+    1
+   ],
+   "b": [
+    "evgru",
+    "round_robin_alive+intact_late",
+    1,
+    1
+   ]
+  },
+  {
+   "id": "VM1",
+   "label": "Sightings withheld vs intact, all five feeds",
+   "group": "Manipulation checks",
+   "kind": "greater",
+   "text": "On video, all five feeds: withholding the purchased frames that show an opponent hurts.",
+   "a": [
+    "evgru",
+    "all_five+remove_sightings",
+    5,
+    1
+   ],
+   "b": [
+    "evgru",
+    "all_five+intact",
+    5,
+    1
+   ]
+  },
+  {
+   "id": "VM2",
+   "label": "Memory cleared every 2 s vs intact, all five feeds",
+   "group": "Manipulation checks",
+   "kind": "greater",
+   "text": "On video, all five feeds: clearing the memory every two seconds hurts.",
+   "a": [
+    "evgru",
+    "all_five+reset_8",
+    5,
+    1
+   ],
+   "b": [
+    "evgru",
+    "all_five+intact",
+    5,
+    1
+   ]
+  },
+  {
+   "id": "VM3",
+   "label": "All frames in a shuffled order vs intact, all five feeds",
+   "group": "Manipulation checks",
+   "kind": "greater",
+   "text": "On video, all five feeds: delivering every frame of a round at another frame's time hurts.",
+   "a": [
+    "evgru",
+    "all_five+shuffle_order",
+    5,
+    1
+   ],
+   "b": [
+    "evgru",
+    "all_five+intact",
+    5,
+    1
+   ]
+  }
+ ]
+}

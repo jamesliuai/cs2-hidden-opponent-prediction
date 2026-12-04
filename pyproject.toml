@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cs2ab"
+version = "0.1.0"
+description = "CS2 Predicting Hidden Opponents with a Limited Budget of Teammate Frames: budgeted camera selection and memory for tracking hidden opponents"
+readme = "README.md"
+authors = [{ name = "James Liu" }]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "torch",
+    "huggingface_hub",
+    "av",
+    "pillow",
+    "matplotlib",
+    "scikit-learn",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+visual = ["transformers"]
+test = ["pytest"]
+paper = ["pypdf"]
+
+[project.urls]
+Homepage = "https://jamesliuai.github.io/cs2-hidden-opponent-prediction/"
+Repository = "https://github.com/jamesliuai/cs2-hidden-opponent-prediction"
+
+[tool.setuptools.packages.find]
+include = ["cs2ab*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

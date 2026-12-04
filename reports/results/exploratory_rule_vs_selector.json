@@ -1,0 +1,499 @@
+{
+ "exploratory": true,
+ "added_after_the_freeze": true,
+ "computed_after_the_pooled_results_were_read": true,
+ "track": "priv_full",
+ "maps": [
+  "de_ancient",
+  "de_anubis",
+  "de_cache",
+  "de_inferno",
+  "de_mirage",
+  "de_nuke",
+  "de_overpass"
+ ],
+ "bootstrap_replicates": 2000,
+ "note": "relative difference (a - b) / b of the pooled score, one frame per step, same observer; negative: a is better",
+ "contrasts": {
+  "gain_vs_rule": {
+   "a": "gain_h8",
+   "b": "last_frame_salience",
+   "brier_now": {
+    "relative": 0.001652851748797761,
+    "relative_ci95": [
+     0.0003405556889138255,
+     0.0029748984164763297
+    ],
+    "a": 0.03930453098354267,
+    "b": 0.039239673620376975,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 1,
+    "maps_positive": 6,
+    "per_map": {
+     "de_ancient": 0.0011054609804993926,
+     "de_anubis": 0.003428476617456504,
+     "de_cache": 0.0008655731348503057,
+     "de_inferno": 0.0014738399549862786,
+     "de_mirage": -0.0002890816322996068,
+     "de_nuke": 0.0012737611790736162,
+     "de_overpass": 0.0036178384713440887
+    }
+   },
+   "logloss_now": {
+    "relative": 0.0019198278556035765,
+    "relative_ci95": [
+     0.0002821739219055539,
+     0.0035302237230377042
+    ],
+    "a": 0.1441635375137697,
+    "b": 0.14388729866971603,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 0,
+    "maps_positive": 7,
+    "per_map": {
+     "de_ancient": 0.0018395850736614122,
+     "de_anubis": 0.0042383299723556785,
+     "de_cache": 0.0022037345838064816,
+     "de_inferno": 0.0016771517538263362,
+     "de_mirage": 2.7137975209757435e-05,
+     "de_nuke": 0.00024577449227089064,
+     "de_overpass": 0.003125155724289908
+    }
+   },
+   "brier_fut": {
+    "relative": 0.0011663960650391905,
+    "relative_ci95": [
+     1.8620134544810548e-06,
+     0.0024354034714273096
+    ],
+    "a": 0.04032829832451212,
+    "b": 0.0402813143579504,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 1,
+    "maps_positive": 6,
+    "per_map": {
+     "de_ancient": 0.000939439881656731,
+     "de_anubis": 0.002749502148101915,
+     "de_cache": 3.913080939635544e-05,
+     "de_inferno": 0.0013405844784108378,
+     "de_mirage": -0.0003895725291056753,
+     "de_nuke": 0.0006245044259607289,
+     "de_overpass": 0.0027529341602698537
+    }
+   },
+   "logloss_fut": {
+    "relative": 0.0014813660148212913,
+    "relative_ci95": [
+     -6.872477300384832e-05,
+     0.0030231348793187678
+    ],
+    "a": 0.14790620112169586,
+    "b": 0.14768742199393747,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 2,
+    "maps_positive": 5,
+    "per_map": {
+     "de_ancient": 0.0015821650355527274,
+     "de_anubis": 0.003654348637696301,
+     "de_cache": 0.00135630578697203,
+     "de_inferno": 0.0015411417523167362,
+     "de_mirage": -0.00010443632969784586,
+     "de_nuke": -0.00018188109197351827,
+     "de_overpass": 0.002425147827130652
+    }
+   }
+  },
+  "rule_vs_rotation": {
+   "a": "last_frame_salience",
+   "b": "round_robin_alive",
+   "brier_now": {
+    "relative": -0.0022594246414953632,
+    "relative_ci95": [
+     -0.0033335802183071805,
+     -0.001189487653159361
+    ],
+    "a": 0.039239673620376975,
+    "b": 0.039328533478031114,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 7,
+    "maps_positive": 0,
+    "per_map": {
+     "de_ancient": -0.001494820446969293,
+     "de_anubis": -0.0021192985770079388,
+     "de_cache": -0.003978450974319406,
+     "de_inferno": -0.003861948664836452,
+     "de_mirage": -0.0007909435403772112,
+     "de_nuke": -0.0018547175374897876,
+     "de_overpass": -0.001688946270534587
+    }
+   },
+   "logloss_now": {
+    "relative": -0.0016813801276393367,
+    "relative_ci95": [
+     -0.0030960887911547596,
+     -0.0002795532014302222
+    ],
+    "a": 0.14388729866971603,
+    "b": 0.14412963537443851,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 7,
+    "maps_positive": 0,
+    "per_map": {
+     "de_ancient": -0.0003474748113294065,
+     "de_anubis": -0.0014004317380196946,
+     "de_cache": -0.002918593052734574,
+     "de_inferno": -0.004458057664356119,
+     "de_mirage": -0.0009738069048759396,
+     "de_nuke": -0.00043297737419781024,
+     "de_overpass": -0.0012768925019545443
+    }
+   },
+   "brier_fut": {
+    "relative": -0.0010503224172064283,
+    "relative_ci95": [
+     -0.0020007548170465086,
+     -9.601886557647658e-05
+    ],
+    "a": 0.0402813143579504,
+    "b": 0.040323667209564575,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 6,
+    "maps_positive": 1,
+    "per_map": {
+     "de_ancient": -8.302284616206556e-05,
+     "de_anubis": -0.0011417523560098082,
+     "de_cache": -0.002364622453226887,
+     "de_inferno": -0.002680310245090244,
+     "de_mirage": 5.226866874558821e-05,
+     "de_nuke": -0.0005150933703657737,
+     "de_overpass": -0.0005760649686129578
+    }
+   },
+   "logloss_fut": {
+    "relative": -0.0006949495965227743,
+    "relative_ci95": [
+     -0.00202900453772455,
+     0.0006142914260189904
+    ],
+    "a": 0.14768742199393747,
+    "b": 0.14779012868423663,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 5,
+    "maps_positive": 2,
+    "per_map": {
+     "de_ancient": 0.0006009947328214954,
+     "de_anubis": -0.0006690022615696597,
+     "de_cache": -0.001428674498082246,
+     "de_inferno": -0.003292487890509732,
+     "de_mirage": -0.00018461644258839684,
+     "de_nuke": 0.0004991104815524802,
+     "de_overpass": -0.00040554801979909237
+    }
+   }
+  },
+  "gain_vs_rotation": {
+   "a": "gain_h8",
+   "b": "round_robin_alive",
+   "brier_now": {
+    "relative": -0.0006103073866675744,
+    "relative_ci95": [
+     -0.0019283408754225905,
+     0.000730244455888857
+    ],
+    "a": 0.03930453098354267,
+    "b": 0.039328533478031114,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 5,
+    "maps_positive": 2,
+    "per_map": {
+     "de_ancient": -0.0003910119321468778,
+     "de_anubis": 0.001301912074831885,
+     "de_cache": -0.0031163214797507908,
+     "de_inferno": -0.002393800604096515,
+     "de_mirage": -0.0010797965254271088,
+     "de_nuke": -0.0005833188256135728,
+     "de_overpass": 0.0019227818660159286
+    }
+   },
+   "logloss_now": {
+    "relative": 0.0002352197675593396,
+    "relative_ci95": [
+     -0.001476846531256496,
+     0.002067254526999037
+    ],
+    "a": 0.1441635375137697,
+    "b": 0.14412963537443851,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 4,
+    "maps_positive": 3,
+    "per_map": {
+     "de_ancient": 0.0014914710528556108,
+     "de_anubis": 0.002831962742526497,
+     "de_cache": -0.0007212902733744604,
+     "de_inferno": -0.002788382749760217,
+     "de_mirage": -0.0009466953568138258,
+     "de_nuke": -0.00018730929672122783,
+     "de_overpass": 0.0018442727344235778
+    }
+   },
+   "brier_fut": {
+    "relative": 0.00011484855589831022,
+    "relative_ci95": [
+     -0.0010972691704920913,
+     0.001388943368703666
+    ],
+    "a": 0.04032829832451212,
+    "b": 0.040323667209564575,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 3,
+    "maps_positive": 4,
+    "per_map": {
+     "de_ancient": 0.0008563390405218922,
+     "de_anubis": 0.0016046105415366571,
+     "de_cache": -0.002325584173421043,
+     "de_inferno": -0.0013433189489912996,
+     "de_mirage": -0.0003373242227975633,
+     "de_nuke": 0.00010908937750537876,
+     "de_overpass": 0.0021752833227262664
+    }
+   },
+   "logloss_fut": {
+    "relative": 0.0007853869435842145,
+    "relative_ci95": [
+     -0.0008583405328505125,
+     0.002532047685031567
+    ],
+    "a": 0.14790620112169586,
+    "b": 0.14779012868423663,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 3,
+    "maps_positive": 4,
+    "per_map": {
+     "de_ancient": 0.0021841106412270445,
+     "de_anubis": 0.0029829016086234585,
+     "de_cache": -7.430643059966434e-05,
+     "de_inferno": -0.001756420328750058,
+     "de_mirage": -0.0002890334916225769,
+     "de_nuke": 0.0003171386108195617,
+     "de_overpass": 0.0020186162934325465
+    }
+   }
+  },
+  "rule_vs_scheduler_port": {
+   "a": "last_frame_salience",
+   "b": "sharma_reacquire",
+   "brier_now": {
+    "relative": -0.006081685870445125,
+    "relative_ci95": [
+     -0.007829266688998785,
+     -0.004379644895184233
+    ],
+    "a": 0.039239673620376975,
+    "b": 0.03947977722368659,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 7,
+    "maps_positive": 0,
+    "per_map": {
+     "de_ancient": -0.005784591887713322,
+     "de_anubis": -0.006958533219981313,
+     "de_cache": -0.006671041287980354,
+     "de_inferno": -0.005676572702548422,
+     "de_mirage": -0.00484237221997494,
+     "de_nuke": -0.00835212314420234,
+     "de_overpass": -0.00420999643946551
+    }
+   },
+   "logloss_now": {
+    "relative": -0.008194455718264238,
+    "relative_ci95": [
+     -0.010482302436382006,
+     -0.006058846500812877
+    ],
+    "a": 0.14388729866971603,
+    "b": 0.1450761184985299,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 7,
+    "maps_positive": 0,
+    "per_map": {
+     "de_ancient": -0.008674224044507415,
+     "de_anubis": -0.008817964804170337,
+     "de_cache": -0.00779671120887065,
+     "de_inferno": -0.008365555357973656,
+     "de_mirage": -0.007818495910499004,
+     "de_nuke": -0.010994319251817554,
+     "de_overpass": -0.004680615768483373
+    }
+   },
+   "brier_fut": {
+    "relative": -0.004336461640076459,
+    "relative_ci95": [
+     -0.005859960292716184,
+     -0.002861818908477314
+    ],
+    "a": 0.0402813143579504,
+    "b": 0.040456753517661766,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 7,
+    "maps_positive": 0,
+    "per_map": {
+     "de_ancient": -0.004047622307122508,
+     "de_anubis": -0.005157447403575257,
+     "de_cache": -0.0045236028010643,
+     "de_inferno": -0.004091274639532114,
+     "de_mirage": -0.0033068303333007847,
+     "de_nuke": -0.0061480846851086094,
+     "de_overpass": -0.0030030357767080024
+    }
+   },
+   "logloss_fut": {
+    "relative": -0.006619087959790873,
+    "relative_ci95": [
+     -0.008660172687231998,
+     -0.004641221818020551
+    ],
+    "a": 0.14768742199393747,
+    "b": 0.14867149167444393,
+    "maps": [
+     "de_ancient",
+     "de_anubis",
+     "de_cache",
+     "de_inferno",
+     "de_mirage",
+     "de_nuke",
+     "de_overpass"
+    ],
+    "maps_negative": 7,
+    "maps_positive": 0,
+    "per_map": {
+     "de_ancient": -0.007082731194065733,
+     "de_anubis": -0.007211885402382555,
+     "de_cache": -0.005816483031548108,
+     "de_inferno": -0.006817079408824369,
+     "de_mirage": -0.006475880820975336,
+     "de_nuke": -0.008970540430722004,
+     "de_overpass": -0.003756083827163941
+    }
+   }
+  }
+ }
+}
